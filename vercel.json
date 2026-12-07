@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "builds": [{"src": "app.py", "use": "@vercel/python", "config": {"includeFiles": ["templates/**", "public/**", "data/**"]}}],
+  "routes": [{"src": "/.*", "dest": "app.py"}]
+}

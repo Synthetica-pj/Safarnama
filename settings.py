@@ -1,0 +1,14 @@
+import os
+from decimal import Decimal
+
+
+# State Bank of Pakistan's indicative USD selling rate, 4 December 2026.
+# The team can replace it with its presentation rate in one place.
+USD_TO_PKR = Decimal(os.environ.get("USD_TO_PKR", "276.4990"))
+RATE_SOURCE = "https://www.sbp.org.pk/assets/document/weighted-average-customer-exchange-rates-04-Decemeber-2026.pdf"
+FORMSPREE_ID = os.environ.get("FORMSPREE_ID", "")
+MAX_FORM_BYTES = 3_800_000
+MAX_PHOTO_BYTES = 1_000_000
+MAX_PHOTOS = 3
+MAX_GUEST_POSTS = 16
+BLOCKED_WORDS = {"spam", "scam"}
