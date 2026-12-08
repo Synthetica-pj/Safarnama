@@ -9,6 +9,7 @@ USD_TO_PKR = Decimal(os.environ.get("USD_TO_PKR", "276.4990"))
 GUIDE_DAILY_USD = Decimal("20")
 RATE_SOURCE = "https://www.sbp.org.pk/assets/document/weighted-average-customer-exchange-rates-04-Decemeber-2026.pdf"
 FORMSPREE_ID = os.environ.get("FORMSPREE_ID", "")
+CONSULTANCY_EMAIL = os.environ.get("CONSULTANCY_EMAIL", "").strip()
 MAX_FORM_BYTES = 3_800_000
 MAX_PHOTO_BYTES = 1_000_000
 MAX_PHOTOS = 3

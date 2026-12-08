@@ -56,7 +56,7 @@ MALDIVES_EVIDENCE = {
 MALDIVES_ITINERARIES = {
     "MV1": {
         "summary": "Five self-guided days using Malé for the capital visit, then Maafushi and Guraidhoo for local-island stays. Check ferry operating days before fixing hotel nights.",
-        "budget": "The estimate allows four nights, basic meals, airport and island transfers, and any chosen heritage entry. Obtain separate quotes for speedboat upgrades, beach rentals and optional excursions.",
+        "budget": "Allow for four nights, basic meals, the airport and island boats and any heritage sites you choose. Speedboat upgrades, beach rentals and excursions can cost extra.",
         "stops": [
             checkpoint_plan("MLE", 1, 1, "Arrival and baggage time TBD",
                             "Land at Velana, check your onward dock and keep the arrival afternoon light. Stay in Malé or Hulhumalé for the first night.",
@@ -76,7 +76,7 @@ MALDIVES_ITINERARIES = {
     },
     "MV2": {
         "summary": "Seven guided days from Maafushi to Dhigurah and the South Ari reef area. The operator decides whether the marine outing can run and sets the rest time before flying.",
-        "budget": "Quote six nights, meals, boats, certified guide, site charges and equipment together. Separate snorkeling from optional scuba, gear hire, insurance and private boat upgrades. Keep the weather reserve in the original estimate.",
+        "budget": "Allow for six nights, meals, boat transfers and guided water outings. Check whether snorkeling equipment is included. Diving, private boats and activity insurance can change the total.",
         "stops": [
             checkpoint_plan("MLE", 1, 1, "Arrival and transfer time TBD",
                             "Meet the operator, confirm all booked marine transfers and review any water-safety and health requirements.",
@@ -96,7 +96,7 @@ MALDIVES_ITINERARIES = {
     },
     "MV3": {
         "summary": "Nine days across North Malé and Baa atolls. A specific North Malé resort still needs selection. Treat Hanifaru Bay as a permit- and weather-dependent day.",
-        "budget": "Compare eight-night quotes including meal plan, resort transfers, taxes and reserve access. Get activity, permit, boat and equipment prices as separate items so quotes can be compared.",
+        "budget": "Allow for eight nights, a meal plan and resort transfers. When comparing bookings, check what the rate covers for taxes, reserve access, boats and equipment.",
         "stops": [
             checkpoint_plan("MLE", 1, 1, "Arrival and resort handoff time TBD",
                             "Confirm the North Malé hotel’s meeting point and ask where the departure boat loads.",
@@ -116,7 +116,7 @@ MALDIVES_ITINERARIES = {
     },
     "MV4": {
         "summary": "An eleven-day guided heritage trip through Malé, Utheemu in the north and Addu in the south. Reserve a long transfer day between the northern and southern islands.",
-        "budget": "Quote ten nights, meals, guide time, heritage admissions and all local boats or rides. Preserve a hub overnight if the northern and southern connections cannot be combined.",
+        "budget": "Allow for ten nights, meals, heritage visits and the local rides and boats. If the northern and southern services run on different days, an extra hub night can change the total.",
         "stops": [
             checkpoint_plan("MLE", 1, 1, "Arrival and baggage time TBD",
                             "Meet the guide and check every domestic connection before leaving Velana. Keep the evening flexible near the capital.",
@@ -136,7 +136,7 @@ MALDIVES_ITINERARIES = {
     },
     "MV5": {
         "summary": "A 15-day guided route that starts and ends at Gan. Book the southern transfers and the Dhigurah return before committing to accommodation or excursions.",
-        "budget": "Obtain one quote for fourteen nights, meals, ground transport, guides, marine transfers and equipment. Get a distinct price for any optional dives and insurance cover.",
+        "budget": "Allow for fourteen nights, meals, ground and marine transfers, guides and equipment. Check how optional dives and activity insurance are priced for your group.",
         "stops": [
             checkpoint_plan("GAN", 1, 1, "Arrival and airport ride time TBD",
                             "Meet the operator at Gan and confirm the Fuvahmulah and Dhigurah connections before starting the trip.",
@@ -156,7 +156,7 @@ MALDIVES_ITINERARIES = {
     },
     "MV6": {
         "summary": "A 21-day slow-travel route using local guesthouses and generous transfer days. Plan hub connections between the separate islands and finish in Malé.",
-        "budget": "Quote twenty nights before booking. Compare longer-stay rates, daily meals, boat fares and transfers between docks. Equipment, surf coaching, excursions and resort day visits should be priced separately.",
+        "budget": "Stay and dining costs add up on this twenty-night route. Compare longer-stay rates and the full set of dock transfers. Surf coaching, equipment, excursions and resort day visits are optional.",
         "stops": [
             checkpoint_plan("MLE", 1, 1, "Arrival and airport handoff time TBD",
                             "Arrive at Velana and collect mobile or transport information at the airport. If the booked arrival misses the last onward boat, keep the first night near the hub.",

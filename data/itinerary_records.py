@@ -1,7 +1,7 @@
 """Fields shared by the researched package itineraries."""
 
 
-def checkpoint_plan(place, first_day, last_day, time, description, onward=""):
+def checkpoint_plan(place, first_day, last_day, time, description, onward="", *, confirmation=""):
     return {
         "place": place,
         "first_day": first_day,
@@ -9,6 +9,7 @@ def checkpoint_plan(place, first_day, last_day, time, description, onward=""):
         "time": time,
         "description": description,
         "onward": onward,
+        "confirmation": confirmation,
     }
 
 

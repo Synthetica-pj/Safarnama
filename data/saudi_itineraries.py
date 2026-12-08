@@ -77,7 +77,7 @@ SAUDI_EVIDENCE = {
 SAUDI_ITINERARIES = {
     "SA1": {
         "summary": "An eight-day guided journey for Muslim visitors with permission to enter Makkah. Confirm the appropriate visa and pilgrimage arrangements before purchasing transport.",
-        "budget": "Ask for seven nights, date-specific train tickets, local station and airport rides, meals and guide services in writing. Rates vary with pilgrimage demand. Verify permission and any required reservations with the authorities and price optional visits separately.",
+        "budget": "Allow for seven nights, reserved train seats, station and airport rides, meals and guide time. Pilgrimage demand can affect hotel rates. Check access and any booking requirements for the sites you intend to visit.",
         "stops": [
             checkpoint_plan("JED", 1, 1, "Arrival, terminal transfer and immigration time TBD",
                             "Meet the group at Jeddah airport. Confirm the terminal and reserve a transfer or Haramain service when the dated schedule allows.",
@@ -97,7 +97,7 @@ SAUDI_ITINERARIES = {
     },
     "SA2": {
         "summary": "Four days in Jeddah with one hotel base, a walk through Al-Balad, a Red Sea waterfront outing, and a seafood market meal.",
-        "budget": "Quote three hotel nights, airport and city rides, and meals from actual menus. Optional heritage-house tickets, paid tours, boat trips and premium seafood can change the total.",
+        "budget": "Budget for three hotel nights, city rides and meals. A paid heritage-house visit, a boat outing or a seafood dinner can add to the total.",
         "stops": [
             checkpoint_plan("JED", 1, 1, "Arrival and transfer time TBD",
                             "Arrive, check in and set up ride options. Keep the first day’s schedule light if the transfer runs late.",
@@ -117,7 +117,7 @@ SAUDI_ITINERARIES = {
     },
     "SA3": {
         "summary": "Six days based in AlUla, with two timed heritage visits. Arrange ground transport and the Hegra and Dadan bookings before assigning the remaining days.",
-        "budget": "Allow for five nights, meals, vehicle or transfers and timed heritage visits. The published starting prices below cover only the named tours. Quote the hotel, the rest of the ground plan and any optional activities separately.",
+        "budget": "Allow for five nights, meals and local transport in AlUla. The checkpoint fees cover the named tours. A hotel, private rides and any extra activities have separate prices.",
         "stops": [
             checkpoint_plan("ULH", 1, 1, "Arrival and airport transfer time TBD",
                             "Meet the booked transfer or collect a rental car. Check in and confirm the next days' tour meeting points before driving into the valley.",
@@ -140,7 +140,7 @@ SAUDI_ITINERARIES = {
     },
     "SA4": {
         "summary": "Twelve days based in Riyadh, with separate trips to Diriyah and the Edge of the World. Use the flexible days for weather, site closures and lower-intensity city visits.",
-        "budget": "Quote eleven hotel nights, meals, city transport, applicable heritage or exhibition entry and a suitable vehicle for the escarpment. Allow optional tours separately and preserve the return buffer.",
+        "budget": "Allow for eleven hotel nights, meals, city rides and a suitable vehicle for the escarpment. Admission and optional exhibitions depend on the places you choose.",
         "stops": [
             checkpoint_plan("RUH", 1, 1, "Arrival and airport transfer time TBD",
                             "Arrive, check in and establish transport between the hotel, the heritage district and the city centre.",
@@ -160,7 +160,7 @@ SAUDI_ITINERARIES = {
     },
     "SA5": {
         "summary": "A 15-day guided trip combining Aseer mountain stops and the Farasan ferry. Confirm both ferry crossings and preserve time for the long road return to Abha.",
-        "budget": "Quote fourteen nights across the highlands, Jazan and the island, plus the guide, all road legs, meals and confirmed ferry fare. Island boat charters, equipment and water activities are optional and depend on weather.",
+        "budget": "Allow for upland, Jazan and island stays, guide time, road rides and the ferry. Budget separately for a boat charter or water equipment if your dates and conditions allow.",
         "stops": [
             checkpoint_plan("AHB", 1, 1, "Arrival and airport transfer time TBD",
                             "Meet the guide at Abha Airport, check in and confirm road and weather conditions before heading into the highlands.",
@@ -183,7 +183,7 @@ SAUDI_ITINERARIES = {
     },
     "SA6": {
         "summary": "A 21-day loop from Madinah through AlUla, Riyadh and Al-Ahsa. Preserve two days for the overland return to Madinah before departure.",
-        "budget": "Quote twenty nights, the long road legs, any Riyadh–Hofuf rail tickets, meals, city rides and selected heritage entries. Optional tours or domestic air substitutions need separate quotes. Include the full return to Madinah when comparing the estimate.",
+        "budget": "Allow for your nights across the circuit, long ground transfers, meals and selected heritage entries. Check the whole return to Madinah when comparing driving and rail options.",
         "stops": [
             checkpoint_plan("MED", 1, 1, "Arrival and airport transfer time TBD",
                             "Meet the arranged ride at Madinah Airport and check in. Confirm the ground route and the hotel buffer for the return.",

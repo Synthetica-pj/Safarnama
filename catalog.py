@@ -12,14 +12,19 @@ TOURS = {"Guided": "Guided", "Self": "Self-guided"}
 DAYS = {"short": "1–7 days", "medium": "8–14 days", "long": "15+ days"}
 TIERS = ("Low", "Medium", "High")
 PACKAGES_BY_ID = {package["id"]: package for package in PACKAGES}
+PACKAGE_PRICE_FACTOR = Decimal("0.70")
+
+
+def base_land_cost(package):
+    return Decimal(package["usd"]) * PACKAGE_PRICE_FACTOR
 
 
 def guide_cost(package):
-    return GUIDE_DAILY_USD * package["days"] if package["tour"] == "Guided" else Decimal(0)
+    return GUIDE_DAILY_USD * package["days"] * PACKAGE_PRICE_FACTOR if package["tour"] == "Guided" else Decimal(0)
 
 
 def land_cost(package):
-    return Decimal(package["usd"]) + guide_cost(package)
+    return base_land_cost(package) + guide_cost(package)
 
 
 def daily_price(package):
@@ -36,13 +41,26 @@ for country in COUNTRIES:
         package["tier"] = TIERS[position // 2]
 
 
-def money(amount, currency, *, cents=False):
+def rounded_amount(amount, currency, *, cents=False):
     amount = Decimal(amount)
     if currency == "PKR":
         amount *= USD_TO_PKR
     precision = Decimal("0.01") if cents and currency == "USD" else Decimal("1")
-    rounded = amount.quantize(precision, rounding=ROUND_HALF_UP)
-    return f"PKR {rounded:,}" if currency == "PKR" else f"${rounded:,}"
+    return amount.quantize(precision, rounding=ROUND_HALF_UP)
+
+
+def format_amount(amount, currency):
+    return f"PKR {amount:,}" if currency == "PKR" else f"${amount:,}"
+
+
+def money(amount, currency, *, cents=False):
+    return format_amount(rounded_amount(amount, currency, cents=cents), currency)
+
+
+def guide_price_breakdown(package, currency):
+    base = rounded_amount(base_land_cost(package), currency)
+    total = rounded_amount(land_cost(package), currency)
+    return format_amount(base, currency), format_amount(total - base, currency)
 
 
 def tier_label(tier, country, currency):

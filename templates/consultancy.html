@@ -14,21 +14,21 @@
       <div><h2>Your travel brief</h2><p class="caption">Name, email and a destination are required.</p></div>
       $status$brief
       <div class="consult-fields">
-        <label>Name<input name="name" autocomplete="name" maxlength="80" required></label>
-        <label>Email<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+        <label>Name<input name="name" value="$name" autocomplete="name" maxlength="80" required></label>
+        <label>Email<input type="email" name="email" value="$email" autocomplete="email" maxlength="254" required></label>
         <label class="form-wide">Destination or shortlist<input name="destination" value="$country" maxlength="150" required></label>
-        <label>Departure city<input name="departure_city" maxlength="100"></label>
-        <label>Number of travelers<input type="number" name="travelers" min="1" max="500" inputmode="numeric"></label>
-        <label class="form-wide">Travel dates or flexibility<input name="travel_dates" maxlength="150" placeholder="For example, April or May, flexible"></label>
-        <label>Budget per person<input type="number" name="budget" min="0" max="100000000" inputmode="numeric"></label>
+        <label>Departure city<input name="departure_city" value="$departure_city" maxlength="100"></label>
+        <label>Number of travelers<input type="number" name="travelers" value="$travelers" min="1" max="500" inputmode="numeric"></label>
+        <label class="form-wide">Travel dates or flexibility<input name="travel_dates" value="$travel_dates" maxlength="150" placeholder="For example, April or May, flexible"></label>
+        <label>Budget per person<input type="number" name="budget" value="$budget" min="0" max="100000000" inputmode="numeric"></label>
         $budget_currency
         $travel_style
         $help
         <label class="form-wide">Interests or access needs <small>Optional. Share only what helps us plan.</small>
-          <textarea name="message" rows="4" maxlength="3000"></textarea></label>
+          <textarea name="message" rows="4" maxlength="3000">$message</textarea></label>
       </div>
       <p class="notice" data-consult-status role="status" hidden></p>
-      <button class="button primary" type="submit"$disabled>Send to consultant <span aria-hidden="true">↗</span></button>
+      <button class="button primary" type="submit"$disabled>$submit_label <span aria-hidden="true">↗</span></button>
     </form>
   </div>
 </section>

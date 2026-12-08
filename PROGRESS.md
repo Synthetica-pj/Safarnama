@@ -1,5 +1,29 @@
 # Safarnama progress
 
+## Checkpoint itinerary rollout · 8 December 2026
+
+- Moved the other 54 packages into the checkpoint layout. All 60 packages now show their daily plans, onward travel and booking checks together. Day references are bold and the route map keeps its numbered links.
+- Shortened the review and comment attribution to “Safarnama profiles” and reduced the homepage Hunza card from 320 px to 248 px.
+- Verified all 689 itinerary days, 322 checkpoints, 262 onward connections and six built-in blog discussions. Checked three viewport widths and preserved the local visitor-written article and its uploaded photo during the preview refresh.
+
+## Homepage shortcuts, discussions and consultancy · 8 December 2026
+
+- Matched all six homepage shortcuts to the Ice background from the Safarnama palette.
+- Restored 519 package reviews and 36 blog comments from earlier versions. Existing entries and the writing forms appear side by side on desktop and stack on phones. The restored entries have a Safarnama attribution, and package ratings use visitor submissions.
+- The local consultancy form prepares a draft for the configured inbox. The visitor sends it from their email app. Direct Formspree delivery requires a verified form ID.
+
+## Pakistan itinerary layout preview · 8 December 2026
+
+- Merged all 71 days from the six Pakistan packages into the numbered route checkpoints. The Islamabad return days and the Skardu recovery day are included under the corresponding onward journeys.
+- Verified the full catalog and compared the standalone day-by-day sections on all 54 other packages with their previous renders.
+
+## Pakistan checkpoints and catalog updates · 8 December 2026
+
+- Completed the six Pakistan itineraries with 36 checkpoints and 30 linked onward legs. Each checkpoint has visitor-facing details to confirm, and the two long airport returns distinguish travel days from departure day.
+- Applied the 30% reduction to all 60 per-person land estimates, including the guide allowance where applicable. Verified identical USD and PKR totals on catalog cards, trip summaries and budget boxes, with consistent rounding in the guide breakdown.
+- Rewrote budget notes for travelers and kept source-backed checkpoint charges where available. Removed the empty review prompt. Articles use a Discussion heading with Safarnama prompts and visitor comments. Package ratings use visitor reviews.
+- Verified the catalog, all package prices, all Pakistan checkpoints, all six articles and both submission forms on an isolated preview. Browser tests confirmed sticky, expanded filters and working submissions at four desktop and phone sizes.
+
 ## Homepage, filters, and wording · 8 December 2026
 
 - Removed the floating Hunza card and caption from the homepage hero. Added Adventurous, Relaxed, and Moderate shortcuts opposite the interest links.

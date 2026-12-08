@@ -90,7 +90,7 @@ JAPAN_EVIDENCE = {
 JAPAN_ITINERARIES = {
     "JP1": {
         "summary": "Six self-guided days based in Tokyo. Set aside one main neighborhood per day and keep the airport transfer separate from the final city outing.",
-        "budget": "Quote five nights, airport rail or monorail, city fares and individual meals. A paid observation deck, guide, themed café or shopping allowance is optional.",
+        "budget": "Allow for five nights in Tokyo, airport rail or monorail, local fares and meals. Observation decks, a guide and themed cafés are optional extras.",
         "stops": [
             checkpoint_plan("HND", 1, 1, "Arrival and baggage time TBD",
                             "Arrive at Haneda and confirm the terminal and the route to your hotel. Use a late-arrival fallback if the last train timing is tight.",
@@ -113,7 +113,7 @@ JAPAN_ITINERARIES = {
     },
     "JP2": {
         "summary": "Seven days from Osaka Itami through Nara and three Kyoto areas. Spend the first night near Nara or the arrival side and use one Kyoto base for the rest.",
-        "budget": "Quote six nights, city rail and buses, airport transfers, meals and the planned temple entry tickets. Use the source prices below as admission examples and quote optional gardens and rail outings separately.",
+        "budget": "Allow for six nights, airport transfers, local rail or buses, meals and temple admissions. Extra gardens and scenic rail outings have separate tickets.",
         "stops": [
             checkpoint_plan("ITM", 1, 1, "Domestic arrival and baggage time TBD",
                             "Arrive at Osaka Itami and confirm the bus, transfer route or airport ride for the Nara leg.",
@@ -136,7 +136,7 @@ JAPAN_ITINERARIES = {
     },
     "JP3": {
         "summary": "Ten guided days from Haneda to Hakone, Kyoto and Osaka. Return to the Tokyo side on day 9 to preserve the Haneda airport loop.",
-        "budget": "Quote nine nights, guide time, intercity rail and luggage, Hakone transport and meals. Include the planned Osaka Castle entry. A Hakone pass, reserved rail seats and paid onsen or exhibitions need separate checking.",
+        "budget": "Allow for nine nights, guide time, intercity travel, any baggage service, local Hakone rides and meals. Check whether a Hakone pass covers the transport you choose. Optional baths and exhibitions can cost extra.",
         "stops": [
             checkpoint_plan("HND", 1, 1, "Arrival and baggage time TBD",
                             "Meet your guide at the correct terminal and stay on the Tokyo or Odawara rail corridor so the first evening stays flexible.",
@@ -156,7 +156,7 @@ JAPAN_ITINERARIES = {
     },
     "JP4": {
         "summary": "A twelve-day Japanese Alps route in the published Kamikochi operating season. Dates need checking before booking. Keep time for bus reservations and weather changes.",
-        "budget": "Quote eleven nights, meals, Matsumoto Castle, luggage, reserved intercity coaches and any guided trail or historic house entry. Bus legs and weather substitutions need separate prices. The planned castle figure uses the timed online ticket.",
+        "budget": "Allow for eleven nights, meals, the reserved coaches you need, luggage fees and any paid castle or heritage visits. If weather changes your outing, check the cost of the replacement ride or ticket.",
         "stops": [
             checkpoint_plan("MMJ", 1, 1, "Domestic arrival and airport transfer time TBD",
                             "Confirm the terminal transfer and check in in Matsumoto. Check the published Kamikochi opening season before booking onward nights.",
@@ -179,7 +179,7 @@ JAPAN_ITINERARIES = {
     },
     "JP5": {
         "summary": "A slow 16-day Hokkaido trip from Sapporo and Otaru to the Shiretoko Peninsula. Keep at least one complete day for the return to the Okadama area.",
-        "budget": "Compare fifteen nights, regional rail or coaches, local rides, seafood meals and an optional Shiretoko guide. The elevated lakes boardwalk has no entry fee when open. Count a guided ground trail, boots, boat cruise or separate airport connection only if booked.",
+        "budget": "Allow for fifteen nights, regional rides and meals. The elevated Shiretoko boardwalk is free when open. A guided ground walk, equipment or cruise can add to the total.",
         "stops": [
             checkpoint_plan("OKD", 1, 1, "Regional arrival and baggage time TBD",
                             "Arrive at Okadama and save the terminal and ground transfer details, especially if the arrival includes a separate connection.",
@@ -199,7 +199,7 @@ JAPAN_ITINERARIES = {
     },
     "JP6": {
         "summary": "A 21-day guided rail journey from Itami through Kyoto, Hiroshima and Beppu, followed by Tokyo and a return to Osaka before departure.",
-        "budget": "Quote twenty nights, airport transfers, long-distance reserved rail seats, local guides, meals and the chosen Beppu sightseeing ticket. Keep museum fees, optional baths and any airport connection separately itemized.",
+        "budget": "Allow for twenty nights, airport transfers, reserved intercity seats, meals, guide time and your chosen Beppu visits. Check museum entry and optional baths separately.",
         "stops": [
             checkpoint_plan("ITM", 1, 1, "Domestic arrival and departure-terminal handoff time TBD",
                             "Meet your guide after arrival and confirm the Itami terminal transfer and Osaka-area hotel for the last night.",

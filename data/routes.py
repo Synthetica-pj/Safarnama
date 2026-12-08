@@ -1,9 +1,12 @@
 from decimal import Decimal
 from urllib.parse import urlencode
 
+from data.daily_plans import DAILY_PLANS
 from data.japan_itineraries import JAPAN_EVIDENCE, JAPAN_ITINERARIES
 from data.maldives_itineraries import MALDIVES_EVIDENCE, MALDIVES_ITINERARIES
+from data.package_planning import PACKAGE_PLANNING
 from data.pakistan_itineraries import PAKISTAN_EVIDENCE, PAKISTAN_ITINERARIES
+from data.route_legs import RESEARCHED_LEG_NOTES, ROUTE_LEGS
 from data.saudi_itineraries import SAUDI_EVIDENCE, SAUDI_ITINERARIES
 from settings import USD_TO_PKR
 
@@ -406,3 +409,58 @@ def checkpoint(package, stop_number):
         local_rate = LOCAL_RATES_PER_USD[fee["currency"]]
         point["usd"] = Decimal(fee["amount"]) / local_rate
     return point
+
+
+def route_checkpoints(package):
+    """Add daily text and connection advice to the numbered map checkpoints."""
+    package_id = package["id"]
+    points = [checkpoint(package, number) for number in range(1, len(package["route"]) + 1)]
+    if package_id in PAKISTAN_ITINERARIES:
+        return points
+
+    legs = ROUTE_LEGS.get(package_id)
+    if legs:
+        first_day = 1
+        outline = PACKAGE_PLANNING[package_id]
+        for point, (next_day, onward, confirmation) in zip(points, legs):
+            point.update(first_day=first_day, last_day=max(first_day, next_day - 1),
+                         onward=onward, confirmation=confirmation)
+            first_day = next_day
+        for point, visit in zip(points[1:-1], outline["visits"]):
+            point["description"] = visit
+        points[0]["description"] = ""
+        points[-1].update(description="", last_day=package["days"])
+    else:
+        for index, extra in enumerate(RESEARCHED_LEG_NOTES[package_id]):
+            point, destination = points[index:index + 2]
+            point["onward"] += " " + extra
+            before_arrival = destination["evidence"]["gap"]
+            if destination is points[-1]:
+                before_arrival = ("Check that the last ride reaches the departure terminal on your ticket. "
+                                  "Allow time for check-in after any station, road or pier connection.")
+            if index == 0:
+                before_arrival = point["evidence"]["gap"] + " " + before_arrival
+            point["confirmation"] = before_arrival
+
+    points[-1].update(
+        first_day=package["days"], onward="",
+        confirmation="Recheck your departure terminal and carrier’s check-in time. Keep the pickup address and transport booking handy if the return is delayed.",
+    )
+    daily_plans = DAILY_PLANS[package_id]
+    day = 1
+    for index, point in enumerate(points):
+        stop_days = range(day, point["last_day"] + 1)
+        point["description"] = "\n".join(
+            line for line in [point["description"], *daily_paragraphs(daily_plans, stop_days)] if line
+        )
+        day = max(day, stop_days.stop)
+        if index + 1 < len(points):
+            next_day = points[index + 1]["first_day"]
+            if day < next_day:
+                point["onward"] = "\n".join([point["onward"], *daily_paragraphs(daily_plans, range(day, next_day))])
+                day = next_day
+    return points
+
+
+def daily_paragraphs(plans, numbers):
+    return [f"Day {number}. {plans[number - 1]}" for number in numbers]

@@ -10,7 +10,7 @@
   <p class="caption detail-credit">$credit</p>
   <div class="detail-rail">
     <nav aria-label="On this package page">
-      <a href="#route">Route &amp; price</a><a href="#itinerary">Itinerary</a><a href="#reviews">Reviews</a>
+      <a href="#route">Route &amp; price</a><a href="#checkpoints">Route checkpoints</a><a href="#reviews">Reviews</a>
     </nav>
     <button type="button" class="button outline" data-print-trip hidden>Print itinerary</button>
   </div>
@@ -20,7 +20,7 @@
       <img src="$map_image" alt="$map_alt" width="1200" height="690" decoding="async" aria-describedby="map-description">
       <figcaption>
         <div class="map-details">
-          <p id="map-description">Solid lines follow mapped roads. Dashed lines show other or unverified connections. Numbers match the itinerary.</p>
+          <p id="map-description">Solid lines follow mapped roads. Dashed lines show other or unverified connections. Numbers match the <a href="#checkpoints">route checkpoints</a>.</p>
           <a href="$map_image" class="text-link" target="_blank" rel="noopener">Open full-size map ↗</a>
         </div>
         <p class="caption map-attribution">
@@ -39,25 +39,20 @@
       <p><strong>$days days</strong> · $tier budget</p>
       <p>$tour · $pace</p>
       <p>$groups</p>
-      <p>$rating</p>
+      $rating
       $actions
       <a href="$consult_url" class="button primary">Plan this trip</a>
     </aside>
   </div>
   <div class="trip-body">
-    <section class="itinerary" id="itinerary">
-      <h2>Day-by-day itinerary</h2>
+    <section class="itinerary" id="checkpoints">
+      <h2 id="itinerary">Route checkpoints</h2>
       $itinerary_intro
-      <ol class="daily-plan">$daily_notes</ol>
-      <h2>Route checkpoints</h2>
       <ol class="stops">$checkpoints</ol>
+      $budget
     </section>
-    <section class="review-grid" id="reviews">
-      <div>
-        <h2>Package reviews</h2>
-        $reviews
-        $perspectives
-      </div>
+    <section class="discussion-grid review-grid" id="reviews" aria-labelledby="reviews-title">
+      <div><h2 id="reviews-title">Package reviews</h2>$reviews</div>
       <div><h2>Write a review</h2>$message$review_form</div>
     </section>
   </div>

@@ -6,14 +6,17 @@ from http import HTTPStatus
 from http.cookies import CookieError, SimpleCookie
 from pathlib import Path
 from threading import Lock
-from urllib.parse import parse_qs, urlencode, urlsplit
+from urllib.parse import parse_qs, quote, urlencode, urlsplit
 from uuid import uuid4
 from wsgiref.simple_server import make_server
 
 import views
 from catalog import COUNTRIES, PACKAGES_BY_ID
 from data.seed import BLOGS, COMMENTS, REVIEWS
-from settings import BLOCKED_WORDS, MAX_FORM_BYTES, MAX_GUEST_POSTS, MAX_PHOTO_BYTES, MAX_PHOTOS
+from settings import (
+    BLOCKED_WORDS, CONSULTANCY_EMAIL, FORMSPREE_ID, MAX_FORM_BYTES,
+    MAX_GUEST_POSTS, MAX_PHOTO_BYTES, MAX_PHOTOS,
+)
 
 
 PUBLIC = (Path(__file__).parent / "public").resolve()
@@ -102,6 +105,37 @@ def valid_text(values, field, label, limit):
     if words.intersection(BLOCKED_WORDS):
         raise FormError(f"Remove the blocked wording in {label.lower()} and try again.")
     return value
+
+
+def consultancy_email_draft(fields, package):
+    name = valid_text(fields, "name", "Your name", 80)
+    email = valid_text(fields, "email", "Your email", 254)
+    if not EMAIL.fullmatch(email):
+        raise FormError("Enter a valid email address.")
+    destination = valid_text(fields, "destination", "A destination or shortlist", 150)
+    brief = [f"Name: {name}", f"Email: {email}", f"Destination: {destination}"]
+    if package:
+        brief.append(f"Package: {package['title']}")
+    for field, label, limit in (
+        ("departure_city", "Departure city", 100),
+        ("travelers", "Travelers", 3),
+        ("travel_dates", "Travel dates", 150),
+        ("budget", "Budget per person", 9),
+        ("travel_style", "Travel style", 40),
+        ("help", "Help needed", 40),
+        ("message", "Interests or access needs", 3000),
+    ):
+        value = fields.get(field, "")
+        if len(value) > limit:
+            raise FormError(f"{label} must have {limit} characters or fewer.")
+        if value:
+            if field == "budget" and fields.get("budget_currency") in {"USD", "PKR"}:
+                value = f"{fields['budget_currency']} {value}"
+            brief.append(f"{label}: {value}")
+    subject = quote("Safarnama consultancy inquiry", safe="")
+    body = quote("\r\n".join(brief), safe="")
+    recipient = quote(CONSULTANCY_EMAIL, safe="@")
+    return f"mailto:{recipient}?subject={subject}&body={body}"
 
 
 def validate_photos(photos):
@@ -210,9 +244,9 @@ def app(environ, start):
     if method not in {"GET", "HEAD", "POST"}:
         return response(start, 405, headers=[("Allow", "GET, HEAD, POST")])
     if path == "/" and method != "POST":
-        title, body = "Find your next safar", views.home(currency, GUEST_REVIEWS, BLOGS)
+        title, body = "Find your next safar", views.home(currency, GUEST_REVIEWS + REVIEWS, BLOGS)
     elif path == "/packages" and method != "POST":
-        title, body = "Packages", views.catalog_page(query, currency, GUEST_REVIEWS)
+        title, body = "Packages", views.catalog_page(query, currency, GUEST_REVIEWS + REVIEWS)
     elif path.startswith("/packages/") and (package := PACKAGES_BY_ID.get(path.removeprefix("/packages/"))):
         title = package["title"]
         form = {}
@@ -251,8 +285,19 @@ def app(environ, start):
             except FormError as error:
                 status, message = 422, str(error)
         body = views.story_page(blog, GUEST_COMMENTS + COMMENTS, form, message, status == 422)
-    elif path == "/consultancy" and method != "POST":
-        title, body = "Consultancy", views.consultancy(currency, PACKAGES_BY_ID.get(query.get("package", [""])[0]))
+    elif path == "/consultancy":
+        title = "Consultancy"
+        package = PACKAGES_BY_ID.get(query.get("package", [""])[0])
+        fields, message, draft = {}, "", ""
+        if method == "POST":
+            if not CONSULTANCY_EMAIL or FORMSPREE_ID:
+                return response(start, 405, headers=[("Allow", "GET, HEAD")])
+            try:
+                fields, _ = form_data(environ)
+                draft = consultancy_email_draft(fields, package)
+            except FormError as error:
+                status, message = 422, str(error)
+        body = views.consultancy(currency, package, fields, message, draft)
     elif path == "/about" and method != "POST":
         return redirect(start, "/#about")
     else:

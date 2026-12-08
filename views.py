@@ -1,3 +1,4 @@
+import re
 from html import escape
 from pathlib import Path
 from string import Template
@@ -5,26 +6,34 @@ from urllib.parse import urlencode
 
 from catalog import (
     COUNTRIES, DAYS, GROUPS, PACES, PACKAGES_BY_ID, THEMES, TIERS, TOURS,
-    guide_cost, land_cost, matching_packages, money, tier_label,
+    guide_cost, guide_price_breakdown, land_cost, matching_packages, money, tier_label,
 )
-from data.daily_plans import DAILY_PLANS
 from data.maldives_itineraries import GREEN_TAX_SOURCE
 from data.package_planning import PACKAGE_PLANNING
 from data.routes import (
-    ITINERARIES, ITINERARY_CHECK_DATE, LOCAL_RATES_PER_USD, LOCAL_RATE_SOURCES, checkpoint,
+    ITINERARIES, LOCAL_RATES_PER_USD, LOCAL_RATE_SOURCES, route_checkpoints,
 )
 from data.stories import PHOTOS, STORY_RESOURCES, STORY_TEXT
-from settings import FORMSPREE_ID
+from settings import CONSULTANCY_EMAIL, FORMSPREE_ID
 
 
 TEMPLATES = {
     path.stem: Template(path.read_text(encoding="utf-8"))
     for path in (Path(__file__).parent / "templates").glob("*.html")
 }
+DAY_REFERENCE = re.compile(r"\bdays?(?:[ \t]+|-)\d+(?:\s*(?:[–-]|to)\s*\d+)?\b", re.IGNORECASE)
 
 
 def e(value):
     return escape(str(value), quote=True)
+
+
+def day_text(text):
+    return DAY_REFERENCE.sub(lambda match: f"<strong>{match[0]}</strong>", e(text))
+
+
+def paragraphs(text):
+    return "".join(f"<p>{day_text(line)}</p>" for line in text.splitlines() if line.strip())
 
 
 def link(path, label, style="button"):
@@ -84,12 +93,32 @@ def select(name, label, options, value="", first="Any", *, required=False):
     return f'<label class="select-field"><span>{e(label)}</span><select name="{name}"{requirement}>{choices}</select></label>'
 
 
+def review_stars(package_id, reviews, *, from_safarnama=False):
+    return [
+        review["stars"] for review in reviews
+        if review["id"] == package_id and bool(review.get("sample")) == from_safarnama
+    ]
+
+
 def rating(package_id, reviews):
-    stars = [review["stars"] for review in reviews if review["id"] == package_id and not review.get("sample")]
+    stars = review_stars(package_id, reviews)
     if not stars:
-        return "No reviews yet"
+        return ""
     noun = "review" if len(stars) == 1 else "reviews"
     return f'<span class="star" aria-hidden="true">★</span> {sum(stars) / len(stars):.1f} ({len(stars)} {noun})'
+
+
+def card_rating(package_id, reviews):
+    stars = review_stars(package_id, reviews)
+    source = "Visitor reviews"
+    if not stars:
+        stars = review_stars(package_id, reviews, from_safarnama=True)
+        source = "Safarnama profiles"
+    if not stars:
+        return ""
+    return TEMPLATES["card-rating"].substitute(
+        url=f"/packages/{e(package_id)}#reviews", score=f"{sum(stars) / len(stars):.1f}", source=source,
+    )
 
 
 def actions(package_id):
@@ -109,7 +138,7 @@ def package_card(package, currency, reviews):
         id=e(package_id), url=e(href), cover=photo(package_photo_key(package)), country=e(country),
         days=package["days"], title=e(package["title"]), themes=themes, tour=e(tour), pace=e(pace),
         groups=e(groups), tier=e(package["tier"]), price=money(land_cost(package), currency),
-        rating=rating(package_id, reviews), guide_note=guide_note, actions=actions(package_id),
+        rating=card_rating(package_id, reviews), guide_note=guide_note, actions=actions(package_id),
     )
 
 
@@ -134,8 +163,14 @@ def home(currency, reviews, blogs):
         + select("group", "Travel group", GROUPS, first="Any group size")
     )
     featured = [PACKAGES_BY_ID[key] for key in ("PK1", "MV2", "JP2")]
+    hunza = featured[0]
+    hero_trip = TEMPLATES["hero-trip"].substitute(
+        cover=photo(package_photo_key(hunza)), country=e(hunza["country"]), days=hunza["days"],
+        tour=e(TOURS[hunza["tour"]]), title=e(hunza["title"]),
+        price=money(land_cost(hunza), currency), url=f'/packages/{e(hunza["id"])}#route',
+    )
     return TEMPLATES["home"].substitute(
-        search=search, featured_packages=collection(featured, currency, reviews),
+        search=search, hero_trip=hero_trip, featured_packages=collection(featured, currency, reviews),
         featured_blogs="".join(blog_card(blog) for blog in blogs[:3]),
         about_photo=photo("PK3"), about_credit=photo_credit("PK3"),
     )
@@ -190,7 +225,7 @@ def catalog_page(query, currency, reviews):
 
 def discussion(entries, with_stars=False):
     if not entries:
-        return '<p class="empty inline">Be the first to share your experience.</p>'
+        return ""
     rows = []
     for entry in entries:
         stars = ""
@@ -202,10 +237,13 @@ def discussion(entries, with_stars=False):
     return '<ul class="discussion">' + "".join(rows) + '</ul>'
 
 
-def fictional_discussion(title, entries, with_stars=False):
-    if not entries:
-        return ""
-    return TEMPLATES["fictional-discussion"].substitute(title=e(title), entries=discussion(entries, with_stars))
+def discussion_feed(entries, with_stars=False):
+    visitors = [entry for entry in entries if not entry.get("sample")]
+    written = [entry for entry in entries if entry.get("sample")]
+    content = discussion(visitors, with_stars)
+    if written:
+        content += TEMPLATES["discussion-archive"].substitute(entries=discussion(written, with_stars))
+    return content
 
 
 def flash(message, error=False):
@@ -227,9 +265,16 @@ def discussion_form(path, values, with_stars=False):
     )
 
 
+def stop_facts(point, currency):
+    facts = []
+    if "TBD" not in point["time"]:
+        facts.append(f'<span>Visit time <strong>{e(point["time"])}</strong></span>')
+    if point["usd"] is not None:
+        facts.append(f'<span>Published price <strong>{e(stop_cost(point, currency))}</strong></span>')
+    return f'<p class="stop-facts">{"".join(facts)}</p>' if facts else ""
+
+
 def stop_cost(point, currency):
-    if point["usd"] is None:
-        return "TBD"
     converted = money(point["usd"], currency, cents=True)
     fee = point["evidence"]["fee"]
     original = f'{fee["currency"]} {fee["amount"]:,}'
@@ -250,37 +295,27 @@ def stop_evidence(point):
         links.append(f'<a href="{e(point["map_source"])}">Approximate map point</a>')
     fee = record["fee"]
     coverage = f'<p class="caption">{e(fee["coverage"])}</p>' if fee is not None else ""
-    return (coverage + f'<p class="caption">{e(record["gap"])}</p>'
-            + f'<p class="caption">Sources checked {ITINERARY_CHECK_DATE} · {" · ".join(links)}</p>')
+    return coverage + f'<p class="caption">Sources · {" · ".join(links)}</p>'
 
 
 def itinerary_budget(package, plan, stops, currency):
-    priced = [point for point in stops if point["usd"] is not None]
-    rate = ""
-    if priced:
-        total = sum(point["usd"] for point in priced)
-        low_total = any(point["evidence"]["fee"]["starting_at"] for point in priced)
-        qualifier = "at least " if low_total else ""
-        known = money(total, currency, cents=True)
-        remainder = money(land_cost(package) - total, currency, cents=True)
-        note = f"Published prices shown here total {qualifier}{known}. At those prices, {remainder} of the catalog estimate still needs quotes."
-        local_currencies = {point["evidence"]["fee"]["currency"] for point in priced}
-        rate_links = [
-            f'<a href="{e(LOCAL_RATE_SOURCES[code])}">{code} {LOCAL_RATES_PER_USD[code]} per USD</a>'
-            for code in sorted(local_currencies.intersection(LOCAL_RATE_SOURCES))
-        ]
-        if rate_links:
-            rate = f'<p class="caption">Conversion uses {", ".join(rate_links)} and the site’s USD/PKR reference rate.</p>'
-    else:
-        note = "The catalog total is a planning estimate. Current stop charges still need quotes."
+    local_currencies = {point["evidence"]["fee"]["currency"] for point in stops if point["usd"] is not None}
+    rate_links = [
+        f'<a href="{e(LOCAL_RATE_SOURCES[code])}">{code} {LOCAL_RATES_PER_USD[code]} per USD</a>'
+        for code in sorted(local_currencies.intersection(LOCAL_RATE_SOURCES))
+    ]
+    exchange_note = ""
+    if rate_links:
+        exchange_note = f'<p class="caption">Checkpoint conversions use {", ".join(rate_links)} and the site’s USD/PKR exchange rate.</p>'
     lodging = ""
     if package["country"] == "Maldives":
         lodging = (f'<p class="caption">Check whether your accommodation quote includes '
                    f'<a href="{e(GREEN_TAX_SOURCE)}">Maldives Green Tax</a>. The published rates are '
                    f'{money(6, currency)} per taxable stay day at hotels and guesthouses with up to 50 registered rooms '
                    f'on inhabited islands, and {money(12, currency)} at resorts and most other tourist accommodation.</p>')
-    return (f'<section class="notice"><h3>Land cost notes</h3><p>{e(note)}</p>'
-            f'<p>{e(plan["budget"])}</p>{rate}{lodging}</section>')
+    return TEMPLATES["travel-budget"].substitute(
+        price=money(land_cost(package), currency), budget=day_text(plan["budget"]), exchange_note=exchange_note, lodging=lodging,
+    )
 
 
 def package_page(package, currency, reviews, values=None, message="", error=False):
@@ -290,55 +325,40 @@ def package_page(package, currency, reviews, values=None, message="", error=Fals
     itinerary = ITINERARIES.get(package_id)
     reviews_here = [review for review in reviews if review["id"] == package_id]
     tour = TOURS[package["tour"]]
-    guide = guide_cost(package)
     guide_breakdown = ""
-    if guide:
-        guide_breakdown = (f'<dl class="guide-breakdown"><div><dt>Base land estimate</dt><dd>{money(package["usd"], currency)}</dd></div>'
-                           f'<div><dt>Guide allowance</dt><dd>{money(guide, currency)}</dd></div></dl>')
-    ordered = [checkpoint(package, number) for number in range(1, len(package["route"]) + 1)]
+    if package["tour"] == "Guided":
+        base, guide = guide_price_breakdown(package, currency)
+        guide_breakdown = TEMPLATES["guide-breakdown"].substitute(base=base, guide=guide)
+    ordered = route_checkpoints(package)
     map_image = f"/assets/routes/{package_id.lower()}.png?v=geo-1"
     map_alt = " → ".join(point["name"] for point in ordered)
     planning = PACKAGE_PLANNING.get(package_id)
-    daily_notes = "".join(
-        f'<li><h3>Day {day}</h3><p>{e(description)}</p></li>'
-        for day, description in enumerate(DAILY_PLANS[package_id], start=1)
-    )
     notes = []
     for index, point in enumerate(ordered):
-        if itinerary:
-            first_day, last_day = point["first_day"], point["last_day"]
-            dates = f"Day {first_day}" if first_day == last_day else f"Days {first_day}–{last_day}"
-        elif index == 0:
-            dates = "Arrival"
-        elif index == len(ordered) - 1:
-            dates = "Return"
-        else:
-            dates = ""
-        day_label = f'<p class="stop-day">{dates}</p>' if dates else ""
-        price = stop_cost(point, currency)
+        first_day, last_day = point["first_day"], point["last_day"]
+        dates = f"Day {first_day}" if first_day == last_day else f"Days {first_day}–{last_day}"
+        day_label = f'<p class="stop-day"><strong>{dates}</strong></p>'
         stop_id = f'stop-{point["package_id"]}-{point["stop_number"]}'
-        description = point["description"]
-        if planning and 0 < index < len(ordered) - 1:
-            description = planning["visits"][index - 1]
         onward = ""
-        if point.get("onward"):
-            onward = f'<p class="onward-travel"><strong>Onward travel.</strong> {e(point["onward"])}</p>'
+        confirmation = point["confirmation"]
+        confirm = f'<p class="stop-confirmation"><strong>What to confirm</strong> {day_text(confirmation)}</p>'
+        if point.get("onward") and index + 1 < len(ordered):
+            next_id = f'stop-{package_id}-{point["stop_number"] + 1}'
+            onward = TEMPLATES["onward-travel"].substitute(
+                next_id=e(next_id), destination=e(ordered[index + 1]["name"]), description=paragraphs(point["onward"]),
+                confirm=confirm,
+            )
+            confirm = ""
         notes.append(TEMPLATES["checkpoint"].substitute(
             id=e(stop_id), number=point["stop_number"], day_label=day_label,
-            name=e(point["name"]), description=e(description), time=e(point["time"]),
-            price=e(price), onward=onward, evidence=stop_evidence(point),
+            name=e(point["name"]), description=paragraphs(point["description"]),
+            facts=stop_facts(point, currency), onward=onward, confirm=confirm, evidence=stop_evidence(point),
         ))
-    if itinerary:
-        itinerary_intro = (f'<p>{e(itinerary["summary"])}</p>'
-                           '<p class="caption">Transfer times and fares are TBD unless a step lists a published figure.</p>'
-                           + itinerary_budget(package, itinerary, ordered, currency))
-    elif planning:
-        itinerary_intro = (f'<p>{e(planning["summary"])}</p><div class="notice"><h3>What to price</h3>'
-                           f'<p>{e(planning["budget"])}</p></div><p class="caption">Planning outline · Exact transport, '
-                           'admissions and accommodation are TBD until checked for your dates.</p>')
-    else:
-        itinerary_intro = (f'<p>This suggested split covers {package["days"]} days, including transfers and overnight stays. '
-                           'TBD marks figures awaiting verification.</p>')
+    plan = itinerary or planning
+    itinerary_intro = paragraphs(plan["summary"]) if plan else ""
+    budget = itinerary_budget(package, plan, ordered, currency) if plan else ""
+    review_score = rating(package_id, reviews_here)
+    review_list = discussion_feed(reviews_here, True)
     return TEMPLATES["package"].substitute(
         country=e(country), country_url=e("/packages?" + urlencode({"country": country})),
         cover=photo(photo_key, lazy=False), heading=heading(package["title"], kicker=country),
@@ -347,12 +367,10 @@ def package_page(package, currency, reviews, values=None, message="", error=Fals
         price=money(land_cost(package), currency), guide_breakdown=guide_breakdown, tier=e(package["tier"]),
         pace=e(" / ".join(PACES[key] for key in package["pace"])),
         groups=e(" · ".join(GROUPS[key] for key in package["groups"])),
-        rating=rating(package_id, reviews), actions=actions(package_id),
+        rating=f"<p>{review_score}</p>" if review_score else "", actions=actions(package_id),
         consult_url=e("/consultancy?" + urlencode({"package": package_id})),
-        itinerary_intro=itinerary_intro, daily_notes=daily_notes, checkpoints="".join(notes),
-        reviews=discussion([entry for entry in reviews_here if not entry.get("sample")], True),
-        perspectives=fictional_discussion("Fictional trip feedback",
-                                          [entry for entry in reviews_here if entry.get("sample")], True),
+        itinerary_intro=itinerary_intro, budget=budget, checkpoints="".join(notes),
+        reviews=review_list,
         message=flash(message, error),
         review_form=discussion_form(f"/packages/{package_id}#reviews", values or {}, True),
     )
@@ -366,7 +384,7 @@ def story_page(blog, comments, values=None, message="", error=False):
     country = blog["country"]
     cover = blog.get("photos", [None])[0]
     paragraphs = blog.get("paragraphs") or STORY_TEXT[blog["id"]]
-    article = "".join(f"<p>{e(paragraph)}</p>" for paragraph in paragraphs)
+    article = "".join(f"<p>{day_text(paragraph)}</p>" for paragraph in paragraphs)
     resource = STORY_RESOURCES.get(blog["id"])
     source = f'<p class="caption story-source">{link(resource[1], resource[0], "text-link")}</p>' if resource else ""
     description = "Photo supplied by the writer" if cover else photo_credit(country)
@@ -377,8 +395,7 @@ def story_page(blog, comments, values=None, message="", error=False):
         heading=heading(blog["title"], "By " + blog["name"], country),
         cover=photo(country, lazy=False, url=cover, alt="Photo supplied by the writer" if cover else None),
         credit=description, article=article, photos=extra, source=source,
-        message=flash(message, error), comments=discussion([entry for entry in comments_here if not entry.get("sample")]),
-        perspectives=fictional_discussion("Fictional discussion", [entry for entry in comments_here if entry.get("sample")]),
+        message=flash(message, error), comments=discussion_feed(comments_here),
         form=discussion_form(post_url + "#comments", values or {}),
     )
 
@@ -391,22 +408,37 @@ def write_page(values, message="", error=False):
     )
 
 
-def consultancy(currency="USD", package=None):
+def consultancy(currency="USD", package=None, values=None, error="", draft=""):
+    values = values or {}
     configured = bool(FORMSPREE_ID)
-    status = "" if configured else '<p class="notice">The inquiry inbox is awaiting setup. You can see the fields below.</p>'
-    disabled = "" if configured else " disabled"
-    destination = f'https://formspree.io/f/{e(FORMSPREE_ID)}' if configured else "/consultancy"
-    country = package["country"] if package else ""
+    local_url = "/consultancy?" + urlencode({"package": package["id"]}) if package else "/consultancy"
+    destination = f"https://formspree.io/f/{FORMSPREE_ID}" if configured else local_url
+    status = flash(error, True)
+    submit_label = "Send to consultant"
+    disabled = "" if configured or CONSULTANCY_EMAIL else " disabled"
+    if not configured and CONSULTANCY_EMAIL:
+        submit_label = "Prepare email"
+        status += '<p class="caption">Prepare your inquiry here, then send it from your email app.</p>'
+    elif not configured:
+        status += '<p class="notice">The inquiry inbox is awaiting setup.</p>'
+    if draft:
+        status = TEMPLATES["consultancy-draft"].substitute(draft_url=e(draft))
+    country = values.get("destination", package["country"] if package else "")
     photo_key = "Consultancy hikers"
     title = package["title"] if package else ""
     brief = (f'<p class="selected-trip">Planning <strong>{e(title)}</strong></p><input type="hidden" name="package" value="{e(title)}">'
              if title else "")
-    budget_currency = select("budget_currency", "Budget currency", {"USD": "USD", "PKR": "PKR"}, currency, "Choose a currency")
+    budget_currency = select("budget_currency", "Budget currency", {"USD": "USD", "PKR": "PKR"},
+                             values.get("budget_currency", currency), "Choose a currency")
     styles = {"Guided": "Guided", "Self-guided": "Self-guided", "Either": "Either"}
     help_options = {"Routes": "Route and transport", "Stays": "Stays and activities", "Full trip": "The full trip"}
     return TEMPLATES["consultancy"].substitute(
-        cover=photo(photo_key, lazy=False), credit=photo_credit(photo_key), form_action=destination,
+        cover=photo(photo_key, lazy=False), credit=photo_credit(photo_key), form_action=e(destination),
         status=status, brief=brief, country=e(country), budget_currency=budget_currency,
-        travel_style=select("travel_style", "Travel style", styles, first="Any style"),
-        help=select("help", "Help needed", help_options, first="Choose an option"), disabled=disabled,
+        travel_style=select("travel_style", "Travel style", styles, values.get("travel_style", ""), "Any style"),
+        help=select("help", "Help needed", help_options, values.get("help", ""), "Choose an option"),
+        disabled=disabled, submit_label=submit_label,
+        **{field: e(values.get(field, "")) for field in (
+            "name", "email", "departure_city", "travelers", "travel_dates", "budget", "message",
+        )},
     )

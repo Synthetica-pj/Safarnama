@@ -13,7 +13,7 @@ The reference image builds depth around a single scene. Warm windows interrupt c
 ## Page patterns
 
 - **Home.** A wide, blue-hour scene and a trip finder with destination, trip length, and group size. Shortcuts for interests sit on the left and shortcuts for paces on the right at desktop widths. The About us section pairs the team’s story with a Deosai photograph.
-- **Catalog.** One real place photo per package. Destination, price, duration, and tour style remain readable on the card. The filter form is always expanded. It sits in the left column on desktop and above the results on phones. Liked trips can be recalled within the current results.
+- **Catalog.** One real place photo per package. Destination, price, duration, and tour style remain readable on the card. The expanded filters stay in view as results scroll. They sit in the left column on desktop and above the results on phones. Options scroll inside the filter panel when space runs short. Apply filters and Clear filters remain visible. Liked trips can be recalled within the current results.
 - **Package.** A photo header, geographic map with numbered checkpoints and highlighted roads, land estimate, and printable itinerary. Dashed lines mark other connections and stretches without verified road geometry. Reviews sit to the left of the writing area on desktop, and the planning link carries the package into the consultancy form.
 - **Consultancy.** The required fields are name, email, and a destination or shortlist. Dates, departure city, group size, budget, currency, travel style, and other planning details are optional. On narrow screens, the form follows the heading in one column.
 

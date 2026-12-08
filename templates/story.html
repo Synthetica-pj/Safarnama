@@ -6,11 +6,8 @@
     <figcaption>$credit</figcaption>
   </figure>
   <div class="reading article-copy">$article$photos$source</div>
-  <section class="reading" id="comments">
-    <h2>Comments</h2>
-    $message
-    $comments
-    $form
-    $perspectives
+  <section class="discussion-grid blog-discussion" id="comments" aria-labelledby="discussion-title">
+    <div><h2 id="discussion-title">Discussion</h2>$comments</div>
+    <div><h2>Write a comment</h2>$message$form</div>
   </section>
 </article>
