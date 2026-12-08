@@ -4,33 +4,44 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Compare travel packages, plan an itinerary and discover new destinations with Safarnama.">
-  <meta name="theme-color" content="#F2FBED">
+  <meta name="theme-color" content="#F7F5EE">
   <title>$title</title>
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/style.css">
-  $head
-  <script defer src="/assets/main.js"></script>
+  <link rel="stylesheet" href="/assets/style.css?v=dusk-7">
+  <script defer src="/assets/main.js?v=dusk-4"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <div class="frame">
     <header class="topbar">
       <a class="wordmark" href="/" aria-label="Safarnama home"><img src="/assets/mark.svg" alt="" width="33" height="33">Safarnama</a>
-      <nav class="nav-desktop" aria-label="Main navigation">$desktop_nav</nav>
+      <nav class="nav-desktop" aria-label="Main navigation">
+        <a href="/"$home_current>Home</a>
+        <a href="/packages"$packages_current>Packages</a>
+        <a href="/blogs"$blogs_current>Blogs</a>
+        <a href="/consultancy"$consultancy_current>Consultancy</a>
+        <a href="/#about">About us</a>
+        <a href="/#faq">FAQ</a>
+      </nav>
       <form action="/currency" method="post" class="currency" aria-label="Display currency">
         <input type="hidden" name="return" value="$return_url">
-        $currency_buttons
+        <button type="submit" name="currency" value="USD" aria-pressed="$usd_active">USD</button>
+        <button type="submit" name="currency" value="PKR" aria-pressed="$pkr_active">PKR</button>
       </form>
     </header>
     <main id="main" tabindex="-1">$body</main>
     <footer class="site-footer">
       <a class="wordmark" href="/">Safarnama</a>
-      <p>Travel planning for a university class demonstration.</p>
-      <div><a href="/about">About us</a> <a href="/#faq">FAQ</a> <a href="/credits">Photo credits</a></div>
+      <p>Travel planning and stories from the road.</p>
+      <div><a href="/#about">About us</a> <a href="/#faq">FAQ</a></div>
     </footer>
   </div>
-  <nav class="nav-mobile" aria-label="Mobile navigation">$mobile_nav
-    <details><summary>More</summary><div><a href="/about">About us</a><a href="/#faq">FAQ</a><a href="/credits">Photo credits</a></div></details>
+  <nav class="nav-mobile" aria-label="Mobile navigation">
+    <a href="/"$home_current>Home</a>
+    <a href="/packages"$packages_current>Packages</a>
+    <a href="/blogs"$blogs_current>Blogs</a>
+    <a href="/consultancy"$consultancy_current>Consult</a>
+    <details><summary>More</summary><div><a href="/#about">About us</a><a href="/#faq">FAQ</a></div></details>
   </nav>
   <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
 </body>

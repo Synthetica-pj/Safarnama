@@ -1,0 +1,70 @@
+<section class="home-opening" aria-label="Plan a trip">
+  <div class="hero">
+    <img class="hero-photo" src="/assets/karakoram-dusk.webp" alt="" fetchpriority="high" decoding="async">
+    <div class="hero-content">
+      <h1>Find your<br> next safar.</h1>
+      <p>Explore 60 routes across 10 countries. Pick a place, a pace, and how far you’d like to go.</p>
+    </div>
+  </div>
+  <form class="hero-search" action="/packages" method="get" aria-label="Find a travel package">
+    $search
+    <button class="button primary" type="submit">Find trips <span aria-hidden="true">↗</span></button>
+  </form>
+</section>
+<section class="section">
+  <div class="trip-shortcuts">
+    <nav aria-label="Browse packages by interest" class="shortcut-links">
+      <a href="/packages?theme=NH">Nature &amp; hiking <span aria-hidden="true">↗</span></a>
+      <a href="/packages?theme=CH">Culture &amp; history <span aria-hidden="true">↗</span></a>
+      <a href="/packages?theme=FC">Food &amp; culinary <span aria-hidden="true">↗</span></a>
+    </nav>
+    <nav aria-label="Browse packages by pace" class="shortcut-links pace-links">
+      <a href="/packages?pace=A">Adventurous <span aria-hidden="true">↗</span></a>
+      <a href="/packages?pace=R">Relaxed <span aria-hidden="true">↗</span></a>
+      <a href="/packages?pace=M">Moderate <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+  <div class="section-heading">
+    <h2>Featured packages</h2>
+    <a href="/packages" class="button outline">All packages</a>
+  </div>
+  $featured_packages
+</section>
+<section class="section stories">
+  <div class="section-heading">
+    <div><h2>Featured blogs</h2><p>Travel notes from our community.</p></div>
+    <a href="/blogs" class="button outline">All blogs</a>
+  </div>
+  <div class="blog-grid">$featured_blogs</div>
+</section>
+<section class="section about-section" id="about" aria-labelledby="about-title">
+  <div class="about-story">
+    <div class="about-copy">
+      <h2 id="about-title">About Safarnama</h2>
+      <p>Safarnama means travelogue. We’re a first-semester university team that built this site to make planning a trip feel more approachable.</p>
+      <p>Compare guided and self-guided journeys, follow a route day by day, or read travel stories for ideas before you go.</p>
+      <a href="/consultancy" class="button primary">Plan a trip <span aria-hidden="true">↗</span></a>
+    </div>
+    <figure class="about-photo">
+      $about_photo
+      <figcaption>$about_credit</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="section faq" id="faq">
+  <div><h2>Frequently asked questions</h2><p>What to know before you choose a trip.</p></div>
+  <div>
+    <details><summary>What’s included in a package estimate?</summary>
+      <p>The catalog shows an estimated land cost per person for the whole trip. Guided trips include an estimated guide allowance.</p>
+    </details>
+    <details><summary>Can I travel without a guide?</summary>
+      <p>Yes. Choose Self-guided to find independent trips. Confirm any separately booked activities with their operators.</p>
+    </details>
+    <details><summary>Can I change the currency?</summary>
+      <p>Switch between USD and PKR at the top of any page. The switch keeps your filters and uses a single reference rate throughout the site.</p>
+    </details>
+    <details><summary>Do I need an account to browse or share?</summary>
+      <p>The catalog and blogs are open to everyone. Likes stay in your browser, and you can share any package using its direct link.</p>
+    </details>
+  </div>
+</section>

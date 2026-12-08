@@ -1,0 +1,34 @@
+<section class="section consultancy-page">
+  <div class="consult-layout">
+    <div class="consult-intro">
+      <div class="page-heading">
+        <h1>Plan a trip with us</h1>
+        <p>Tell us what you have in mind. A consultant can help narrow down the route, budget, and dates.</p>
+      </div>
+      <figure>
+        $cover
+        <figcaption>$credit</figcaption>
+      </figure>
+    </div>
+    <form class="stack form-box consult-form" action="$form_action" method="post" id="consult-form">
+      <div><h2>Your travel brief</h2><p class="caption">Name, email and a destination are required.</p></div>
+      $status$brief
+      <div class="consult-fields">
+        <label>Name<input name="name" autocomplete="name" maxlength="80" required></label>
+        <label>Email<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+        <label class="form-wide">Destination or shortlist<input name="destination" value="$country" maxlength="150" required></label>
+        <label>Departure city<input name="departure_city" maxlength="100"></label>
+        <label>Number of travelers<input type="number" name="travelers" min="1" max="500" inputmode="numeric"></label>
+        <label class="form-wide">Travel dates or flexibility<input name="travel_dates" maxlength="150" placeholder="For example, April or May, flexible"></label>
+        <label>Budget per person<input type="number" name="budget" min="0" max="100000000" inputmode="numeric"></label>
+        $budget_currency
+        $travel_style
+        $help
+        <label class="form-wide">Interests or access needs <small>Optional. Share only what helps us plan.</small>
+          <textarea name="message" rows="4" maxlength="3000"></textarea></label>
+      </div>
+      <p class="notice" data-consult-status role="status" hidden></p>
+      <button class="button primary" type="submit"$disabled>Send to consultant <span aria-hidden="true">↗</span></button>
+    </form>
+  </div>
+</section>

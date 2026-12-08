@@ -1,6 +1,11 @@
-from datetime import datetime, timedelta
+from decimal import Decimal
 from urllib.parse import urlencode
-from zoneinfo import ZoneInfo
+
+from data.japan_itineraries import JAPAN_EVIDENCE, JAPAN_ITINERARIES
+from data.maldives_itineraries import MALDIVES_EVIDENCE, MALDIVES_ITINERARIES
+from data.pakistan_itineraries import PAKISTAN_EVIDENCE, PAKISTAN_ITINERARIES
+from data.saudi_itineraries import SAUDI_EVIDENCE, SAUDI_ITINERARIES
+from settings import USD_TO_PKR
 
 
 # Approximate map points for the catalog's route order. Broad destination names
@@ -70,10 +75,10 @@ Guraidhoo|3.901|73.467
 Dhigurah|3.530|72.930
 Ari Atoll Reef|3.548|72.923
 North Malé Atoll|4.334|73.534
-Baa Atoll|5.161|73.012
+Baa Atoll|5.156|73.130
 Hanifaru Bay|5.176|73.149
 Utheemu|6.836|73.116
-Addu City|−0.650|73.155
+Addu City|−0.600|73.083
 GAN|−0.693|73.155
 Fuvahmulah|−0.298|73.424
 Thulusdhoo|4.373|73.653
@@ -85,13 +90,13 @@ Shibuya|35.659|139.700
 Tsukiji Outer Market|35.665|139.770
 Akihabara|35.699|139.772
 ITM|34.785|135.438
-Nara|34.685|135.843
+Nara|34.689|135.840
 Fushimi Inari|34.968|135.772
 Kinkaku-ji|35.039|135.729
 Arashiyama|35.017|135.672
 Hakone|35.233|139.107
 Kyoto|35.011|135.768
-Osaka|34.694|135.502
+Osaka|34.687|135.526
 MMJ|36.166|137.923
 Matsumoto|36.238|137.972
 Kamikochi|36.249|137.639
@@ -100,9 +105,9 @@ Shirakawa-go|36.257|136.906
 OKD|43.117|141.381
 Sapporo|43.062|141.354
 Otaru|43.191|140.994
-Shiretoko|44.074|145.119
-Hiroshima|34.386|132.455
-Beppu|33.284|131.491
+Shiretoko|44.122|145.080
+Hiroshima|34.392|132.453
+Beppu|33.317|131.469
 Tokyo|35.681|139.767
 """,
     "Iran": """
@@ -343,14 +348,34 @@ SOURCES = {
 }
 
 VISIT_TIMES = {"Fushimi Inari": "2–3 hours for the full mountain loop"}
+ITINERARIES = PAKISTAN_ITINERARIES | SAUDI_ITINERARIES | MALDIVES_ITINERARIES | JAPAN_ITINERARIES
+ITINERARY_EVIDENCE = {
+    "Pakistan": PAKISTAN_EVIDENCE,
+    "Saudi Arabia": SAUDI_EVIDENCE,
+    "Maldives": MALDIVES_EVIDENCE,
+    "Japan": JAPAN_EVIDENCE,
+}
+ITINERARY_CHECK_DATE = "7 December 2026"
+
+LOCAL_RATES_PER_USD = {"PKR": USD_TO_PKR, "SAR": Decimal("3.75"), "JPY": Decimal("160.94")}
+LOCAL_RATE_SOURCES = {
+    "SAR": "https://www.sama.gov.sa/en-US/MediaCenter/News/Pages/news-557.aspx",
+    "JPY": "https://www.boj.or.jp/statistics/market/forex/fxdaily/fxlist/fx261204.pdf#page=1",
+}
 
 
-def checkpoint(stop, country, index):
+def checkpoint(package, stop_number):
+    """Find a numbered stop in one package, counting the arrival airport as 1."""
+    route = package["route"]
+    if not 1 <= stop_number <= len(route):
+        raise IndexError("Stop number is outside the package route.")
+    country = package["country"]
+    stop = route[stop_number - 1]
     position = COORDINATES[country].get(stop)
     airport = AIRPORTS.get(stop)
     name = f"{airport[1]} ({stop})" if airport else stop
     if airport:
-        description = ("Start at the catalog gateway and allow time for the first transfer." if index == 0
+        description = ("Start at the catalog gateway and allow time for the first transfer." if stop_number == 1
                        else "Return to the gateway and leave a buffer before the departure.")
     else:
         description = NOTES.get(stop, f"Leave time for this stop in {country} and confirm local access and onward transport.")
@@ -358,50 +383,26 @@ def checkpoint(stop, country, index):
     if position:
         latitude, longitude = position
         map_source = "https://www.openstreetmap.org/?" + urlencode({"mlat": latitude, "mlon": longitude}) + f"#map=12/{latitude}/{longitude}"
-    return {"name": name, "position": position, "time": VISIT_TIMES.get(stop, "TBD"), "usd": None,
-            "description": description, "source": SOURCES.get(stop, map_source)}
+    point = {
+        "package_id": package["id"],
+        "stop_number": stop_number,
+        "name": name,
+        "position": position,
+        "time": VISIT_TIMES.get(stop, "TBD"),
+        "usd": None,
+        "description": description,
+        "source": SOURCES.get(stop, map_source),
+    }
+    itinerary = ITINERARIES.get(package["id"])
+    if itinerary is None:
+        return point
 
-
-# Representative routing for the class demo, not a booking schedule. Each
-# example date is generated from the current date so the presentation stays usable.
-EMIRATES = ("EK", "Emirates")
-TURKISH = ("TK", "Turkish Airlines")
-QATAR = ("QR", "Qatar Airways")
-SAUDIA = ("SV", "Saudia")
-AIR_CHINA = ("CA", "Air China")
-PIA = ("PK", "Pakistan International Airlines")
-
-INBOUND = {
-    "Saudi Arabia": [(SAUDIA, "ISB JED", "5 hr 30 min"), (SAUDIA, "KHI JED", "4 hr 30 min")],
-    "Maldives": [(EMIRATES, "KHI DXB MLE", "9 hr"), (QATAR, "ISB DOH MLE", "10 hr")],
-    "Japan": [(EMIRATES, "ISB DXB HND", "17 hr"), (EMIRATES, "KHI DXB HND", "16 hr")],
-    "Iran": [(EMIRATES, "KHI DXB IKA", "7 hr"), (EMIRATES, "ISB DXB IKA", "8 hr")],
-    "Turkey": [(TURKISH, "ISB IST", "6 hr 15 min"), (TURKISH, "KHI IST", "6 hr 5 min")],
-    "Mongolia": [(TURKISH, "KHI IST UBN", "18 hr"), (TURKISH, "ISB IST UBN", "18 hr")],
-    "Uzbekistan": [(TURKISH, "LHE IST TAS", "13 hr"), (TURKISH, "KHI IST TAS", "13 hr")],
-    "China": [(AIR_CHINA, "ISB PEK", "5 hr 45 min"), (EMIRATES, "KHI DXB PEK", "13 hr")],
-    "Egypt": [(EMIRATES, "KHI DXB CAI", "9 hr"), (QATAR, "LHE DOH CAI", "9 hr")],
-    "Pakistan": [(SAUDIA, "JED KHI", "4 hr 15 min"), (EMIRATES, "MLE DXB KHI", "8 hr"),
-                 (EMIRATES, "HND DXB ISB", "17 hr"), (EMIRATES, "IKA DXB KHI", "7 hr"),
-                 (TURKISH, "IST ISB", "5 hr 45 min"), (TURKISH, "UBN IST KHI", "18 hr"),
-                 (TURKISH, "TAS IST LHE", "13 hr"), (AIR_CHINA, "PEK ISB", "6 hr"),
-                 (EMIRATES, "CAI DXB KHI", "9 hr"), (PIA, "KHI ISB", "2 hr")],
-}
-
-
-def proposed_flights(country):
-    options = INBOUND.get(country)
-    if not options:
-        return []
-    today = datetime.now(ZoneInfo("Asia/Karachi")).date()
-    flights = []
-    for index in range(10):
-        (code, airline), route, duration = options[index % len(options)]
-        date = today + timedelta(days=2 + index * 5)
-        stops = route.split()
-        flights.append({
-            "id": f"{stops[0]}-{stops[-1]}-{date:%m%d}",
-            "airline": airline, "code": code, "stops": stops, "duration": duration,
-            "label": f"{date:%a, %d %b %Y}", "time": ("08:30", "13:20", "20:15")[index % 3],
-        })
-    return flights
+    point.update(itinerary["stops"][stop_number - 1])
+    record = ITINERARY_EVIDENCE[country][stop]
+    point["evidence"] = record
+    point["map_source"] = map_source
+    fee = record["fee"]
+    if fee is not None:
+        local_rate = LOCAL_RATES_PER_USD[fee["currency"]]
+        point["usd"] = Decimal(fee["amount"]) / local_rate
+    return point

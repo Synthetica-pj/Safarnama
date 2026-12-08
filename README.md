@@ -8,12 +8,18 @@ From the Safarnama folder, run `python3 app.py` and open `http://127.0.0.1:8000`
 
 ## Make a change
 
-The supplied Hunza Valley Classic record is PK1 in `data/catalog.py`. Its price is 600 USD for seven days. `catalog.py` uses the daily cost to place it in a country-relative budget tier. `views.py` reads the same record for the catalog card and the detail page. To change a map coordinate or a stop note, open `data/routes.py`. All six sample blogs share one page, with briefs and discussions in `data/seed.py` and article text and photo credits in `data/stories.py`.
+The supplied Hunza Valley Classic record is PK1 in `data/catalog.py`. Its seven-day base estimate is $600. Guided packages add the demo allowance in `settings.py`, which brings PK1 to $740 per person. `catalog.py` uses the total daily cost to place each package in a country-relative budget tier. Open `/packages/PK1#stop-PK1-4` for Attabad Lake, the fourth route point when the arrival airport is counted as stop 1. The detail page shows the onward leg, linked evidence, and labeled sample reviews.
+
+Edit page layouts in `templates/` and styling in `public/assets/style.css`. Python supplies the catalog, prices, and form handling. Edit daily plans in `data/daily_plans.py`, checkpoint evidence and coordinates in `data/routes.py`, and the sample articles in `data/stories.py`.
+
+The site serves pre-rendered PNG maps with numbered checkpoints. Solid lines follow road geometry from OSRM and OpenStreetMap. Dashed lines mark other connections or stretches without verified road geometry. The geographic background uses Natural Earth. [Natural Earth](https://www.naturalearthdata.com/) · [OpenStreetMap copyright](https://www.openstreetmap.org/copyright) · [OSRM routing service](https://routing.openstreetmap.de/about.html)
+
+To regenerate a map, run `python3 scripts/draw_route_maps.py JP2` with `rsvg-convert` installed. Omit the package ID to export the full catalog. The script downloads the source geography when needed, waits between routing requests and caches both sources. Browsing the finished maps requires no routing service.
 
 ## Vercel configuration
 
-- `USD_TO_PKR` is optional. It overrides the default indicative selling rate of 276.4990 PKR per USD from the [State Bank of Pakistan on 4 December 2026](https://www.sbp.org.pk/assets/document/weighted-average-customer-exchange-rates-04-Decemeber-2026.pdf).
+- The approved demo rate is 276.4990 PKR per USD. The optional `USD_TO_PKR` setting can override it. [State Bank of Pakistan rate used for the demo, 4 December 2026](https://www.sbp.org.pk/assets/document/weighted-average-customer-exchange-rates-04-Decemeber-2026.pdf)
 - `FORMSPREE_ID` enables the inquiry form after the owner sets up the destination inbox.
 - New blog posts, reviews, photos and comments live in one temporary worker’s memory. Seed content ships with every instance.
-- Route points and flight examples are planning data. The site uses illustrative departure dates and times. Travelers should check with the carrier. Unverified checkpoint durations and spending appear as TBD.
-- Photo credits and license links are available at `/credits`.
+- Route points and daily plans are planning data. Unverified checkpoint durations and spending appear as TBD.
+- Destination photo captions name the photographer and location. Photographer links open the original source, with license details.

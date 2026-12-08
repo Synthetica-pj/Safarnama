@@ -1,0 +1,19 @@
+<section class="section narrow">
+  <div class="page-heading">
+    <h1>Write a blog</h1>
+    <p>Share a trip and what you learned along the way.</p>
+  </div>
+  $message
+  <form class="stack form-box" action="/blogs/write" method="post" enctype="multipart/form-data" id="blog-form">
+    <label>Name<input name="name" maxlength="80" autocomplete="name" value="$name" required></label>
+    <label>Email<input type="email" name="email" autocomplete="email" maxlength="254" required>
+      <small>Your email stays private.</small></label>
+    <label>Title<input name="title" maxlength="130" value="$title" required></label>
+    $country
+    <label>Story<textarea name="text" maxlength="8000" rows="9" required>$text</textarea></label>
+    <label>Photos<input name="photos" type="file" accept="image/jpeg,image/png" multiple required>
+      <small>Choose 1–3 JPG or PNG pictures. The first picture becomes the cover.</small></label>
+    <p class="notice error" data-form-error hidden role="alert"></p>
+    <button class="button primary">Publish story</button>
+  </form>
+</section>

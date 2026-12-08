@@ -18,6 +18,35 @@ try {
   // The buttons still work on this page when browser storage is unavailable.
 }
 
+const savedToggle = document.querySelector("[data-saved-only]");
+const catalogResults = document.querySelector("[data-catalog-results]");
+const resultCount = document.querySelector("[data-result-count]");
+const noSaved = document.querySelector("[data-no-saved]");
+const noMatch = catalogResults?.querySelector(".empty:not([data-no-saved])");
+const resultCards = catalogResults?.querySelectorAll("[data-package-id]");
+let savedOnly = false;
+
+function renderSavedTrips() {
+  if (!savedToggle) return;
+  let visible = 0;
+  for (const card of resultCards) {
+    card.hidden = savedOnly && !likes.has(card.dataset.packageId);
+    if (!card.hidden) visible += 1;
+  }
+  savedToggle.setAttribute("aria-pressed", String(savedOnly));
+  resultCount.textContent = `${visible} ${visible === 1 ? "package" : "packages"}`;
+  noSaved.hidden = !savedOnly || visible !== 0;
+  if (noMatch) noMatch.hidden = savedOnly;
+}
+
+if (savedToggle) {
+  savedToggle.hidden = false;
+  savedToggle.addEventListener("click", () => {
+    savedOnly = !savedOnly;
+    renderSavedTrips();
+  });
+}
+
 function renderLikes() {
   for (const button of document.querySelectorAll("[data-like]")) {
     const selected = likes.has(button.dataset.like);
@@ -38,9 +67,17 @@ for (const button of document.querySelectorAll("[data-like]")) {
       // Stay usable in browsers that restrict storage.
     }
     renderLikes();
+    renderSavedTrips();
+    if (savedOnly && button.closest("[data-package-id]")?.hidden) savedToggle.focus();
   });
 }
 renderLikes();
+
+const printTrip = document.querySelector("[data-print-trip]");
+if (printTrip) {
+  printTrip.hidden = false;
+  printTrip.addEventListener("click", () => window.print());
+}
 
 for (const button of document.querySelectorAll("[data-share]")) {
   button.addEventListener("click", async () => {
@@ -62,21 +99,9 @@ for (const button of document.querySelectorAll("[data-share]")) {
   });
 }
 
-const flightRow = document.querySelector(".flight-row");
-for (const button of document.querySelectorAll("[data-scroll]")) {
-  button.addEventListener("click", () => {
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    flightRow.scrollBy({left: Number(button.dataset.scroll) * flightRow.clientWidth * .82, behavior: reduced ? "instant" : "smooth"});
-  });
-}
-
 const filterCountry = document.querySelector("#filters select[name=country]");
 if (filterCountry) {
-  filterCountry.addEventListener("change", () => {
-    const previous = filterCountry.form.querySelector("input[name=flight]");
-    if (previous) previous.remove();
-    filterCountry.form.requestSubmit();
-  });
+  filterCountry.addEventListener("change", () => filterCountry.form.requestSubmit());
 }
 
 const blogForm = document.querySelector("#blog-form");

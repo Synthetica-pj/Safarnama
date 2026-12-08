@@ -1,0 +1,36 @@
+<div class="section catalog">
+  <header class="catalog-heading">
+    <div>
+      $heading
+      <p class="catalog-price-note">Package prices do not include flights.</p>
+    </div>
+    $cover
+  </header>
+  <div class="catalog-layout">
+    <aside class="catalog-filter filter-panel" aria-labelledby="filter-title">
+      <h2 id="filter-title">Filter trips</h2>
+      <form action="/packages" class="filters" method="get" id="filters">
+        <div class="filter-fields">
+          $destination
+          <div class="filter-grid">$filters</div>
+          <p class="caption">Budget tiers vary by country.</p>
+        </div>
+        <div class="filter-actions">
+          <button type="submit" class="button primary">Apply filters</button>
+          <a class="button outline" href="$reset_link">Clear filters</a>
+        </div>
+      </form>
+    </aside>
+    <div class="catalog-main">
+      $chips
+      <section class="results" data-catalog-results>
+        <header class="section-heading">
+          <h2 data-result-count aria-live="polite">$result_count</h2>
+          <button type="button" class="button outline" data-saved-only aria-pressed="false" hidden>♡ Liked trips</button>
+        </header>
+        <p class="empty" data-no-saved hidden>None of these trips are liked yet. Select Like on a package to find it here.</p>
+        $results
+      </section>
+    </div>
+  </div>
+</div>

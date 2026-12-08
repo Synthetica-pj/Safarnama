@@ -1,7 +1,7 @@
 from decimal import Decimal, ROUND_HALF_UP
 
 from data.catalog import PACKAGES
-from settings import USD_TO_PKR
+from settings import GUIDE_DAILY_USD, USD_TO_PKR
 
 
 COUNTRIES = list(dict.fromkeys(package["country"] for package in PACKAGES))
@@ -14,8 +14,16 @@ TIERS = ("Low", "Medium", "High")
 PACKAGES_BY_ID = {package["id"]: package for package in PACKAGES}
 
 
+def guide_cost(package):
+    return GUIDE_DAILY_USD * package["days"] if package["tour"] == "Guided" else Decimal(0)
+
+
+def land_cost(package):
+    return Decimal(package["usd"]) + guide_cost(package)
+
+
 def daily_price(package):
-    return Decimal(package["usd"]) / package["days"]
+    return land_cost(package) / package["days"]
 
 
 def country_packages(country):
@@ -28,11 +36,12 @@ for country in COUNTRIES:
         package["tier"] = TIERS[position // 2]
 
 
-def money(amount, currency):
+def money(amount, currency, *, cents=False):
     amount = Decimal(amount)
     if currency == "PKR":
         amount *= USD_TO_PKR
-    rounded = amount.quantize(Decimal("1"), rounding=ROUND_HALF_UP)
+    precision = Decimal("0.01") if cents and currency == "USD" else Decimal("1")
+    rounded = amount.quantize(precision, rounding=ROUND_HALF_UP)
     return f"PKR {rounded:,}" if currency == "PKR" else f"${rounded:,}"
 
 
@@ -47,7 +56,7 @@ def matching_packages(query):
     matches = []
     country = query.get("country", [""])[0]
     groups = [
-        ("tour", lambda p: TOURS if p["tour"] == "Both" else [p["tour"]]),
+        ("tour", lambda p: [p["tour"]]),
         ("group", lambda p: p["groups"]),
         ("days", lambda p: ["short" if p["days"] <= 7 else "medium" if p["days"] <= 14 else "long"]),
         ("budget", lambda p: [p["tier"]]),
@@ -60,9 +69,3 @@ def matching_packages(query):
         if all(not query.get(key) or set(query[key]).intersection(values(package)) for key, values in groups):
             matches.append(package)
     return matches
-
-
-def other_packages(matches, country):
-    displayed = {package["id"] for package in matches}
-    countries = {country} if country else {package["country"] for package in matches}
-    return [package for package in PACKAGES if package["country"] in countries and package["id"] not in displayed]

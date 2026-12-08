@@ -1,0 +1,64 @@
+<div class="section detail">
+  <a class="back" href="$country_url">‹ Packages in $country</a>
+  <div class="detail-hero">
+    $cover
+    <div>
+      $heading
+      <p class="hero-facts">$days days <span aria-hidden="true">·</span> $tour</p>
+    </div>
+  </div>
+  <p class="caption detail-credit">$credit</p>
+  <div class="detail-rail">
+    <nav aria-label="On this package page">
+      <a href="#route">Route &amp; price</a><a href="#itinerary">Itinerary</a><a href="#reviews">Reviews</a>
+    </nav>
+    <button type="button" class="button outline" data-print-trip hidden>Print itinerary</button>
+  </div>
+  <div class="detail-grid" id="route">
+    <figure class="map-shell">
+      <h2>Route map</h2>
+      <img src="$map_image" alt="$map_alt" width="1200" height="690" decoding="async" aria-describedby="map-description">
+      <figcaption>
+        <div class="map-details">
+          <p id="map-description">Solid lines follow mapped roads. Dashed lines show other or unverified connections. Numbers match the itinerary.</p>
+          <a href="$map_image" class="text-link" target="_blank" rel="noopener">Open full-size map ↗</a>
+        </div>
+        <p class="caption map-attribution">
+          <a href="https://www.naturalearthdata.com/">Natural Earth</a> ·
+          <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> ·
+          <a href="https://routing.openstreetmap.de/about.html">OSRM routing</a> ·
+          <a href="https://www.openstreetmap.org/fixthemap">Fix the map</a>
+        </p>
+      </figcaption>
+    </figure>
+    <aside class="summary">
+      <h2>Trip summary</h2>
+      <p class="price">$price</p>
+      <p class="caption">Estimated land cost per person. Flights are excluded.</p>
+      $guide_breakdown
+      <p><strong>$days days</strong> · $tier budget</p>
+      <p>$tour · $pace</p>
+      <p>$groups</p>
+      <p>$rating</p>
+      $actions
+      <a href="$consult_url" class="button primary">Plan this trip</a>
+    </aside>
+  </div>
+  <div class="trip-body">
+    <section class="itinerary" id="itinerary">
+      <h2>Day-by-day itinerary</h2>
+      $itinerary_intro
+      <ol class="daily-plan">$daily_notes</ol>
+      <h2>Route checkpoints</h2>
+      <ol class="stops">$checkpoints</ol>
+    </section>
+    <section class="review-grid" id="reviews">
+      <div>
+        <h2>Package reviews</h2>
+        $reviews
+        $perspectives
+      </div>
+      <div><h2>Write a review</h2>$message$review_form</div>
+    </section>
+  </div>
+</div>

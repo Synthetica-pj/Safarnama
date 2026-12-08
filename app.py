@@ -6,7 +6,7 @@ from http import HTTPStatus
 from http.cookies import CookieError, SimpleCookie
 from pathlib import Path
 from threading import Lock
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, urlencode, urlsplit
 from uuid import uuid4
 from wsgiref.simple_server import make_server
 
@@ -19,6 +19,8 @@ from settings import BLOCKED_WORDS, MAX_FORM_BYTES, MAX_GUEST_POSTS, MAX_PHOTO_B
 PUBLIC = (Path(__file__).parent / "public").resolve()
 GUEST_BLOGS = []
 GUEST_PHOTOS = {}
+GUEST_REVIEWS = []
+GUEST_COMMENTS = []
 GUEST_LOCK = Lock()
 MAX_DISCUSSION_ENTRIES = 300
 EMAIL = re.compile(r"[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}")
@@ -133,7 +135,7 @@ def publish_story(fields, photos):
     }
     with GUEST_LOCK:
         if len(GUEST_BLOGS) >= MAX_GUEST_POSTS:
-            raise FormError("This demo instance has reached its story limit.")
+            raise FormError("The story limit has been reached.")
         GUEST_BLOGS.insert(0, entry)
         GUEST_PHOTOS.update(zip(photo_paths, photos))
     return key
@@ -150,7 +152,7 @@ def add_discussion(entries, record_id, fields, review=False):
         item["stars"] = int(stars)
     with GUEST_LOCK:
         if len(entries) >= MAX_DISCUSSION_ENTRIES:
-            raise FormError("This demo instance has reached its discussion limit.")
+            raise FormError("The discussion limit has been reached.")
         entries.append(item)
 
 
@@ -188,10 +190,12 @@ def app(environ, start):
         query = parse_qs(raw_query, max_num_fields=50)
     except ValueError:
         return response(start, 400, b"Too many search filters.")
+    if path == "/packages" or path.startswith("/packages/"):
+        if query.pop("flight", None) is not None:
+            raw_query = urlencode(query, doseq=True)
     return_url = path + ("?" + raw_query if raw_query else "")
     currency = preferred_currency(environ)
     status = 200
-    map_page = False
     if path.startswith(("/assets/", "/guest-photo/")):
         return serve_asset(path, start, method)
     if path == "/currency" and method == "POST":
@@ -206,24 +210,21 @@ def app(environ, start):
     if method not in {"GET", "HEAD", "POST"}:
         return response(start, 405, headers=[("Allow", "GET, HEAD, POST")])
     if path == "/" and method != "POST":
-        title, body = "Find your next safar", views.home(currency, REVIEWS, BLOGS)
+        title, body = "Find your next safar", views.home(currency, GUEST_REVIEWS, BLOGS)
     elif path == "/packages" and method != "POST":
-        title, body = "Packages", views.catalog_page(query, currency, REVIEWS)
+        title, body = "Packages", views.catalog_page(query, currency, GUEST_REVIEWS)
     elif path.startswith("/packages/") and (package := PACKAGES_BY_ID.get(path.removeprefix("/packages/"))):
         title = package["title"]
-        map_page = True
         form = {}
         message = "Review posted." if query.get("review") == ["posted"] else ""
         if method == "POST":
             try:
                 form, _ = form_data(environ)
-                add_discussion(REVIEWS, package["id"], form, True)
-                flight = query.get("flight", [""])[0]
-                safe_flight = "&flight=" + flight if re.fullmatch(r"[A-Z\d-]{1,20}", flight) else ""
-                return redirect(start, path + "?review=posted" + safe_flight + "#reviews")
+                add_discussion(GUEST_REVIEWS, package["id"], form, True)
+                return redirect(start, path + "?review=posted#reviews")
             except FormError as error:
                 status, message = 422, str(error)
-        body = views.package_page(package, currency, REVIEWS, query, form, message, status == 422)
+        body = views.package_page(package, currency, GUEST_REVIEWS + REVIEWS, form, message, status == 422)
     elif path == "/blogs" and method != "POST":
         title, body = "Travel blogs", views.blogs_page(GUEST_BLOGS + BLOGS)
     elif path == "/blogs/write":
@@ -245,22 +246,20 @@ def app(environ, start):
         if method == "POST":
             try:
                 form, _ = form_data(environ)
-                add_discussion(COMMENTS, blog["id"], form)
+                add_discussion(GUEST_COMMENTS, blog["id"], form)
                 return redirect(start, path + "?comment=posted#comments")
             except FormError as error:
                 status, message = 422, str(error)
-        body = views.story_page(blog, COMMENTS, form, message, status == 422)
+        body = views.story_page(blog, GUEST_COMMENTS + COMMENTS, form, message, status == 422)
     elif path == "/consultancy" and method != "POST":
-        title, body = "Consultancy", views.consultancy()
+        title, body = "Consultancy", views.consultancy(currency, PACKAGES_BY_ID.get(query.get("package", [""])[0]))
     elif path == "/about" and method != "POST":
-        title, body = "About us", views.about()
-    elif path == "/credits" and method != "POST":
-        title, body = "Photo credits", views.credits()
+        return redirect(start, "/#about")
     else:
         status = 404
         title = "Page not found"
-        body = '<section class="section narrow"><h1>Page not found</h1><p>That page may have moved.</p><a href="/packages">Browse packages</a></section>'
-    html = views.layout(title, body, path, currency, return_url, map_page).encode()
+        body = views.TEMPLATES["not-found"].template
+    html = views.layout(title, body, path, currency, return_url).encode()
     return response(start, status, b"" if method == "HEAD" else html,
                     [("Content-Type", "text/html; charset=utf-8"), ("Cache-Control", "no-store")])
 
