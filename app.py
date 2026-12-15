@@ -1,3 +1,5 @@
+"""Run Safarnama locally and handle web requests on Vercel."""
+
 import mimetypes
 import re
 from email import policy
@@ -6,7 +8,7 @@ from http import HTTPStatus
 from http.cookies import CookieError, SimpleCookie
 from pathlib import Path
 from threading import Lock
-from urllib.parse import parse_qs, quote, urlencode, urlsplit
+from urllib.parse import parse_qs, quote, urlsplit
 from uuid import uuid4
 from wsgiref.simple_server import make_server
 
@@ -14,7 +16,7 @@ import views
 from catalog import COUNTRIES, PACKAGES_BY_ID
 from data.seed import BLOGS, COMMENTS, REVIEWS
 from settings import (
-    BLOCKED_WORDS, CONSULTANCY_EMAIL, FORMSPREE_ID, MAX_FORM_BYTES,
+    BLOCKED_WORDS, CONSULTANCY_EMAIL, MAX_FORM_BYTES,
     MAX_GUEST_POSTS, MAX_PHOTO_BYTES, MAX_PHOTOS,
 )
 
@@ -44,6 +46,7 @@ def redirect(start, path, headers=()):
 
 
 def preferred_currency(environ):
+    # Carry over the preference saved by the previous site version.
     cookies = SimpleCookie()
     try:
         cookies.load(environ.get("HTTP_COOKIE", ""))
@@ -54,6 +57,7 @@ def preferred_currency(environ):
 
 
 def form_data(environ):
+    """Read text fields and any uploaded photos from a browser form."""
     origin = environ.get("HTTP_ORIGIN")
     host = environ.get("HTTP_HOST", "")
     if origin and urlsplit(origin).netloc.lower() != host.lower():
@@ -191,6 +195,7 @@ def add_discussion(entries, record_id, fields, review=False):
 
 
 def serve_asset(path, start, method):
+    """Serve public assets and temporary photos uploaded with a blog post."""
     if method not in {"GET", "HEAD"}:
         return response(start, 405, headers=[("Allow", "GET, HEAD")])
     if path.startswith("/guest-photo/"):
@@ -209,14 +214,8 @@ def serve_asset(path, start, method):
     return response(start, 200, b"" if method == "HEAD" else body, headers)
 
 
-def safe_return(value):
-    # The currency switch may only return to a page on this site.
-    if value.startswith("/") and not value.startswith("//") and not any(char in value for char in "\\\r\n"):
-        return value
-    return "/"
-
-
 def app(environ, start):
+    """Choose the page or form action for the requested URL."""
     path = environ.get("PATH_INFO", "/").rstrip("/") or "/"
     method = environ.get("REQUEST_METHOD", "GET")
     raw_query = environ.get("QUERY_STRING", "")
@@ -224,29 +223,15 @@ def app(environ, start):
         query = parse_qs(raw_query, max_num_fields=50)
     except ValueError:
         return response(start, 400, b"Too many search filters.")
-    if path == "/packages" or path.startswith("/packages/"):
-        if query.pop("flight", None) is not None:
-            raw_query = urlencode(query, doseq=True)
-    return_url = path + ("?" + raw_query if raw_query else "")
-    currency = preferred_currency(environ)
     status = 200
     if path.startswith(("/assets/", "/guest-photo/")):
         return serve_asset(path, start, method)
-    if path == "/currency" and method == "POST":
-        try:
-            values, _ = form_data(environ)
-        except FormError:
-            return redirect(start, "/")
-        code = "PKR" if values.get("currency") == "PKR" else "USD"
-        secure = "; Secure" if environ.get("wsgi.url_scheme") == "https" or environ.get("HTTP_X_FORWARDED_PROTO") == "https" else ""
-        return redirect(start, safe_return(values.get("return", "/")),
-                        [("Set-Cookie", f"currency={code}; Path=/; Max-Age=31536000; SameSite=Lax; HttpOnly{secure}")])
     if method not in {"GET", "HEAD", "POST"}:
         return response(start, 405, headers=[("Allow", "GET, HEAD, POST")])
     if path == "/" and method != "POST":
-        title, body = "Find your next safar", views.home(currency, GUEST_REVIEWS + REVIEWS, BLOGS)
+        title, body = "Find your next safar", views.home(GUEST_REVIEWS + REVIEWS, BLOGS)
     elif path == "/packages" and method != "POST":
-        title, body = "Packages", views.catalog_page(query, currency, GUEST_REVIEWS + REVIEWS)
+        title, body = "Packages", views.catalog_page(GUEST_REVIEWS + REVIEWS)
     elif path.startswith("/packages/") and (package := PACKAGES_BY_ID.get(path.removeprefix("/packages/"))):
         title = package["title"]
         form = {}
@@ -258,7 +243,7 @@ def app(environ, start):
                 return redirect(start, path + "?review=posted#reviews")
             except FormError as error:
                 status, message = 422, str(error)
-        body = views.package_page(package, currency, GUEST_REVIEWS + REVIEWS, form, message, status == 422)
+        body = views.package_page(package, GUEST_REVIEWS + REVIEWS, form, message, status == 422)
     elif path == "/blogs" and method != "POST":
         title, body = "Travel blogs", views.blogs_page(GUEST_BLOGS + BLOGS)
     elif path == "/blogs/write":
@@ -290,21 +275,21 @@ def app(environ, start):
         package = PACKAGES_BY_ID.get(query.get("package", [""])[0])
         fields, message, draft = {}, "", ""
         if method == "POST":
-            if not CONSULTANCY_EMAIL or FORMSPREE_ID:
+            if not CONSULTANCY_EMAIL:
                 return response(start, 405, headers=[("Allow", "GET, HEAD")])
             try:
                 fields, _ = form_data(environ)
                 draft = consultancy_email_draft(fields, package)
             except FormError as error:
                 status, message = 422, str(error)
-        body = views.consultancy(currency, package, fields, message, draft)
+        body = views.consultancy(package, fields, message, draft)
     elif path == "/about" and method != "POST":
         return redirect(start, "/#about")
     else:
         status = 404
         title = "Page not found"
-        body = views.TEMPLATES["not-found"].template
-    html = views.layout(title, body, path, currency, return_url).encode()
+        body = views.render_template("not-found")
+    html = views.layout(title, body, path, preferred_currency(environ)).encode()
     return response(start, status, b"" if method == "HEAD" else html,
                     [("Content-Type", "text/html; charset=utf-8"), ("Cache-Control", "no-store")])
 

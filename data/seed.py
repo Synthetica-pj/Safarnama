@@ -1,6 +1,8 @@
 # Class presentation content from the supplied project brief.
 
-from data.demo_reviews import sample_reviews
+from random import Random
+
+from data.profile_reviews import build_profile_reviews
 
 BLOGS = [{'id': '1',
   'title': 'Seven Days in Hunza: What I Wish I Knew Before Going',
@@ -37,7 +39,7 @@ BLOGS = [{'id': '1',
   'country': 'Egypt',
   'summary': 'How to get around Cairo, compare prices in Khan el-Khalili and plan a separate morning at Giza.'}]
 
-REVIEWS = sample_reviews([{'id': 'PK1',
+REVIEWS = build_profile_reviews([{'id': 'PK1',
   'name': 'Faizan Ahmed',
   'stars': 5,
   'text': 'Beautiful route and a very good guide. The Attabad Lake stop was the highlight for our '
@@ -129,6 +131,8 @@ for story_id, examples in {
         ("Noor Raza", "One of us is a first-time snorkeler. I’ve added equipment fit and a suitable entry point to the questions for the operator."),
         ("Nida Akram", "The village lunch and walk are now our rough-sea backup. I like having something ready for that day."),
         ("Uzair Ahmed", "I hadn’t factored in the pier-to-airport ride on the final day. We’ll keep that morning free."),
+        ("Sana Malik", "I’m asking the guesthouse which dock to use before choosing between the public boat and a speedboat."),
+        ("Adil Khan", "We’ll keep one afternoon free so we can move the snorkel trip if the sea is rough."),
     ),
     "5": (
         ("Farah Tufail", "Putting Arashiyama and its riverside walk on the same day saved us a cross-city lunch transfer."),
@@ -136,6 +140,9 @@ for story_id, examples in {
         ("Amna Zafar", "I’m allowing an extra block for the slopes and side streets around Kiyomizu instead of adding another temple."),
         ("Taha Mahmood", "The rain version helped me choose which activities to reserve first and which ones to keep open."),
         ("Rida Saleem", "We’ll leave the final afternoon free in case the garden we picked works better on a different day."),
+        ("Dania Ahmed", "I’m noting the entrance and nearest bus stop for each temple so we can choose a shorter route in the rain."),
+        ("Kiran Shah", "A separate morning for Nara gives us time to see the park without rushing back to Kyoto."),
+        ("Nadia Rauf", "We’ll pick a meeting point near the station in case some of us want to finish the hill walk earlier."),
     ),
     "6": (
         ("Sara Nawaz", "Giving the market its own meal break takes the pressure off choosing a souvenir in the first shop."),
@@ -145,6 +152,9 @@ for story_id, examples in {
         ("Hiba Tariq", "Checking what the stated price includes is the first bargaining tip I’ll put in my notes."),
     ),
 }.items():
-    COMMENTS.extend({"id": story_id, "name": name, "text": comment} for name, comment in examples)
+    rng = Random(f"blog:{story_id}")
+    supplied = sum(comment["id"] == story_id for comment in COMMENTS)
+    additional = rng.randint(2, 10) - supplied
+    COMMENTS.extend({"id": story_id, "name": name, "text": text} for name, text in rng.sample(examples, additional))
 
-COMMENTS = [dict(comment, sample=True) for comment in COMMENTS]
+COMMENTS = [dict(comment, from_profile=True) for comment in COMMENTS]

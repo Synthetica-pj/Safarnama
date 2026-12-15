@@ -1,25 +1,44 @@
 # Safarnama
 
-Safarnama is a university demo for comparing 60 travel packages across ten countries. It runs on plain Python, HTML, CSS and small browser scripts. The Python entry point uses the standard WSGI interface.
+Safarnama is a university travel-planning project with 60 packages across ten countries. It uses plain HTML, CSS, Python, and a small browser script. The Python standard library runs the site without a separate install step.
 
 ## Run locally
 
-From the Safarnama folder, run `python3 app.py` and open `http://127.0.0.1:8000`. Run `python3 scripts/check_catalog.py` to check package counts, budget tiers, route points and examples of filter combinations that return no results.
+From the Safarnama folder, run `python3 app.py` and open [the local site](http://127.0.0.1:8000). Run `python3 scripts/check_catalog.py` to check the package data, filters, itineraries, and image files.
 
-## Make a change
+## Where to make changes
 
-The Hunza Valley Classic record is PK1 in `data/catalog.py`. `catalog.py` applies the 30% reduction to the base estimate and the guide allowance, bringing the seven-day package to $518 per person. It places each package in a country-relative budget tier using the discounted daily cost. Open `/packages/PK1#stop-PK1-4` for Attabad Lake, the fourth checkpoint. It shows the lake visit, the onward leg to Passu and details to confirm before leaving.
+| To change | Open |
+| --- | --- |
+| A page’s layout or wording | `templates/pages/` |
+| A card, form, or other repeating piece | `templates/parts/` |
+| Navigation, footer, and shared page frame | `templates/layout.html` |
+| Colors, spacing, and responsive layout | `public/assets/style.css` |
+| Which part of a photo is visible | `public/assets/photo-framing.css` |
+| Package names, lengths, and base prices | `data/catalog.py` |
+| Reusable cover filenames and alternative text | `data/package_photos.py` |
+| Package photo credits and map image links | `templates/package-headers/` |
+| Built-in story covers and photo credits | `templates/parts/photos/` |
+| Built-in blog article text | `templates/articles/` |
+| Blog titles and built-in reviews and comments | `data/seed.py` and `data/profile_reviews.py` |
+| Package descriptions, day plans, onward travel and budget notes | `templates/itineraries/` |
+| Checkpoint names, source links and published admission fees | `templates/itineraries/` |
+| Filters and currency switching | `public/assets/catalog-filters.js` and `public/assets/currency.js` |
 
-Edit page layouts in `templates/` and styling in `public/assets/style.css`. Python supplies the catalog, prices and form handling. Pakistan's daily plans are part of its checkpoint text in `data/pakistan_itineraries.py`. Edit the other daily plans in `data/daily_plans.py` and their onward travel and booking checks in `data/route_legs.py` and the country itinerary files. Map coordinates and source lookups live in `data/routes.py`. Built-in articles live in `data/stories.py`.
+The two image folders are `public/assets/images/` for images the site uses and `unused-images/` for older images you can reuse. To swap a package cover, put the image in `public/assets/images/photos/`, update its record in `data/package_photos.py`, and restart the local site. Photo crops use the image’s filename in CSS.
+
+An HTML placeholder such as `$title` is filled by `views.py`. The catalog logic in `catalog.py` calculates the base dollar estimates and budget tiers. JavaScript filters the displayed cards from the URL and converts prices into the selected currency. The browser remembers each visitor’s currency choice. `app.py` handles page requests and form submissions. `public/assets/main.js` handles saving likes, sharing links, and resizing uploaded blog photos.
+
+Each package has one itinerary file named after its lowercase package ID, such as `templates/itineraries/pk1.html`. Edit the text in the `<p>` tags to change the description, day plan, onward travel advice or confirmation notes. Keep `<strong>` around day labels and keep `$land_cost` where the site displays the current package estimate. Restart the local server to load template edits.
 
 The site serves pre-rendered PNG maps with numbered checkpoints. Solid lines follow road geometry from OSRM and OpenStreetMap. Dashed lines mark other connections or stretches without verified road geometry. The geographic background uses Natural Earth. [Natural Earth](https://www.naturalearthdata.com/) · [OpenStreetMap copyright](https://www.openstreetmap.org/copyright) · [OSRM routing service](https://routing.openstreetmap.de/about.html)
 
-To regenerate a map, run `python3 scripts/draw_route_maps.py JP2` with `rsvg-convert` installed. Omit the package ID to export the full catalog. The script downloads the source geography when needed, waits between routing requests and caches both sources. Browsing the finished maps requires no routing service.
+The finished maps are in `public/assets/images/route-maps/`. Each PNG is named after its package ID in lowercase, such as `jp2.png`.
 
 ## Vercel configuration
 
-- The approved demo rate is 276.4990 PKR per USD. The optional `USD_TO_PKR` setting can override it. [State Bank of Pakistan rate used for the demo, 4 December 2026](https://www.sbp.org.pk/assets/document/weighted-average-customer-exchange-rates-04-Decemeber-2026.pdf)
-- Set `FORMSPREE_ID` to the ID of a verified Formspree form for direct inquiry delivery. To prepare drafts for visitors to send from their own email apps, set `CONSULTANCY_EMAIL` instead. Configure the address outside the repository.
+- The default exchange rate is 276.4990 PKR per USD. The optional `USD_TO_PKR` setting can override it. [State Bank of Pakistan rate, 4 December 2026](https://www.sbp.org.pk/assets/document/weighted-average-customer-exchange-rates-04-Decemeber-2026.pdf)
+- Set `CONSULTANCY_EMAIL` outside the repository to choose who receives consultancy inquiries. The form prepares a draft addressed to this inbox. The visitor opens the draft in their email app and presses Send.
 - New blog posts, reviews, photos and comments live in one temporary worker’s memory. The built-in articles, reviews and comments ship with every instance. Ratings use visitor submissions.
 - Route points and daily plans are planning data. Unverified checkpoint durations and spending appear as TBD.
-- Destination photo captions name the photographer and location. Photographer links open the original source, with license details.
+- Destination photo captions name the photographer and location when known. Photographer links open the original source, with license details.

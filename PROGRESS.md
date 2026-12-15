@@ -1,5 +1,11 @@
 # Safarnama progress
 
+## Homepage and catalog refinements · 8 December 2026
+
+- Put the gold star, score and review count on one line in package cards. Built-in discussion counts vary by package and article within the 2–10 range. Visitor posts retain their own entries.
+- Matched the home shortcuts to the white trip finder, removed the floating Hunza card and replaced the About photo with route and country totals.
+- Reworked the filters into a fully expanded panel with no inner scrollbar. Verified the layout and filter submission at seven desktop, tablet and phone viewport sizes. Preserved the local visitor article and uploaded photo during the preview refresh.
+
 ## Checkpoint itinerary rollout · 8 December 2026
 
 - Moved the other 54 packages into the checkpoint layout. All 60 packages now show their daily plans, onward travel and booking checks together. Day references are bold and the route map keeps its numbered links.
@@ -10,7 +16,7 @@
 
 - Matched all six homepage shortcuts to the Ice background from the Safarnama palette.
 - Restored 519 package reviews and 36 blog comments from earlier versions. Existing entries and the writing forms appear side by side on desktop and stack on phones. The restored entries have a Safarnama attribution, and package ratings use visitor submissions.
-- The local consultancy form prepares a draft for the configured inbox. The visitor sends it from their email app. Direct Formspree delivery requires a verified form ID.
+- The local consultancy form prepares a draft for the configured inbox. The visitor sends it from their email app.
 
 ## Pakistan itinerary layout preview · 8 December 2026
 

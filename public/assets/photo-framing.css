@@ -1,0 +1,220 @@
+/* Special crops for package photos. The default photo layout is in style.css. */
+
+/* Position the subject inside each photo frame. Lower percentages show more sky. */
+.card-cover:has(> img[src$="/pk2-badshahi-daylight.jpg"]) {
+  background: #d4a180;
+}
+:is(.card-cover, .detail-hero) img[src$="/pk2-badshahi-daylight.jpg"] {
+  object-position: center bottom;
+  transform: translateY(-12%) scale(1.035);
+  mask-image: linear-gradient(#000 95%, transparent);
+}
+:is(.card-cover, .detail-hero) img[src$="/pk3.jpg"] {
+  object-position: center 80%;
+}
+:is(.card-cover, .detail-hero) img[src$="/pk4-mahodand-lake-reflection.jpg"] {
+  transform: scale(1.17);
+  transform-origin: 56% 60%;
+}
+:is(.card-cover, .detail-hero) img[src$="/2763853.jpg"] {
+  object-position: center 25%;
+}
+:is(.card-cover, .detail-hero) img[src$="/sa1.jpg"] {
+  object-position: center 62%;
+}
+:is(.card-cover, .detail-hero) img[src$="/sa2-al-balad-evening.jpg"] {
+  object-position: center 52%;
+}
+/* Continue the sky above the photo so the cliff has space below the top edge. */
+:is(.card-cover, .detail-hero):has(> img[src$="/sa3.jpg"]) {
+  background: linear-gradient(90deg, #5ca9ee 10%, #56a1e4 30%, #4d93d7 50%, #488bce 70%, #4b89ce 90%);
+}
+:is(.card-cover, .detail-hero) img[src$="/sa3.jpg"] {
+  object-position: center top;
+  transform: translateY(4.5%);
+  mask-image: linear-gradient(transparent, #000 1.5%);
+}
+:is(.card-cover, .detail-hero) img[src$="/sa4-edge-of-the-world.jpg"] {
+  object-position: center 55%;
+}
+.card-cover img[src$="/sa4-edge-of-the-world.jpg"] {
+  transform: translateY(-1.5%) scale(1.045);
+}
+:is(.card-cover, .detail-hero) img[src$="/sa6-elephant-rock-sunset-arch.jpg"] {
+  object-position: center 57.5%;
+}
+:is(.card-cover, .detail-hero) img[src$="/mv4-maldivian-dhoni-at-dusk.jpg"] {
+  object-position: center 75%;
+}
+:is(.card-cover, .detail-hero) img[src$="/jp2-kiyomizu-cherry-blossoms.jpg"] {
+  object-position: center 40%;
+}
+.card-cover img[src$="/jp6-mount-fuji-autumn-pagoda.jpg"] {
+  object-position: center 73%;
+  transform: translateY(-2%) scale(1.045);
+}
+:is(.card-cover, .detail-hero):has(> img[src$="/cn2-pudong-night.jpg"]) {
+  background: linear-gradient(90deg, #4d4746 10%, #767273 30%, #888485 50%, #7e797a 70%, #6b6360 90%);
+}
+:is(.card-cover, .detail-hero) img[src$="/cn2-pudong-night.jpg"] {
+  object-position: center 6.5%;
+  transform: translateY(3.75%);
+  mask-image: linear-gradient(transparent, #000 2%);
+}
+:is(.card-cover, .detail-hero) img[src$="/cn3-winter-pavilion.webp"] {
+  object-position: center bottom;
+  transform: translateY(-1.5%) scale(1.04);
+}
+:is(.card-cover, .detail-hero) img[src$="/mn3.jpg"] {
+  object-position: center 92%;
+}
+:is(.card-cover, .detail-hero) img[src$="/eg1-giza-camel-caravan.jpg"] {
+  object-position: center 64%;
+}
+.card-cover:has(> img[src$="/eg1-giza-camel-caravan.jpg"]) {
+  background: #d9a155;
+}
+.card-cover img[src$="/eg1-giza-camel-caravan.jpg"] {
+  display: block;
+  height: auto;
+  transform: translateY(-3%);
+  mask-image: linear-gradient(#000 95%, transparent);
+}
+:is(.card-cover, .detail-hero) img[src$="/eg2-nile-cruise-ship-aswan.jpg"] {
+  object-position: center 96%;
+}
+.card-cover img[src$="/eg2-nile-cruise-ship-aswan.jpg"] {
+  transform: translateY(-1%) scale(1.025);
+}
+/* Show the full width of the steppe and lift the gers above the label. */
+.card-cover:has(> img[src$="/yurts-and-mountains-mongolia.jpg"]) {
+  background: #362b14;
+}
+.card-cover img[src$="/yurts-and-mountains-mongolia.jpg"] {
+  display: block;
+  height: auto;
+  transform: translateY(-11%);
+  mask-image: linear-gradient(#000 95%, transparent);
+}
+.catalog-main .card-cover img[src$="/yurts-and-mountains-mongolia.jpg"] {
+  height: 93%;
+  transform: translateY(-9%);
+}
+:is(.card-cover, .detail-hero) img[src$="/tr3-gaziantep-food-market.jpg"] {
+  object-position: center 56%;
+}
+:is(.card-cover, .detail-hero) img[src$="/tr5-assos-aegean-ruins.jpg"] {
+  object-position: center 76%;
+}
+:is(.card-cover, .detail-hero) img[src$="/uz1-chorsu-bazaar-floor.jpg"] {
+  object-position: center 60%;
+}
+.card-cover img[src$="/uz2-registan-full.jpg"] {
+  object-position: center bottom;
+  transform: translateY(-1.5%) scale(1.04);
+}
+.card-cover:has(> img[src$="/cn1-temple-of-heaven.jpg"]) {
+  background: #77736c;
+}
+.card-cover img[src$="/cn1-temple-of-heaven.jpg"] {
+  transform: translateY(-7%) scale(1.13);
+  transform-origin: center bottom;
+  mask-image: linear-gradient(#000 95%, transparent);
+}
+.card-cover img[src$="/ir2.jpg"] {
+  object-position: center 90%;
+}
+:is(.card-cover, .detail-hero) img[src$="/ir3-yazd-windcatcher-skyline.jpg"] {
+  transform: translateY(-3%) scale(1.065);
+}
+
+.card-cover:has(> img[src$="/eg6-tutankhamun-mask-museum.jpg"]),
+.detail-hero:has(> img[src$="/eg6-tutankhamun-mask-museum.jpg"]) {
+  background: #100d0b;
+}
+.card-cover img[src$="/eg6-tutankhamun-mask-museum.jpg"] {
+  display: block;
+  width: 49%;
+  height: calc(100% - 38px);
+  margin-inline: auto;
+  object-position: center 44%;
+  mask-image: linear-gradient(90deg, transparent, #000 15% 85%, transparent);
+}
+
+@media screen {
+  .detail-hero:has(> img:is([src$="/uz2-registan-full.jpg"], [src$="/tr5-assos-aegean-ruins.jpg"])) {
+    aspect-ratio: 2.35;
+  }
+  .detail-hero:has(> img[src$="/pk2-badshahi-daylight.jpg"]) {
+    aspect-ratio: 1.95;
+  }
+  .detail-hero:has(> img[src$="/cn1-temple-of-heaven.jpg"]) {
+    aspect-ratio: 2.1;
+  }
+  .detail-hero:has(> img[src$="/sa3.jpg"]) {
+    aspect-ratio: 1.75;
+  }
+  .detail-hero:has(> img[src$="/2763853.jpg"]) {
+    aspect-ratio: 1.55;
+  }
+  .detail-hero:has(> img[src$="/sa6-elephant-rock-sunset-arch.jpg"]) {
+    aspect-ratio: 1.7;
+  }
+  .detail-hero:has(> img[src$="/jp3-osaka-castle-at-sunset.jpg"]) {
+    aspect-ratio: 1.85;
+  }
+  .detail-hero:has(> img[src$="/jp6-mount-fuji-autumn-pagoda.jpg"]) {
+    aspect-ratio: 1.79;
+  }
+  .detail-hero:has(> img[src$="/pk3.jpg"]) {
+    aspect-ratio: 1.85;
+  }
+  .detail-hero:has(> img[src$="/sa2-al-balad-evening.jpg"]) {
+    aspect-ratio: 2.08;
+  }
+  .detail-hero:has(> img[src$="/yurts-and-mountains-mongolia.jpg"]) {
+    aspect-ratio: 1.78;
+  }
+  .detail-hero:has(> img[src$="/eg6-tutankhamun-mask-museum.jpg"]) {
+    aspect-ratio: 1.9;
+  }
+  .detail-hero:has(> img[src$="/eg1-giza-camel-caravan.jpg"]) {
+    aspect-ratio: 2.22;
+  }
+  .detail-hero:has(> img[src$="/eg2-nile-cruise-ship-aswan.jpg"]) {
+    aspect-ratio: 1.67;
+  }
+}
+.detail-hero img[src$="/eg6-tutankhamun-mask-museum.jpg"] {
+  inset-inline-start: auto;
+  width: 49%;
+  object-position: center 44%;
+  mask-image: linear-gradient(90deg, transparent, #000 20%);
+}
+.detail-hero img[src$="/uz2-registan-full.jpg"] {
+  object-position: center 88%;
+}
+.detail-hero img[src$="/cn1-temple-of-heaven.jpg"] {
+  object-position: center bottom;
+  transform: translateY(-4.8%) scale(1.015);
+  mask-image: linear-gradient(#000 96%, transparent);
+}
+.detail-hero img[src$="/jp6-mount-fuji-autumn-pagoda.jpg"] {
+  object-position: center 52%;
+}
+.detail-hero img[src$="/sa1.jpg"] {
+  object-position: center 63%;
+}
+.detail-hero img[src$="/sa2-al-balad-evening.jpg"] {
+  object-position: center 55%;
+}
+.detail-hero img[src$="/cn2-pudong-night.jpg"] {
+  object-position: center 4%;
+}
+.detail-hero img[src$="/tr6-akdamar-island-lake-van.jpg"] {
+  object-position: center 30%;
+}
+.detail-hero img[src$="/yurts-and-mountains-mongolia.jpg"] {
+  object-position: center bottom;
+  transform: translateY(-1.5%);
+}
