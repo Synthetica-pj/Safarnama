@@ -1,5 +1,7 @@
 # Safarnama progress
 
+The [README](README.md) describes the current folder layout and local startup command. The entries below record earlier project milestones.
+
 ## Homepage and catalog refinements · 8 December 2026
 
 - Put the gold star, score and review count on one line in package cards. Built-in discussion counts vary by package and article within the 2–10 range. Visitor posts retain their own entries.

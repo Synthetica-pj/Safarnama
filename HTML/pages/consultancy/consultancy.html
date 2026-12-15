@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Compare travel packages, plan an itinerary and discover new destinations with Safarnama.">
+    <meta name="theme-color" content="#F7F5EE">
+    <title>Consultancy · Safarnama</title>
+    <link rel="icon" href="/assets/images/mark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/assets/style.css?v=dusk-39">
+    <link rel="stylesheet" href="/assets/photo-framing.css?v=15" media="screen">
+    <script defer src="/assets/currency.js?v=4"></script>
+    <script defer src="/assets/catalog-filters.js?v=3"></script>
+    <script defer src="/assets/site.js?v=1"></script>
+    <script defer src="/assets/consultancy.js?v=5"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="frame">
+      <header class="topbar">
+        <a class="wordmark" href="/" aria-label="Safarnama home"><img src="/assets/images/mark.svg" alt="" width="33" height="33">Safarnama</a>
+        <nav class="nav-desktop" aria-label="Main navigation">
+          <a href="/">Home</a>
+          <a href="/packages">Packages</a>
+          <a href="/blogs">Blogs</a>
+          <a href="/consultancy" aria-current="page">Consultancy</a>
+          <a href="/#about">About us</a>
+          <a href="/#faq">FAQ</a>
+        </nav>
+        <div class="currency" role="group" aria-label="Display currency" data-currency-switch>
+          <button type="button" data-currency="USD" aria-pressed="true">USD</button>
+          <button type="button" data-currency="PKR" aria-pressed="false">PKR</button>
+        </div>
+      </header>
+      <main id="main" tabindex="-1">
+        <section class="section consultancy-page">
+          <div class="consult-layout">
+            <div class="consult-intro">
+              <div class="page-heading">
+                <h1>Plan a trip with us</h1>
+                <p>Tell us what you have in mind. A consultant can help narrow down the route, budget, and dates.</p>
+              </div>
+              <figure>
+                <img src="/assets/images/photos/consultancy-mountain-hiking-adventure.jpg" alt="Four hikers with backpacks on a rocky peak, facing a range of snow-covered mountains" fetchpriority="high" decoding="async">
+                <figcaption>Illustration from <a href="https://stockcake.com/i/mountain-hiking-adventure_1180313_515628" title="Public domain. Original image, displayed uncropped.">StockCake</a></figcaption>
+              </figure>
+            </div>
+            <form class="stack form-box consult-form" action="/consultancy" method="post" id="consult-form"
+              data-default-currency data-recipient="muhammadbilal9109@gmail.com" data-subject="Safarnama consultancy inquiry">
+              <div>
+                <h2>Your travel brief</h2><p class="caption">Name, email and a destination are required.</p></div>
+              <p class="caption" data-draft-instructions>Prepare your inquiry here, then send it from your email app.</p>
+              <div class="notice" role="status" data-draft-result hidden>
+                <p>Your draft is ready. Open it and send it from your email app.</p>
+                <a class="text-link" data-draft-link>Open email draft</a>
+              </div>
+              <p class="selected-trip" data-selected-trip hidden>Planning <strong></strong></p>
+              <!-- The draft uses the data-draft-label on each field. -->
+              <div class="consult-fields">
+                <label>Name<input name="name" data-draft-label="Name" autocomplete="name" maxlength="80" pattern=".*\S.*" title="Enter your name." required></label>
+                <label>Email<input type="email" name="email" data-draft-label="Email" autocomplete="email" maxlength="254" pattern="[^@\s]+@[^@\s]+\.[A-Za-z]{2,}" required></label>
+                <label class="form-wide">Destination or shortlist<input name="destination" data-draft-label="Destination" maxlength="150" pattern=".*\S.*" title="Enter a destination." required></label>
+                <input type="hidden" name="package" data-draft-label="Package">
+                <label>Departure city<input name="departure_city" data-draft-label="Departure city" maxlength="100"></label>
+                <label>Number of travelers<input type="number" name="travelers" data-draft-label="Travelers" min="1" max="500" inputmode="numeric"></label>
+                <label class="form-wide">Travel dates or flexibility<input name="travel_dates" data-draft-label="Travel dates" maxlength="150" placeholder="For example, April or May, flexible"></label>
+                <label>Budget per person<input type="number" name="budget" data-draft-label="Budget per person" min="0" max="100000000" inputmode="numeric"></label>
+                <label class="select-field">
+                  <span>Budget currency</span>
+                  <select name="budget_currency">
+                    <option value="">Choose a currency</option>
+                    <option value="USD" selected>USD</option>
+                    <option value="PKR">PKR</option>
+                  </select>
+                </label>
+
+                <label class="select-field">
+                  <span>Travel style</span>
+                  <select name="travel_style" data-draft-label="Travel style">
+                    <option value="">Any style</option>
+                    <option value="Guided">Guided</option>
+                    <option value="Self-guided">Self-guided</option>
+                    <option value="Either">Either</option>
+                  </select>
+                </label>
+
+                <label class="select-field">
+                  <span>Help needed</span>
+                  <select name="help" data-draft-label="Help needed">
+                    <option value="">Choose an option</option>
+                    <option value="Routes">Route and transport</option>
+                    <option value="Stays">Stays and activities</option>
+                    <option value="Full trip">The full trip</option>
+                  </select>
+                </label>
+
+                <label class="form-wide">Interests or access needs <small>Optional. Share what helps us plan.</small>
+                  <textarea name="message" data-draft-label="Interests or access needs" rows="4" maxlength="3000"></textarea></label>
+              </div>
+              <button class="button primary" type="submit" disabled>Prepare email <span aria-hidden="true">↗</span></button>
+              <noscript><p class="notice">Enable JavaScript to prepare your email draft.</p></noscript>
+            </form>
+          </div>
+        </section>
+      </main>
+      <footer class="site-footer">
+        <a class="wordmark" href="/">Safarnama</a>
+        <p>Travel planning and stories from the road.</p>
+        <div><a href="/#about">About us</a> <a href="/#faq">FAQ</a></div>
+      </footer>
+    </div>
+    <nav class="nav-mobile" aria-label="Mobile navigation">
+      <a href="/">Home</a>
+      <a href="/packages">Packages</a>
+      <a href="/blogs">Blogs</a>
+      <a href="/consultancy" aria-current="page">Consult</a>
+      <details><summary>More</summary><div><a href="/#about">About us</a><a href="/#faq">FAQ</a></div></details>
+    </nav>
+    <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>

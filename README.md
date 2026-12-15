@@ -1,44 +1,55 @@
 # Safarnama
 
-Safarnama is a university travel-planning project with 60 packages across ten countries. It uses plain HTML, CSS, Python, and a small browser script. The Python standard library runs the site without a separate install step.
+Safarnama is a university travel-planning project with 60 packages across ten countries. It uses HTML, CSS, JavaScript, and Python 3.11 or newer. The local site runs with the Python standard library.
 
 ## Run locally
 
-From the Safarnama folder, run `python3 app.py` and open [the local site](http://127.0.0.1:8000). Run `python3 scripts/check_catalog.py` to check the package data, filters, itineraries, and image files.
+From the Safarnama folder, run `python3 -m PYTHON.app` and open [the local site](http://127.0.0.1:8000). Restart the server after editing Python or HTML.
+
+## Project folders
+
+| Folder | What it contains |
+| --- | --- |
+| `HTML` | Complete pages by feature, plus reusable sections in `components/`. |
+| `CSS` | The site layout and the separate rules that frame individual photos. |
+| `JS` | Browser features such as filters, currencies, printing, and email drafts. |
+| `PYTHON` | The local server, visitor submissions, HTML rendering, and the deployment build. |
+| `ASSETS` | Photos, route maps, and the generated site. `unused-images/` is a local photo archive. |
 
 ## Where to make changes
 
 | To change | Open |
 | --- | --- |
-| A page’s layout or wording | `templates/pages/` |
-| A card, form, or other repeating piece | `templates/parts/` |
-| Navigation, footer, and shared page frame | `templates/layout.html` |
-| Colors, spacing, and responsive layout | `public/assets/style.css` |
-| Which part of a photo is visible | `public/assets/photo-framing.css` |
-| Package names, lengths, and base prices | `data/catalog.py` |
-| Reusable cover filenames and alternative text | `data/package_photos.py` |
-| Package photo credits and map image links | `templates/package-headers/` |
-| Built-in story covers and photo credits | `templates/parts/photos/` |
-| Built-in blog article text | `templates/articles/` |
-| Blog titles and built-in reviews and comments | `data/seed.py` and `data/profile_reviews.py` |
-| Package descriptions, day plans, onward travel and budget notes | `templates/itineraries/` |
-| Checkpoint names, source links and published admission fees | `templates/itineraries/` |
-| Filters and currency switching | `public/assets/catalog-filters.js` and `public/assets/currency.js` |
+| Homepage, featured trips, and featured blogs | `HTML/pages/home.html` |
+| Catalog cards, filters, and prices | `HTML/pages/packages/catalog.html` |
+| Trip summaries, itineraries, and built-in reviews | `HTML/pages/packages/trips/` |
+| Blog listing, writing form, and built-in articles | `HTML/pages/blogs/` |
+| Guest article layout and paragraph markup | `HTML/pages/blogs/guest-article.html` and `HTML/components/blogs/` |
+| Consultancy form and its email recipient and labels | `HTML/pages/consultancy/consultancy.html` |
+| Navigation and footer | Each complete page under `HTML/pages/` |
+| Guest blog cards, rating labels, and form messages | `HTML/components/` |
+| Colors, spacing, and responsive layout | `CSS/style.css` |
+| Which part of a photo is visible | `CSS/photo-framing.css` |
+| Filters, currency switching, printing, and sharing | `JS/catalog-filters.js`, `JS/currency.js`, and `JS/site.js` |
+| Form submissions and guest photo handling | `PYTHON/app.py` |
 
-The two image folders are `public/assets/images/` for images the site uses and `unused-images/` for older images you can reuse. To swap a package cover, put the image in `public/assets/images/photos/`, update its record in `data/package_photos.py`, and restart the local site. Photo crops use the image’s filename in CSS.
+To swap a package cover, put the image in `ASSETS/images/photos/` and update the catalog card and package page. Update the homepage too if it features that package. The HTML points to the browser path `/assets/images/photos/`. Photo-specific crop rules match the filename in `CSS/photo-framing.css`.
 
-An HTML placeholder such as `$title` is filled by `views.py`. The catalog logic in `catalog.py` calculates the base dollar estimates and budget tiers. JavaScript filters the displayed cards from the URL and converts prices into the selected currency. The browser remembers each visitor’s currency choice. `app.py` handles page requests and form submissions. `public/assets/main.js` handles saving likes, sharing links, and resizing uploaded blog photos.
+To update a trip estimate, edit the card and the summary and itinerary on its package page. Keep the dollar text and the numeric `data-price-amount` values in sync so both currencies show the correct amount. Update `data-land-usd` on the card for the daily budget filter. On guided trips, the guide allowance uses the trip total in `data-price-amount` and the base estimate in `data-price-subtract` so the breakdown adds up after currency rounding. To change a budget tier, update the card’s `data-budget` and the visible label on the card and in the trip summary.
 
-Each package has one itinerary file named after its lowercase package ID, such as `templates/itineraries/pk1.html`. Edit the text in the `<p>` tags to change the description, day plan, onward travel advice or confirmation notes. Keep `<strong>` around day labels and keep `$land_cost` where the site displays the current package estimate. Restart the local server to load template edits.
+Each package has one complete detail page named after its lowercase package ID. For example, `/packages/PK1` opens Hunza Valley Classic, whose source page is `HTML/pages/packages/trips/pk1.html`. The consultancy script reads that page’s title and destination metadata to fill in the trip details when someone clicks **Plan this trip**. Keep `<strong>` around day labels in the itinerary.
+
+Built-in reviews and comments are saved in their pages. Visitor entries appear above them. If you change a built-in star rating, update the card’s score and count in the catalog and on the homepage if it features that package. Guest posts accept one JPG or PNG cover photo. JavaScript applies the 1 MB limit before submission. Python checks the file count and type. The exchange rate in `JS/currency.js` is 276.4990 PKR per USD. [State Bank of Pakistan rate, 4 December 2026](https://www.sbp.org.pk/assets/document/weighted-average-customer-exchange-rates-04-Decemeber-2026.pdf)
 
 The site serves pre-rendered PNG maps with numbered checkpoints. Solid lines follow road geometry from OSRM and OpenStreetMap. Dashed lines mark other connections or stretches without verified road geometry. The geographic background uses Natural Earth. [Natural Earth](https://www.naturalearthdata.com/) · [OpenStreetMap copyright](https://www.openstreetmap.org/copyright) · [OSRM routing service](https://routing.openstreetmap.de/about.html)
 
-The finished maps are in `public/assets/images/route-maps/`. Each PNG is named after its package ID in lowercase, such as `jp2.png`.
+The finished maps are in `ASSETS/images/route-maps/`. Each PNG is named after its package ID in lowercase, such as `jp2.png`.
 
 ## Vercel configuration
 
-- The default exchange rate is 276.4990 PKR per USD. The optional `USD_TO_PKR` setting can override it. [State Bank of Pakistan rate, 4 December 2026](https://www.sbp.org.pk/assets/document/weighted-average-customer-exchange-rates-04-Decemeber-2026.pdf)
-- Set `CONSULTANCY_EMAIL` outside the repository to choose who receives consultancy inquiries. The form prepares a draft addressed to this inbox. The visitor opens the draft in their email app and presses Send.
-- New blog posts, reviews, photos and comments live in one temporary worker’s memory. The built-in articles, reviews and comments ship with every instance. Ratings use visitor submissions.
+- Vercel runs `python3 -m PYTHON.build_static` and serves the resulting pages and assets from `ASSETS/generated-site/`. The build uses the same public page addresses as the local server. Edit the source folders and rerun the build to refresh the generated files.
+- `PYTHON/app.py` handles submissions, guest articles and their uploaded photos, and the latest reviews and comments. `JS/visitor-content.js` fills the HTML sections marked `data-visitor-content`.
+- `JS/consultancy.js` prepares a draft in the browser using the recipient and fields marked `data-draft-label` in the form HTML. The visitor opens it in their email app and presses Send.
+- New blog posts, reviews, photos and comments live in one temporary worker’s memory. The built-in articles, reviews and comments ship with every instance. The catalog displays visitor ratings as soon as a package receives a review.
 - Route points and daily plans are planning data. Unverified checkpoint durations and spending appear as TBD.
 - Destination photo captions name the photographer and location when known. Photographer links open the original source, with license details.

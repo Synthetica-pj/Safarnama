@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Compare travel packages, plan an itinerary and discover new destinations with Safarnama.">
+    <meta name="theme-color" content="#F7F5EE">
+    <title>Write a blog · Safarnama</title>
+    <link rel="icon" href="/assets/images/mark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/assets/style.css?v=dusk-39">
+    <link rel="stylesheet" href="/assets/photo-framing.css?v=15" media="screen">
+    <script defer src="/assets/currency.js?v=4"></script>
+    <script defer src="/assets/catalog-filters.js?v=3"></script>
+    <script defer src="/assets/site.js?v=1"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="frame">
+      <header class="topbar">
+        <a class="wordmark" href="/" aria-label="Safarnama home"><img src="/assets/images/mark.svg" alt="" width="33" height="33">Safarnama</a>
+        <nav class="nav-desktop" aria-label="Main navigation">
+          <a href="/">Home</a>
+          <a href="/packages">Packages</a>
+          <a href="/blogs" aria-current="page">Blogs</a>
+          <a href="/consultancy">Consultancy</a>
+          <a href="/#about">About us</a>
+          <a href="/#faq">FAQ</a>
+        </nav>
+        <div class="currency" role="group" aria-label="Display currency" data-currency-switch>
+          <button type="button" data-currency="USD" aria-pressed="true">USD</button>
+          <button type="button" data-currency="PKR" aria-pressed="false">PKR</button>
+        </div>
+      </header>
+      <main id="main" tabindex="-1">
+        <section class="section narrow">
+          <div class="page-heading">
+            <h1>Write a blog</h1>
+            <p>Share a trip and what you learned along the way.</p>
+          </div>
+          $message
+          <form class="stack form-box" action="/blogs/write" method="post" enctype="multipart/form-data" id="blog-form">
+            <label>Name<input name="name" maxlength="80" autocomplete="name" value="$name" required></label>
+            <label>Email<input type="email" name="email" autocomplete="email" maxlength="254" required>
+              <small>Your email stays private.</small></label>
+            <label>Title<input name="title" maxlength="130" value="$title" required></label>
+            <label class="select-field">
+              <span>Destination</span>
+              <select name="country">
+                <option value=""${choose_country_empty}>Optional</option>
+                <option value="Pakistan"${choose_country_pakistan}>Pakistan</option>
+                <option value="Saudi Arabia"${choose_country_saudi_arabia}>Saudi Arabia</option>
+                <option value="Maldives"${choose_country_maldives}>Maldives</option>
+                <option value="Japan"${choose_country_japan}>Japan</option>
+                <option value="Iran"${choose_country_iran}>Iran</option>
+                <option value="Turkey"${choose_country_turkey}>Turkey</option>
+                <option value="Mongolia"${choose_country_mongolia}>Mongolia</option>
+                <option value="Uzbekistan"${choose_country_uzbekistan}>Uzbekistan</option>
+                <option value="China"${choose_country_china}>China</option>
+                <option value="Egypt"${choose_country_egypt}>Egypt</option>
+              </select>
+            </label>
+
+            <label>Story<textarea name="text" maxlength="8000" rows="9" required>$text</textarea></label>
+            <label>Cover photo<input name="photos" type="file" accept="image/jpeg,image/png" aria-describedby="photo-help" required>
+              <small id="photo-help">Choose one JPG or PNG image, up to 1 MB.</small></label>
+            <p class="notice error" data-form-error hidden role="alert"></p>
+            <button class="button primary">Publish story</button>
+          </form>
+        </section>
+      </main>
+      <footer class="site-footer">
+        <a class="wordmark" href="/">Safarnama</a>
+        <p>Travel planning and stories from the road.</p>
+        <div><a href="/#about">About us</a> <a href="/#faq">FAQ</a></div>
+      </footer>
+    </div>
+    <nav class="nav-mobile" aria-label="Mobile navigation">
+      <a href="/">Home</a>
+      <a href="/packages">Packages</a>
+      <a href="/blogs" aria-current="page">Blogs</a>
+      <a href="/consultancy">Consult</a>
+      <details><summary>More</summary><div><a href="/#about">About us</a><a href="/#faq">FAQ</a></div></details>
+    </nav>
+    <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>

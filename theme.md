@@ -19,7 +19,7 @@ The reference image builds depth around a single scene. Warm windows interrupt c
 
 ## Hero artwork
 
-Generated with the built-in ImageGen tool and exported as [karakoram-dusk.webp](public/assets/images/karakoram-dusk.webp). Catalog photographs are credited separately.
+Generated with the built-in ImageGen tool and exported as [karakoram-dusk.webp](ASSETS/images/karakoram-dusk.webp). Catalog photographs are credited separately.
 
 > Create an original widescreen hero background photograph for Safarnama, a South Asian travel planner. An imagined Karakoram-inspired high mountain valley at the last edge of blue hour, with snow-dusted ridges, a river far below, bluish mist, and a small warm amber-lit stone mountain lodge on the far RIGHT, understated human scale. A slender dirt track leads toward the lodge. Compose as a 21:9 web crop with the visual interest from center-right to the right edge, the left 40% quietly dark and detailed enough for a large cream headline, and no people. Mountain silhouettes, cold cobalt blue dusk, a few warm golden windows, natural editorial photo grain and a sense of arrival. Use the attached design reference only as inspiration for light temperature and scale, never reproduce its futuristic building or UI. No text, logos, interface, gradients overlaid, watermark, bright sky on left, road markings, or borders. This is one continuous realistic image.
 
