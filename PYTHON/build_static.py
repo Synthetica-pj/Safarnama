@@ -19,7 +19,7 @@ def export_page(source_file, destination, include_live_content=False):
             placeholders[name] = ""
     html = page_template.substitute(placeholders)
     if include_live_content:
-        script = '    <script defer src="/assets/visitor-content.js?v=2"></script>\n'
+        script = '    <script defer src="/assets/visitor-content.js?v=7"></script>\n'
         html = html.replace("</head>", script + "</head>", 1)
     output_file = GENERATED_SITE / destination
     output_file.parent.mkdir(parents=True, exist_ok=True)

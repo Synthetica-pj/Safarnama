@@ -3,23 +3,30 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Compare travel packages, plan an itinerary and discover new destinations with Safarnama.">
-    <meta name="theme-color" content="#F7F5EE">
+    <meta name="description"
+      content="Compare travel packages, plan an itinerary and discover new destinations with Safarnama.">
     <meta name="destination" content="Japan">
     <title>Kyoto &amp; Nara Temples · Safarnama</title>
     <link rel="icon" href="/assets/images/mark.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/assets/style.css?v=dusk-39">
-    <link rel="stylesheet" href="/assets/photo-framing.css?v=15" media="screen">
-    <script defer src="/assets/currency.js?v=4"></script>
-    <script defer src="/assets/catalog-filters.js?v=3"></script>
-    <script defer src="/assets/site.js?v=1"></script>
+    <!-- STYLES: style.css = layout and colors, photo-framing.css = which part of a photo shows.
+         The ?v=7 at the end makes browsers download a new copy. Raise the number after you edit a CSS or JS file. -->
+    <link rel="stylesheet" href="/assets/style.css?v=7">
+    <link rel="stylesheet" href="/assets/photo-framing.css?v=9">
+    <!-- SCRIPTS: these make the buttons, filters and prices work -->
+    <script defer src="/assets/currency.js?v=7"></script>
+    <script defer src="/assets/catalog-filters.js?v=7"></script>
+    <script defer src="/assets/site.js?v=7"></script>
   </head>
   <body>
+    <!-- Link that lets keyboard users jump straight to the page content -->
     <a class="skip" href="#main">Skip to content</a>
+    <!-- FRAME: the rounded box that holds the whole page -->
     <div class="frame">
+      <!-- TOP BAR: logo, menu and the USD / PKR buttons -->
       <header class="topbar">
-        <a class="wordmark" href="/" aria-label="Safarnama home"><img src="/assets/images/mark.svg" alt="" width="33" height="33">Safarnama</a>
-        <nav class="nav-desktop" aria-label="Main navigation">
+        <a class="wordmark" href="/"><img src="/assets/images/mark.svg" alt="" width="33" height="33">Safarnama</a>
+        <!-- Menu for big screens (hidden on phones) -->
+        <nav class="nav-desktop">
           <a href="/">Home</a>
           <a href="/packages" aria-current="page">Packages</a>
           <a href="/blogs">Blogs</a>
@@ -27,41 +34,55 @@
           <a href="/#about">About us</a>
           <a href="/#faq">FAQ</a>
         </nav>
-        <div class="currency" role="group" aria-label="Display currency" data-currency-switch>
+        <!-- USD / PKR buttons. JS/currency.js makes them work -->
+        <div class="currency" data-currency-switch>
           <button type="button" data-currency="USD" aria-pressed="true">USD</button>
           <button type="button" data-currency="PKR" aria-pressed="false">PKR</button>
         </div>
       </header>
+      <!-- MAIN CONTENT: the part that is different on every page -->
       <main id="main" tabindex="-1">
         <div class="section detail">
           <a class="back" href="/packages?country=Japan">‹ Packages in Japan</a>
+          <!-- Big photo with the trip title -->
           <div class="detail-hero">
-            <img src="/assets/images/photos/jp2-kiyomizu-cherry-blossoms.jpg" alt="The red pagoda at Kiyomizu-dera framed by spring cherry blossoms" fetchpriority="high" decoding="async">
+            <img src="/assets/images/photos/jp2-kiyomizu-cherry-blossoms.jpg"
+              alt="The red pagoda at Kiyomizu-dera framed by spring cherry blossoms">
             <div>
               <div class="page-heading">
                 <p class="place">Japan</p>
                 <h1>Kyoto &amp; Nara Temples</h1>
               </div>
-              <p class="hero-facts">7 days <span aria-hidden="true">·</span> Self-guided</p>
+              <p class="hero-facts">7 days · Self-guided</p>
             </div>
           </div>
           <p class="caption detail-credit">Destination photo by <a href="https://www.pexels.com/photo/kiyomizu-dera-temple-with-cherry-blossoms-in-kyoto-30999823/" title="Pexels License. Resized and compressed web copy. Display crop varies by screen.">Hui Z</a> · Kiyomizu-dera, Kyoto</p>
+          <!-- Links that jump down the page, and the print button -->
           <div class="detail-rail">
-            <nav aria-label="On this package page">
+            <nav>
               <a href="#route">Route &amp; price</a><a href="#checkpoints">Route checkpoints</a><a href="#reviews">Reviews</a>
             </nav>
             <button type="button" class="button outline" data-print-trip hidden>Print itinerary</button>
           </div>
 
+          <!-- Route map (left) and price box (right) -->
           <div class="detail-grid" id="route">
+            <!-- Route map -->
             <figure class="map-shell">
               <h2>Route map</h2>
-              <img src="/assets/images/route-maps/jp2.png?v=geo-1" alt="Osaka Itami Airport (ITM) → Nara → Fushimi Inari → Kinkaku-ji → Arashiyama → Osaka Itami Airport (ITM)" width="1200" height="690" decoding="async" aria-describedby="map-description">
+              <img src="/assets/images/route-maps/jp2.png"
+                alt="Osaka Itami Airport (ITM) → Nara → Fushimi Inari → Kinkaku-ji → Arashiyama → Osaka Itami Airport (ITM)"
+                width="1200"
+                height="690"
+                aria-describedby="map-description">
               <figcaption>
                 <div class="map-details">
                   <p id="map-description">Solid lines follow mapped roads. Dashed lines show other or unverified connections. Numbers match the <a href="#checkpoints">route checkpoints</a>.</p>
 
-                  <a href="/assets/images/route-maps/jp2.png?v=geo-1" class="text-link" target="_blank" rel="noopener">Open full-size map ↗</a>
+                  <a href="/assets/images/route-maps/jp2.png"
+                    class="text-link"
+                    target="_blank"
+                    rel="noopener">Open full-size map ↗</a>
                 </div>
                 <p class="caption map-attribution">
                   <a href="https://www.naturalearthdata.com/">Natural Earth</a> ·
@@ -72,6 +93,7 @@
 
               </figcaption>
             </figure>
+            <!-- PRICE BOX -->
             <aside class="summary">
               <h2>Trip summary</h2>
               <p class="price"><span data-price-amount="1029.00" data-price-subtract="0">&#36;1,029</span></p>
@@ -82,7 +104,7 @@
               <div data-visitor-content="rating">$rating</div>
               <div class="actions">
                 <button type="button" class="like" data-like="JP2" aria-pressed="false">
-                  <span aria-hidden="true">♡</span> <span>Like</span>
+                  <span>♡</span> <span>Like</span>
                 </button>
                 <button type="button" data-share="/packages/JP2">Share</button>
               </div>
@@ -90,14 +112,17 @@
             </aside>
           </div>
 
+          <!-- TRIP DETAILS -->
           <div class="trip-body">
+            <!-- Day-by-day plan -->
             <section class="itinerary" id="checkpoints">
               <h2 id="itinerary">Route checkpoints</h2>
               <p>Seven days from Osaka Itami through Nara and three Kyoto areas. Spend the first night near Nara or the arrival side and use one Kyoto base for the rest.</p>
+              <!-- Numbered stops. Each <li> is one stop -->
               <ol class="stops">
                 <!-- 1. Osaka Itami Airport (ITM) -->
                 <li id="stop-JP2-1">
-                  <span class="stop-number" aria-hidden="true">1</span>
+                  <span class="stop-number">1</span>
                   <div class="stop-content">
                     <p class="stop-day"><strong>Day 1</strong></p>
                     <h3>Osaka Itami Airport (ITM)</h3>
@@ -115,7 +140,7 @@
                 </li>
                 <!-- 2. Nara -->
                 <li id="stop-JP2-2">
-                  <span class="stop-number" aria-hidden="true">2</span>
+                  <span class="stop-number">2</span>
                   <div class="stop-content">
                     <p class="stop-day"><strong>Days 1–2</strong></p>
                     <h3>Nara</h3>
@@ -125,7 +150,7 @@
                     </div>
                     <p class="stop-facts">
                       <span>Visit time <strong>Planning allowance of 2–4 hours for the park and Tōdai-ji</strong></span>
-                      <span>Published price <strong><span data-price-amount="800" data-price-unit="JPY" data-price-cents="true" data-published-price="true" data-price-prefix="">&#36;4.97 (JPY 800 published)</span></strong></span>
+                      <span>Published price <strong><span data-price-amount="4.9708" data-price-cents="true" data-price-prefix="">&#36;4.97</span></strong></span>
                     </p>
                     <div class="onward-travel">
                       <h4>Onward travel to <a href="#stop-JP2-3">Fushimi Inari</a></h4>
@@ -138,7 +163,7 @@
                 </li>
                 <!-- 3. Fushimi Inari -->
                 <li id="stop-JP2-3">
-                  <span class="stop-number" aria-hidden="true">3</span>
+                  <span class="stop-number">3</span>
                   <div class="stop-content">
                     <p class="stop-day"><strong>Day 3</strong></p>
                     <h3>Fushimi Inari</h3>
@@ -159,7 +184,7 @@
                 </li>
                 <!-- 4. Kinkaku-ji -->
                 <li id="stop-JP2-4">
-                  <span class="stop-number" aria-hidden="true">4</span>
+                  <span class="stop-number">4</span>
                   <div class="stop-content">
                     <p class="stop-day"><strong>Day 4</strong></p>
                     <h3>Kinkaku-ji</h3>
@@ -169,7 +194,7 @@
                     </div>
                     <p class="stop-facts">
                       <span>Visit time <strong>Planning allowance of 1–2 hours for the visitor route</strong></span>
-                      <span>Published price <strong><span data-price-amount="500" data-price-unit="JPY" data-price-cents="true" data-published-price="true" data-price-prefix="">&#36;3.11 (JPY 500 published)</span></strong></span>
+                      <span>Published price <strong><span data-price-amount="3.10675" data-price-cents="true" data-price-prefix="">&#36;3.11</span></strong></span>
                     </p>
                     <div class="onward-travel">
                       <h4>Onward travel to <a href="#stop-JP2-5">Arashiyama</a></h4>
@@ -182,7 +207,7 @@
                 </li>
                 <!-- 5. Arashiyama -->
                 <li id="stop-JP2-5">
-                  <span class="stop-number" aria-hidden="true">5</span>
+                  <span class="stop-number">5</span>
                   <div class="stop-content">
                     <p class="stop-day"><strong>Days 5–6</strong></p>
                     <h3>Arashiyama</h3>
@@ -204,7 +229,7 @@
                 </li>
                 <!-- 6. Osaka Itami Airport (ITM) -->
                 <li id="stop-JP2-6">
-                  <span class="stop-number" aria-hidden="true">6</span>
+                  <span class="stop-number">6</span>
                   <div class="stop-content">
                     <p class="stop-day"><strong>Day 7</strong></p>
                     <h3>Osaka Itami Airport (ITM)</h3>
@@ -217,60 +242,64 @@
                   </div>
                 </li>
               </ol>
+              <!-- Note about the travel budget -->
               <aside class="notice travel-budget">
                 <h3>Budget for your trip</h3>
                 <p>Your estimated land cost is <strong><span data-price-amount="1029.00" data-price-subtract="0">&#36;1,029</span> per person</strong>. Prices vary by date, group size and the options you choose.</p>
                 <p>Allow for six nights, airport transfers, local rail or buses, meals and temple admissions. Extra gardens and scenic rail outings have separate tickets.</p>
-                <p class="caption">Checkpoint conversions use <a href="https://www.boj.or.jp/statistics/market/forex/fxdaily/fxlist/fx261204.pdf#page=1">JPY 160.94 per USD</a> and the site’s USD/PKR exchange rate.</p>
               </aside>
             </section>
 
-            <section class="discussion-grid review-grid" id="reviews" aria-labelledby="reviews-title">
+            <!-- REVIEWS: existing reviews on the left, form to add one on the right -->
+            <section class="discussion-grid review-grid"
+              id="reviews"
+              aria-labelledby="reviews-title">
               <div>
                 <h2 id="reviews-title">Package reviews</h2>
                 <div data-visitor-content="reviews">$reviews</div>
                 <div class="discussion-archive">
                   <p class="caption">Safarnama profiles</p>
+                  <!-- List of reviews or comments -->
                   <ul class="discussion">
                     <li>
-                      <span class="avatar" aria-hidden="true">A</span>
-                      <div><strong>Ali Raza</strong> <span class="star" aria-label="4 out of 5 stars">★★★★</span><p>Well planned temple days. Trains are fast, so there was plenty of room to rest.</p></div>
+                      <span class="avatar">A</span>
+                      <div><strong>Ali Raza</strong> <span class="star">★★★★</span><p>Well planned temple days. Trains are fast, so there was plenty of room to rest.</p></div>
                     </li>
                     <li>
-                      <span class="avatar" aria-hidden="true">S</span>
-                      <div><strong>Saira Awan</strong> <span class="star" aria-label="4 out of 5 stars">★★★★</span><p>The notes are easy to scan. I’d ask about accessibility and the exact pickup point at Nara.</p></div>
+                      <span class="avatar">S</span>
+                      <div><strong>Saira Awan</strong> <span class="star">★★★★</span><p>The notes are easy to scan. I’d ask about accessibility and the exact pickup point at Nara.</p></div>
                     </li>
                     <li>
-                      <span class="avatar" aria-hidden="true">W</span>
-                      <div><strong>Waleed Noor</strong> <span class="star" aria-label="3 out of 5 stars">★★★</span><p>I’d need more detail about luggage on transfer days. The itinerary gives me the right questions to ask.</p></div>
+                      <span class="avatar">W</span>
+                      <div><strong>Waleed Noor</strong> <span class="star">★★★</span><p>I’d need more detail about luggage on transfer days. The itinerary gives me the right questions to ask.</p></div>
                     </li>
                     <li>
-                      <span class="avatar" aria-hidden="true">K</span>
-                      <div><strong>Kiran Aziz</strong> <span class="star" aria-label="5 out of 5 stars">★★★★★</span><p>A clear outline for getting around Japan, with enough detail to look up each stop.</p></div>
+                      <span class="avatar">K</span>
+                      <div><strong>Kiran Aziz</strong> <span class="star">★★★★★</span><p>A clear outline for getting around Japan, with enough detail to look up each stop.</p></div>
                     </li>
                     <li>
-                      <span class="avatar" aria-hidden="true">M</span>
-                      <div><strong>Mina Yusuf</strong> <span class="star" aria-label="3 out of 5 stars">★★★</span><p>Useful itinerary. I’d want a confirmed transport quote and a backup before deciding.</p></div>
+                      <span class="avatar">M</span>
+                      <div><strong>Mina Yusuf</strong> <span class="star">★★★</span><p>Useful itinerary. I’d want a confirmed transport quote and a backup before deciding.</p></div>
                     </li>
                     <li>
-                      <span class="avatar" aria-hidden="true">F</span>
-                      <div><strong>Farah Iqbal</strong> <span class="star" aria-label="4 out of 5 stars">★★★★</span><p>The final stop at Arashiyama makes this route appealing. I’d book the airport transfer separately.</p></div>
+                      <span class="avatar">F</span>
+                      <div><strong>Farah Iqbal</strong> <span class="star">★★★★</span><p>The final stop at Arashiyama makes this route appealing. I’d book the airport transfer separately.</p></div>
                     </li>
                     <li>
-                      <span class="avatar" aria-hidden="true">N</span>
-                      <div><strong>Nadia Hassan</strong> <span class="star" aria-label="3 out of 5 stars">★★★</span><p>The route looks promising. I’d wait for dated admission and transport details before committing.</p></div>
+                      <span class="avatar">N</span>
+                      <div><strong>Nadia Hassan</strong> <span class="star">★★★</span><p>The route looks promising. I’d wait for dated admission and transport details before committing.</p></div>
                     </li>
                     <li>
-                      <span class="avatar" aria-hidden="true">M</span>
-                      <div><strong>Maha Karim</strong> <span class="star" aria-label="5 out of 5 stars">★★★★★</span><p>Having the price per person on the card made this easy to compare with the other packages.</p></div>
+                      <span class="avatar">M</span>
+                      <div><strong>Maha Karim</strong> <span class="star">★★★★★</span><p>Having the price per person on the card made this easy to compare with the other packages.</p></div>
                     </li>
                     <li>
-                      <span class="avatar" aria-hidden="true">I</span>
-                      <div><strong>Iman Qureshi</strong> <span class="star" aria-label="5 out of 5 stars">★★★★★</span><p>This helped me see how Nara and Arashiyama fit into the same trip.</p></div>
+                      <span class="avatar">I</span>
+                      <div><strong>Iman Qureshi</strong> <span class="star">★★★★★</span><p>This helped me see how Nara and Arashiyama fit into the same trip.</p></div>
                     </li>
                     <li>
-                      <span class="avatar" aria-hidden="true">Z</span>
-                      <div><strong>Zain Abbas</strong> <span class="star" aria-label="4 out of 5 stars">★★★★</span><p>This is a good starting plan for Japan. I’d check the transfer around Arashiyama before booking a room.</p></div>
+                      <span class="avatar">Z</span>
+                      <div><strong>Zain Abbas</strong> <span class="star">★★★★</span><p>This is a good starting plan for Japan. I’d check the transfer around Arashiyama before booking a room.</p></div>
                     </li>
                   </ul>
                 </div>
@@ -278,6 +307,7 @@
               <div>
                 <h2>Write a review</h2>
                 <div data-visitor-content="message">$message</div>
+                <!-- FORM: the visitor fills it in and the Python server saves it -->
                 <form method="post" action="/packages/JP2#reviews" class="stack form-box">
                   <label>Name<input name="name" required maxlength="80" autocomplete="name" value="$name"></label>
                   <label class="select-field">
@@ -300,19 +330,22 @@
           </div>
         </div>
       </main>
+      <!-- FOOTER -->
       <footer class="site-footer">
         <a class="wordmark" href="/">Safarnama</a>
         <p>Travel planning and stories from the road.</p>
         <div><a href="/#about">About us</a> <a href="/#faq">FAQ</a></div>
       </footer>
     </div>
-    <nav class="nav-mobile" aria-label="Mobile navigation">
+    <!-- Menu for phones (stuck to the bottom of the screen) -->
+    <nav class="nav-mobile">
       <a href="/">Home</a>
       <a href="/packages" aria-current="page">Packages</a>
       <a href="/blogs">Blogs</a>
       <a href="/consultancy">Consult</a>
       <details><summary>More</summary><div><a href="/#about">About us</a><a href="/#faq">FAQ</a></div></details>
     </nav>
+    <!-- Small pop-up message box used by the scripts -->
     <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
   </body>
 </html>

@@ -11,7 +11,7 @@ from urllib.parse import parse_qs
 from uuid import uuid4
 from wsgiref.simple_server import make_server
 
-from PYTHON import render_pages
+from PYTHON import chat, render_pages
 from PYTHON.site_paths import local_asset_file
 
 
@@ -207,6 +207,12 @@ def app(environ, start):
         return serve_asset(path, start, method)
     if method not in {"GET", "HEAD", "POST"}:
         return response(start, 405, headers=[("Allow", "GET, HEAD, POST")])
+    if path == "/api/chat":
+        if method != "POST":
+            return response(start, 405, headers=[("Allow", "POST")])
+        status, payload = chat.answer(environ)
+        return response(start, status, json.dumps(payload).encode(),
+                        [("Content-Type", "application/json"), ("Cache-Control", "no-store")])
     if path == "/api/visitor-content":
         if method == "POST":
             return response(start, 405, headers=[("Allow", "GET, HEAD")])

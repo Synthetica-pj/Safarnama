@@ -3,12 +3,13 @@
   "framework": null,
   "builds": [
     {"src": "package.json", "use": "@vercel/static-build", "config": {"distDir": "ASSETS/generated-site"}},
-    {"src": "PYTHON/app.py", "use": "@vercel/python", "config": {"includeFiles": ["HTML/**"], "excludeFiles": "{ASSETS,CSS,JS}/**"}}
+    {"src": "PYTHON/app.py", "use": "@vercel/python", "config": {"includeFiles": ["HTML/**", "PYTHON/catalog.json"], "excludeFiles": "{ASSETS,CSS,JS}/**"}}
   ],
   "routes": [
     {"src": "/about/?", "methods": ["GET", "HEAD"], "status": 303, "headers": {"Location": "/#about"}},
     {"src": "/consultancy/?", "methods": ["POST"], "status": 405, "headers": {"Allow": "GET, HEAD"}},
     {"src": "/(?:packages/[A-Z]{2}[0-9]+|blogs/(?:write|[0-9]+|[a-f0-9]{16}))/?", "methods": ["POST"], "dest": "/PYTHON/app.py"},
+    {"src": "/api/chat/?", "dest": "/PYTHON/app.py"},
     {"src": "/(?:api/visitor-content|blogs/[a-f0-9]{16}|guest-photo/[a-f0-9]{16}/[0-9]+)/?", "methods": ["GET", "HEAD"], "dest": "/PYTHON/app.py"},
     {"src": "/", "methods": ["GET", "HEAD"], "dest": "/index.html"},
     {"src": "/(packages(?:/[A-Z]{2}[0-9]+)?|blogs(?:/write|/[0-9]+)?|consultancy)/?", "methods": ["GET", "HEAD"], "dest": "/$1.html", "check": true},

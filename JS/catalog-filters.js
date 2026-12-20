@@ -92,7 +92,6 @@ if (catalogFilterForm) {
         }
         const chip = chipTemplate.content.firstElementChild.cloneNode(true);
         chip.href = filterRemovalLink(name, selected);
-        chip.setAttribute("aria-label", `Remove ${label}`);
         chip.querySelector("[data-filter-chip-label]").textContent = label;
         chips.append(chip);
       }

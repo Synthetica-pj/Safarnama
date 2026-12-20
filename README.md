@@ -11,10 +11,16 @@ From the Safarnama folder, run `python3 -m PYTHON.app` and open [the local site]
 | Folder | What it contains |
 | --- | --- |
 | `HTML` | Complete pages by feature, plus reusable sections in `components/`. |
-| `CSS` | The site layout and the separate rules that frame individual photos. |
+| `CSS` | `style.css` for the site layout and `photo-framing.css` for choosing which part of a photo is visible. |
 | `JS` | Browser features such as filters, currencies, printing, and email drafts. |
 | `PYTHON` | The local server, visitor submissions, HTML rendering, and the deployment build. |
 | `ASSETS` | Photos, route maps, and the generated site. `unused-images/` is a local photo archive. |
+
+
+Catalog cards use plain words in their `data-` attributes, for example `data-theme="Nature Culture"`, `data-pace="Relaxed"` and `data-group="Friends Group"`. Each filter checkbox in `catalog.html` has the same word as its `value`, so when you add a new word, add it to both places. Pages also have short comments such as `<!-- PRICE BOX -->` that explain each part.
+
+
+Browsers keep CSS and JS files for a while. Every page links them like `/assets/style.css?v=7`. After you edit a CSS or JS file, change that number (for example to `v=8`) in the pages, or press Ctrl+Shift+R in the browser, so you do not keep seeing the old file.
 
 ## Where to make changes
 
@@ -29,13 +35,13 @@ From the Safarnama folder, run `python3 -m PYTHON.app` and open [the local site]
 | Navigation and footer | Each complete page under `HTML/pages/` |
 | Guest blog cards, rating labels, and form messages | `HTML/components/` |
 | Colors, spacing, and responsive layout | `CSS/style.css` |
-| Which part of a photo is visible | `CSS/photo-framing.css` |
+| Which part of a photo is visible | Edit the rule for that photo's filename in `CSS/photo-framing.css` |
 | Filters, currency switching, printing, and sharing | `JS/catalog-filters.js`, `JS/currency.js`, and `JS/site.js` |
 | Form submissions and guest photo handling | `PYTHON/app.py` |
 
 To swap a package cover, put the image in `ASSETS/images/photos/` and update the catalog card and package page. Update the homepage too if it features that package. The HTML points to the browser path `/assets/images/photos/`. Photo-specific crop rules match the filename in `CSS/photo-framing.css`.
 
-To update a trip estimate, edit the card and the summary and itinerary on its package page. Keep the dollar text and the numeric `data-price-amount` values in sync so both currencies show the correct amount. Update `data-land-usd` on the card for the daily budget filter. On guided trips, the guide allowance uses the trip total in `data-price-amount` and the base estimate in `data-price-subtract` so the breakdown adds up after currency rounding. To change a budget tier, update the card’s `data-budget` and the visible label on the card and in the trip summary.
+To update a trip estimate, edit the card and the summary and itinerary on its package page. Prices are written in USD. Keep the dollar text and the numeric `data-price-amount` value in sync. The site converts it to PKR using the one number at the top of `JS/currency.js`. Update `data-land-usd` on the card for the daily budget filter. On guided trips, the guide allowance uses the trip total in `data-price-amount` and the base estimate in `data-price-subtract` so the breakdown adds up after currency rounding. To change a budget tier, update the card’s `data-budget` and the visible label on the card and in the trip summary.
 
 Each package has one complete detail page named after its lowercase package ID. For example, `/packages/PK1` opens Hunza Valley Classic, whose source page is `HTML/pages/packages/trips/pk1.html`. The consultancy script reads that page’s title and destination metadata to fill in the trip details when someone clicks **Plan this trip**. Keep `<strong>` around day labels in the itinerary.
 

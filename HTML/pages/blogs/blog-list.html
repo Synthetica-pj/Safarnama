@@ -3,22 +3,29 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Compare travel packages, plan an itinerary and discover new destinations with Safarnama.">
-    <meta name="theme-color" content="#F7F5EE">
+    <meta name="description"
+      content="Compare travel packages, plan an itinerary and discover new destinations with Safarnama.">
     <title>Travel blogs · Safarnama</title>
     <link rel="icon" href="/assets/images/mark.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/assets/style.css?v=dusk-39">
-    <link rel="stylesheet" href="/assets/photo-framing.css?v=15" media="screen">
-    <script defer src="/assets/currency.js?v=4"></script>
-    <script defer src="/assets/catalog-filters.js?v=3"></script>
-    <script defer src="/assets/site.js?v=1"></script>
+    <!-- STYLES: style.css = layout and colors, photo-framing.css = which part of a photo shows.
+         The ?v=7 at the end makes browsers download a new copy. Raise the number after you edit a CSS or JS file. -->
+    <link rel="stylesheet" href="/assets/style.css?v=7">
+    <link rel="stylesheet" href="/assets/photo-framing.css?v=9">
+    <!-- SCRIPTS: these make the buttons, filters and prices work -->
+    <script defer src="/assets/currency.js?v=7"></script>
+    <script defer src="/assets/catalog-filters.js?v=7"></script>
+    <script defer src="/assets/site.js?v=7"></script>
   </head>
   <body>
+    <!-- Link that lets keyboard users jump straight to the page content -->
     <a class="skip" href="#main">Skip to content</a>
+    <!-- FRAME: the rounded box that holds the whole page -->
     <div class="frame">
+      <!-- TOP BAR: logo, menu and the USD / PKR buttons -->
       <header class="topbar">
-        <a class="wordmark" href="/" aria-label="Safarnama home"><img src="/assets/images/mark.svg" alt="" width="33" height="33">Safarnama</a>
-        <nav class="nav-desktop" aria-label="Main navigation">
+        <a class="wordmark" href="/"><img src="/assets/images/mark.svg" alt="" width="33" height="33">Safarnama</a>
+        <!-- Menu for big screens (hidden on phones) -->
+        <nav class="nav-desktop">
           <a href="/">Home</a>
           <a href="/packages">Packages</a>
           <a href="/blogs" aria-current="page">Blogs</a>
@@ -26,11 +33,13 @@
           <a href="/#about">About us</a>
           <a href="/#faq">FAQ</a>
         </nav>
-        <div class="currency" role="group" aria-label="Display currency" data-currency-switch>
+        <!-- USD / PKR buttons. JS/currency.js makes them work -->
+        <div class="currency" data-currency-switch>
           <button type="button" data-currency="USD" aria-pressed="true">USD</button>
           <button type="button" data-currency="PKR" aria-pressed="false">PKR</button>
         </div>
       </header>
+      <!-- MAIN CONTENT: the part that is different on every page -->
       <main id="main" tabindex="-1">
         <div class="section">
           <div class="page-heading">
@@ -40,10 +49,11 @@
           <div class="section-heading">
             <a href="/blogs/write" class="button primary">Write a blog</a>
           </div>
+          <!-- BLOG CARDS: one <article> per story -->
           <div class="blog-grid">
             <div data-visitor-content="guest-cards">$guest_cards</div>
             <article class="blog-card">
-              <a href="/blogs/1" tabindex="-1" aria-hidden="true" class="blog-cover"><img src="/assets/images/photos/pk1-karimabad-valley.jpg" alt="Green terraces and houses in Karimabad below the mountains of Hunza Valley" loading="lazy" decoding="async"></a>
+              <a href="/blogs/1" tabindex="-1" class="blog-cover"><img src="/assets/images/photos/pk1-karimabad-valley.jpg" alt="Green terraces and houses in Karimabad below the mountains of Hunza Valley" loading="lazy"></a>
               <div class="card-body">
                 <p class="place">Pakistan</p>
                 <h3><a href="/blogs/1">Seven Days in Hunza: What I Wish I Knew Before Going</a></h3>
@@ -53,7 +63,7 @@
               </div>
             </article>
             <article class="blog-card">
-              <a href="/blogs/2" tabindex="-1" aria-hidden="true" class="blog-cover"><img src="/assets/images/photos/uz2-registan-full.jpg" alt="The three historic madrasas surrounding Samarkand’s Registan square" loading="lazy" decoding="async"></a>
+              <a href="/blogs/2" tabindex="-1" class="blog-cover"><img src="/assets/images/photos/uz2-registan-full.jpg" alt="The three historic madrasas surrounding Samarkand’s Registan square" loading="lazy"></a>
               <div class="card-body">
                 <p class="place">Uzbekistan</p>
                 <h3><a href="/blogs/2">Samarkand on a Student Budget</a></h3>
@@ -63,7 +73,7 @@
               </div>
             </article>
             <article class="blog-card">
-              <a href="/blogs/3" tabindex="-1" aria-hidden="true" class="blog-cover"><img src="/assets/images/photos/tr1-hagia-sophia-evening.jpg" alt="Hagia Sophia’s domes and minarets in warm evening light in Istanbul" loading="lazy" decoding="async"></a>
+              <a href="/blogs/3" tabindex="-1" class="blog-cover"><img src="/assets/images/photos/tr1-hagia-sophia-evening.jpg" alt="Hagia Sophia’s domes and minarets in warm evening light in Istanbul" loading="lazy"></a>
               <div class="card-body">
                 <p class="place">Turkey</p>
                 <h3><a href="/blogs/3">Istanbul for the First Time: Ferries, Simit and a Lost Charger</a></h3>
@@ -73,7 +83,7 @@
               </div>
             </article>
             <article class="blog-card">
-              <a href="/blogs/4" tabindex="-1" aria-hidden="true" class="blog-cover"><img src="/assets/images/photos/mv1-maldives-lagoon-reference.jpg" alt="Aerial view of a Maldivian resort shoreline, white sand, and overwater villas beside a turquoise lagoon" loading="lazy" decoding="async"></a>
+              <a href="/blogs/4" tabindex="-1" class="blog-cover"><img src="/assets/images/photos/mv1-maldives-lagoon-reference.jpg" alt="Aerial view of a Maldivian resort shoreline, white sand, and overwater villas beside a turquoise lagoon" loading="lazy"></a>
               <div class="card-body">
                 <p class="place">Maldives</p>
                 <h3><a href="/blogs/4">Snorkeling in the Maldives Without Paying Resort Prices</a></h3>
@@ -83,7 +93,7 @@
               </div>
             </article>
             <article class="blog-card">
-              <a href="/blogs/5" tabindex="-1" aria-hidden="true" class="blog-cover"><img src="/assets/images/photos/jp2-kiyomizu-cherry-blossoms.jpg" alt="The red pagoda at Kiyomizu-dera framed by spring cherry blossoms" loading="lazy" decoding="async"></a>
+              <a href="/blogs/5" tabindex="-1" class="blog-cover"><img src="/assets/images/photos/jp2-kiyomizu-cherry-blossoms.jpg" alt="The red pagoda at Kiyomizu-dera framed by spring cherry blossoms" loading="lazy"></a>
               <div class="card-body">
                 <p class="place">Japan</p>
                 <h3><a href="/blogs/5">Kyoto in Autumn: A Slow Itinerary</a></h3>
@@ -93,7 +103,7 @@
               </div>
             </article>
             <article class="blog-card">
-              <a href="/blogs/6" tabindex="-1" aria-hidden="true" class="blog-cover"><img src="/assets/images/photos/eg1-giza-camel-caravan.jpg" alt="A camel caravan crossing the desert in front of the pyramids of Giza" loading="lazy" decoding="async"></a>
+              <a href="/blogs/6" tabindex="-1" class="blog-cover"><img src="/assets/images/photos/eg1-giza-camel-caravan.jpg" alt="A camel caravan crossing the desert in front of the pyramids of Giza" loading="lazy"></a>
               <div class="card-body">
                 <p class="place">Egypt</p>
                 <h3><a href="/blogs/6">Cairo for Beginners: Markets, Metro and Bargaining</a></h3>
@@ -105,19 +115,22 @@
           </div>
         </div>
       </main>
+      <!-- FOOTER -->
       <footer class="site-footer">
         <a class="wordmark" href="/">Safarnama</a>
         <p>Travel planning and stories from the road.</p>
         <div><a href="/#about">About us</a> <a href="/#faq">FAQ</a></div>
       </footer>
     </div>
-    <nav class="nav-mobile" aria-label="Mobile navigation">
+    <!-- Menu for phones (stuck to the bottom of the screen) -->
+    <nav class="nav-mobile">
       <a href="/">Home</a>
       <a href="/packages">Packages</a>
       <a href="/blogs" aria-current="page">Blogs</a>
       <a href="/consultancy">Consult</a>
       <details><summary>More</summary><div><a href="/#about">About us</a><a href="/#faq">FAQ</a></div></details>
     </nav>
+    <!-- Small pop-up message box used by the scripts -->
     <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
   </body>
 </html>

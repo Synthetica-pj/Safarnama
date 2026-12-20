@@ -3,22 +3,29 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Compare travel packages, plan an itinerary and discover new destinations with Safarnama.">
-    <meta name="theme-color" content="#F7F5EE">
+    <meta name="description"
+      content="Compare travel packages, plan an itinerary and discover new destinations with Safarnama.">
     <title>Snorkeling in the Maldives Without Paying Resort Prices · Safarnama</title>
     <link rel="icon" href="/assets/images/mark.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/assets/style.css?v=dusk-39">
-    <link rel="stylesheet" href="/assets/photo-framing.css?v=15" media="screen">
-    <script defer src="/assets/currency.js?v=4"></script>
-    <script defer src="/assets/catalog-filters.js?v=3"></script>
-    <script defer src="/assets/site.js?v=1"></script>
+    <!-- STYLES: style.css = layout and colors, photo-framing.css = which part of a photo shows.
+         The ?v=7 at the end makes browsers download a new copy. Raise the number after you edit a CSS or JS file. -->
+    <link rel="stylesheet" href="/assets/style.css?v=7">
+    <link rel="stylesheet" href="/assets/photo-framing.css?v=9">
+    <!-- SCRIPTS: these make the buttons, filters and prices work -->
+    <script defer src="/assets/currency.js?v=7"></script>
+    <script defer src="/assets/catalog-filters.js?v=7"></script>
+    <script defer src="/assets/site.js?v=7"></script>
   </head>
   <body>
+    <!-- Link that lets keyboard users jump straight to the page content -->
     <a class="skip" href="#main">Skip to content</a>
+    <!-- FRAME: the rounded box that holds the whole page -->
     <div class="frame">
+      <!-- TOP BAR: logo, menu and the USD / PKR buttons -->
       <header class="topbar">
-        <a class="wordmark" href="/" aria-label="Safarnama home"><img src="/assets/images/mark.svg" alt="" width="33" height="33">Safarnama</a>
-        <nav class="nav-desktop" aria-label="Main navigation">
+        <a class="wordmark" href="/"><img src="/assets/images/mark.svg" alt="" width="33" height="33">Safarnama</a>
+        <!-- Menu for big screens (hidden on phones) -->
+        <nav class="nav-desktop">
           <a href="/">Home</a>
           <a href="/packages">Packages</a>
           <a href="/blogs" aria-current="page">Blogs</a>
@@ -26,12 +33,15 @@
           <a href="/#about">About us</a>
           <a href="/#faq">FAQ</a>
         </nav>
-        <div class="currency" role="group" aria-label="Display currency" data-currency-switch>
+        <!-- USD / PKR buttons. JS/currency.js makes them work -->
+        <div class="currency" data-currency-switch>
           <button type="button" data-currency="USD" aria-pressed="true">USD</button>
           <button type="button" data-currency="PKR" aria-pressed="false">PKR</button>
         </div>
       </header>
+      <!-- MAIN CONTENT: the part that is different on every page -->
       <main id="main" tabindex="-1">
+        <!-- THE BLOG ARTICLE -->
         <article class="section blog-article">
           <a href="/blogs" class="back">‹ All blogs</a>
           <div class="page-heading">
@@ -41,7 +51,8 @@
           </div>
 
           <figure>
-            <img src="/assets/images/photos/mv1-maldives-lagoon-reference.jpg" alt="Aerial view of a Maldivian resort shoreline, white sand, and overwater villas beside a turquoise lagoon" fetchpriority="high" decoding="async">
+            <img src="/assets/images/photos/mv1-maldives-lagoon-reference.jpg"
+              alt="Aerial view of a Maldivian resort shoreline, white sand, and overwater villas beside a turquoise lagoon">
             <figcaption>Photo supplied by the site owner · Maldives</figcaption>
           </figure>
           <div class="reading article-copy"><p>A local-island guesthouse is a good starting point when you want more time in the water. Compare Maafushi and Dhigurah by the crossing, what the room includes and how far you will walk with wet gear. Ask the host where you will meet your boat and what happens if you arrive after the last practical connection.</p>
@@ -60,43 +71,47 @@
 
             <p class="caption story-source"><a class="text-link" href="https://dhigurah.gov.mv/en/about">Dhigurah Island Council</a></p>
           </div>
-          <section class="discussion-grid blog-discussion" id="comments" aria-labelledby="discussion-title">
+          <!-- COMMENTS: existing comments and the form to add one -->
+          <section class="discussion-grid blog-discussion"
+            id="comments"
+            aria-labelledby="discussion-title">
             <div>
               <h2 id="discussion-title">Discussion</h2>
               <div data-visitor-content="comments">$comments</div>
               <div class="discussion-archive">
                 <p class="caption">Safarnama profiles</p>
+                <!-- List of reviews or comments -->
                 <ul class="discussion">
                   <li>
-                    <span class="avatar" aria-hidden="true">A</span>
+                    <span class="avatar">A</span>
                     <div><strong>Ayesha Rehman</strong> <p>Super helpful. Is June a good month to see the turtles?</p></div>
                   </li>
                   <li>
-                    <span class="avatar" aria-hidden="true">S</span>
+                    <span class="avatar">S</span>
                     <div><strong>Sana Malik</strong> <p>I’m asking the guesthouse which dock to use before choosing between the public boat and a speedboat.</p></div>
                   </li>
                   <li>
-                    <span class="avatar" aria-hidden="true">N</span>
+                    <span class="avatar">N</span>
                     <div><strong>Noor Raza</strong> <p>One of us is a first-time snorkeler. I’ve added equipment fit and a suitable entry point to the questions for the operator.</p></div>
                   </li>
                   <li>
-                    <span class="avatar" aria-hidden="true">A</span>
+                    <span class="avatar">A</span>
                     <div><strong>Adil Khan</strong> <p>We’ll keep one afternoon free so we can move the snorkel trip if the sea is rough.</p></div>
                   </li>
                   <li>
-                    <span class="avatar" aria-hidden="true">N</span>
+                    <span class="avatar">N</span>
                     <div><strong>Nida Akram</strong> <p>The village lunch and walk are now our rough-sea backup. I like having something ready for that day.</p></div>
                   </li>
                   <li>
-                    <span class="avatar" aria-hidden="true">U</span>
+                    <span class="avatar">U</span>
                     <div><strong>Uzair Ahmed</strong> <p>I hadn’t factored in the pier-to-airport ride on the final day. We’ll keep that morning free.</p></div>
                   </li>
                   <li>
-                    <span class="avatar" aria-hidden="true">S</span>
+                    <span class="avatar">S</span>
                     <div><strong>Sameer Abbas</strong> <p>My room quote looked cheap until I added the two island transfers. The article helped me compare the full stay.</p></div>
                   </li>
                   <li>
-                    <span class="avatar" aria-hidden="true">I</span>
+                    <span class="avatar">I</span>
                     <div><strong>Iqra Mahmood</strong> <p>I’m asking for the reef trip’s cancellation policy in writing before we pick an outing.</p></div>
                   </li>
                 </ul>
@@ -105,6 +120,7 @@
             <div>
               <h2>Write a comment</h2>
               <div data-visitor-content="message">$message</div>
+              <!-- FORM: the visitor fills it in and the Python server saves it -->
               <form method="post" action="/blogs/4#comments" class="stack form-box">
                 <label>Name<input name="name" required maxlength="80" autocomplete="name" value="$name"></label>
 
@@ -115,19 +131,22 @@
           </section>
         </article>
       </main>
+      <!-- FOOTER -->
       <footer class="site-footer">
         <a class="wordmark" href="/">Safarnama</a>
         <p>Travel planning and stories from the road.</p>
         <div><a href="/#about">About us</a> <a href="/#faq">FAQ</a></div>
       </footer>
     </div>
-    <nav class="nav-mobile" aria-label="Mobile navigation">
+    <!-- Menu for phones (stuck to the bottom of the screen) -->
+    <nav class="nav-mobile">
       <a href="/">Home</a>
       <a href="/packages">Packages</a>
       <a href="/blogs" aria-current="page">Blogs</a>
       <a href="/consultancy">Consult</a>
       <details><summary>More</summary><div><a href="/#about">About us</a><a href="/#faq">FAQ</a></div></details>
     </nav>
+    <!-- Small pop-up message box used by the scripts -->
     <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
   </body>
 </html>

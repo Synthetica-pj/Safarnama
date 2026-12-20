@@ -3,22 +3,29 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Compare travel packages, plan an itinerary and discover new destinations with Safarnama.">
-    <meta name="theme-color" content="#F7F5EE">
+    <meta name="description"
+      content="Compare travel packages, plan an itinerary and discover new destinations with Safarnama.">
     <title>Find your next safar · Safarnama</title>
     <link rel="icon" href="/assets/images/mark.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/assets/style.css?v=dusk-39">
-    <link rel="stylesheet" href="/assets/photo-framing.css?v=15" media="screen">
-    <script defer src="/assets/currency.js?v=4"></script>
-    <script defer src="/assets/catalog-filters.js?v=3"></script>
-    <script defer src="/assets/site.js?v=1"></script>
+    <!-- STYLES: style.css = layout and colors, photo-framing.css = which part of a photo shows.
+         The ?v=7 at the end makes browsers download a new copy. Raise the number after you edit a CSS or JS file. -->
+    <link rel="stylesheet" href="/assets/style.css?v=7">
+    <link rel="stylesheet" href="/assets/photo-framing.css?v=9">
+    <!-- SCRIPTS: these make the buttons, filters and prices work -->
+    <script defer src="/assets/currency.js?v=7"></script>
+    <script defer src="/assets/catalog-filters.js?v=7"></script>
+    <script defer src="/assets/site.js?v=7"></script>
   </head>
   <body>
+    <!-- Link that lets keyboard users jump straight to the page content -->
     <a class="skip" href="#main">Skip to content</a>
+    <!-- FRAME: the rounded box that holds the whole page -->
     <div class="frame">
+      <!-- TOP BAR: logo, menu and the USD / PKR buttons -->
       <header class="topbar">
-        <a class="wordmark" href="/" aria-label="Safarnama home"><img src="/assets/images/mark.svg" alt="" width="33" height="33">Safarnama</a>
-        <nav class="nav-desktop" aria-label="Main navigation">
+        <a class="wordmark" href="/"><img src="/assets/images/mark.svg" alt="" width="33" height="33">Safarnama</a>
+        <!-- Menu for big screens (hidden on phones) -->
+        <nav class="nav-desktop">
           <a href="/" aria-current="page">Home</a>
           <a href="/packages">Packages</a>
           <a href="/blogs">Blogs</a>
@@ -26,21 +33,25 @@
           <a href="/#about">About us</a>
           <a href="/#faq">FAQ</a>
         </nav>
-        <div class="currency" role="group" aria-label="Display currency" data-currency-switch>
+        <!-- USD / PKR buttons. JS/currency.js makes them work -->
+        <div class="currency" data-currency-switch>
           <button type="button" data-currency="USD" aria-pressed="true">USD</button>
           <button type="button" data-currency="PKR" aria-pressed="false">PKR</button>
         </div>
       </header>
+      <!-- MAIN CONTENT: the part that is different on every page -->
       <main id="main" tabindex="-1">
-        <section class="home-opening" aria-label="Plan a trip">
+        <!-- HOME BANNER: big photo, title and the trip search box -->
+        <section class="home-opening">
           <div class="hero">
-            <img class="hero-photo" src="/assets/images/karakoram-dusk.webp" alt="" fetchpriority="high" decoding="async">
+            <img class="hero-photo" src="/assets/images/karakoram-dusk.webp" alt="">
             <div class="hero-content">
               <h1>Find your<br> next safar.</h1>
               <p>Explore 60 routes across 10 countries. Pick a place, a pace, and how far you’d like to go.</p>
             </div>
           </div>
-          <form class="hero-search" action="/packages" method="get" aria-label="Find a travel package">
+          <!-- Search box. It sends the visitor to the packages page -->
+          <form class="hero-search" action="/packages" method="get">
             <label class="select-field">
               <span>Destination</span>
               <select name="country"><option value="" selected>Choose a country</option>
@@ -73,45 +84,61 @@
               </select>
             </label>
 
-            <button class="button primary" type="submit">Find trips <span aria-hidden="true">↗</span></button>
+            <button class="button primary" type="submit">Find trips <span>↗</span></button>
           </form>
         </section>
         <section class="section">
+          <!-- Shortcut buttons: browse by interest and by pace -->
           <div class="trip-shortcuts">
-            <nav aria-label="Browse packages by interest" class="shortcut-links">
-              <a href="/packages?theme=NH">Nature &amp; hiking <span aria-hidden="true">↗</span></a>
-              <a href="/packages?theme=CH">Culture &amp; history <span aria-hidden="true">↗</span></a>
-              <a href="/packages?theme=FC">Food &amp; culinary <span aria-hidden="true">↗</span></a>
+            <nav class="shortcut-links">
+              <a href="/packages?theme=Nature">Nature &amp; hiking <span>↗</span></a>
+              <a href="/packages?theme=Culture">Culture &amp; history <span>↗</span></a>
+              <a href="/packages?theme=Food">Food &amp; culinary <span>↗</span></a>
             </nav>
-            <nav aria-label="Browse packages by pace" class="shortcut-links pace-links">
-              <a href="/packages?pace=A">Adventurous <span aria-hidden="true">↗</span></a>
-              <a href="/packages?pace=R">Relaxed <span aria-hidden="true">↗</span></a>
-              <a href="/packages?pace=M">Moderate <span aria-hidden="true">↗</span></a>
+            <nav class="shortcut-links pace-links">
+              <a href="/packages?pace=Adventurous">Adventurous <span>↗</span></a>
+              <a href="/packages?pace=Relaxed">Relaxed <span>↗</span></a>
+              <a href="/packages?pace=Moderate">Moderate <span>↗</span></a>
             </nav>
           </div>
           <div class="section-heading">
             <h2>Featured packages</h2>
             <a href="/packages" class="button outline">All packages</a>
           </div>
+          <!-- PACKAGE CARDS: one <article> per trip. The data-... words are what the filters look at -->
           <div class="package-grid">
-            <article class="package-card" data-package-id="IR6" data-country="Iran" data-tour="Guided"
-              data-group="Fr Grp" data-days="21" data-budget="High" data-theme="CH FC NH" data-pace="M" data-land-usd="1841.00">
-              <a class="card-cover" href="/packages/IR6" tabindex="-1" aria-hidden="true">
-                <img src="/assets/images/photos/ir6-shiraz-pink-mosque.jpg" alt="A symmetrical view of the tiled arches and reflected stained glass inside the Nasir al-Mulk Mosque" loading="lazy" decoding="async">
+            <!-- Package card IR6 -->
+            <article class="package-card"
+              data-package-id="IR6"
+              data-country="Iran"
+              data-tour="Guided"
+              data-group="Friends Group"
+              data-days="21"
+              data-budget="High"
+              data-theme="Culture Food Nature"
+              data-pace="Moderate"
+              data-land-usd="1841.00">
+              <a class="card-cover" href="/packages/IR6" tabindex="-1">
+                <img src="/assets/images/photos/ir6-shiraz-pink-mosque.jpg"
+                  alt="A symmetrical view of the tiled arches and reflected stained glass inside the Nasir al-Mulk Mosque"
+                  loading="lazy">
                 <span class="card-glass">Iran <span>21 days</span></span>
               </a>
               <div class="card-body">
                 <h3><a href="/packages/IR6">Grand Iran Silk Road</a></h3>
                 <div class="tags">
-                  <span class="tag ch">Culture &amp; history</span>
-                  <span class="tag fc">Food &amp; culinary</span>
-                  <span class="tag nh">Nature &amp; hiking</span>
+                  <span class="tag culture">Culture &amp; history</span>
+                  <span class="tag food">Food &amp; culinary</span>
+                  <span class="tag nature">Nature &amp; hiking</span>
                 </div>
                 <div class="card-meta">
                   <p>Guided · Moderate</p>
                   <div class="card-meta-row"><p>Friends (2–5) · Group travel (6+) · High budget</p>
-                    <a class="card-rating" href="/packages/IR6#reviews" aria-label="4.0 out of 5, 2 reviews. Rating from traveler profiles." title="Rating from traveler profiles"${hide_profile_IR6}>
-                      <span class="rating-star" aria-hidden="true">★</span>
+                    <a class="card-rating"
+                      href="/packages/IR6#reviews"
+                      title="Rating from traveler profiles"
+                      ${hide_profile_IR6}>
+                      <span class="rating-star">★</span>
                       <span>4.0 <span class="rating-count">(2 reviews)</span></span>
                     </a>
                     ${rating_IR6}
@@ -123,29 +150,43 @@
                   <a href="/packages/IR6" class="button primary">View package</a>
                   <div class="actions">
                     <button type="button" class="like" data-like="IR6" aria-pressed="false">
-                      <span aria-hidden="true">♡</span> <span>Like</span>
+                      <span>♡</span> <span>Like</span>
                     </button>
                     <button type="button" data-share="/packages/IR6">Share</button>
                   </div>
                 </div>
               </div>
             </article>
-            <article class="package-card" data-package-id="MV2" data-country="Maldives" data-tour="Guided"
-              data-group="Fr Grp" data-days="7" data-budget="Medium" data-theme="NH" data-pace="A" data-land-usd="784.00">
-              <a class="card-cover" href="/packages/MV2" tabindex="-1" aria-hidden="true">
-                <img src="/assets/images/photos/mv2-diver-and-fish.jpg" alt="A scuba diver swimming past a reef among fish in clear blue water" loading="lazy" decoding="async">
+            <!-- Package card MV2 -->
+            <article class="package-card"
+              data-package-id="MV2"
+              data-country="Maldives"
+              data-tour="Guided"
+              data-group="Friends Group"
+              data-days="7"
+              data-budget="Medium"
+              data-theme="Nature"
+              data-pace="Adventurous"
+              data-land-usd="784.00">
+              <a class="card-cover" href="/packages/MV2" tabindex="-1">
+                <img src="/assets/images/photos/mv2-diver-and-fish.jpg"
+                  alt="A scuba diver swimming past a reef among fish in clear blue water"
+                  loading="lazy">
                 <span class="card-glass">Maldives <span>7 days</span></span>
               </a>
               <div class="card-body">
                 <h3><a href="/packages/MV2">Snorkeling &amp; Diving on Local Islands</a></h3>
                 <div class="tags">
-                  <span class="tag nh">Nature &amp; hiking</span>
+                  <span class="tag nature">Nature &amp; hiking</span>
                 </div>
                 <div class="card-meta">
                   <p>Guided · Adventurous</p>
                   <div class="card-meta-row"><p>Friends (2–5) · Group travel (6+) · Medium budget</p>
-                    <a class="card-rating" href="/packages/MV2#reviews" aria-label="4.2 out of 5, 9 reviews. Rating from traveler profiles." title="Rating from traveler profiles"${hide_profile_MV2}>
-                      <span class="rating-star" aria-hidden="true">★</span>
+                    <a class="card-rating"
+                      href="/packages/MV2#reviews"
+                      title="Rating from traveler profiles"
+                      ${hide_profile_MV2}>
+                      <span class="rating-star">★</span>
                       <span>4.2 <span class="rating-count">(9 reviews)</span></span>
                     </a>
                     ${rating_MV2}
@@ -157,29 +198,43 @@
                   <a href="/packages/MV2" class="button primary">View package</a>
                   <div class="actions">
                     <button type="button" class="like" data-like="MV2" aria-pressed="false">
-                      <span aria-hidden="true">♡</span> <span>Like</span>
+                      <span>♡</span> <span>Like</span>
                     </button>
                     <button type="button" data-share="/packages/MV2">Share</button>
                   </div>
                 </div>
               </div>
             </article>
-            <article class="package-card" data-package-id="JP2" data-country="Japan" data-tour="Self"
-              data-group="Fr Grp" data-days="7" data-budget="Medium" data-theme="CH" data-pace="R" data-land-usd="1029.00">
-              <a class="card-cover" href="/packages/JP2" tabindex="-1" aria-hidden="true">
-                <img src="/assets/images/photos/jp2-kiyomizu-cherry-blossoms.jpg" alt="The red pagoda at Kiyomizu-dera framed by spring cherry blossoms" loading="lazy" decoding="async">
+            <!-- Package card JP2 -->
+            <article class="package-card"
+              data-package-id="JP2"
+              data-country="Japan"
+              data-tour="Self-guided"
+              data-group="Friends Group"
+              data-days="7"
+              data-budget="Medium"
+              data-theme="Culture"
+              data-pace="Relaxed"
+              data-land-usd="1029.00">
+              <a class="card-cover" href="/packages/JP2" tabindex="-1">
+                <img src="/assets/images/photos/jp2-kiyomizu-cherry-blossoms.jpg"
+                  alt="The red pagoda at Kiyomizu-dera framed by spring cherry blossoms"
+                  loading="lazy">
                 <span class="card-glass">Japan <span>7 days</span></span>
               </a>
               <div class="card-body">
                 <h3><a href="/packages/JP2">Kyoto &amp; Nara Temples</a></h3>
                 <div class="tags">
-                  <span class="tag ch">Culture &amp; history</span>
+                  <span class="tag culture">Culture &amp; history</span>
                 </div>
                 <div class="card-meta">
                   <p>Self-guided · Relaxed</p>
                   <div class="card-meta-row"><p>Friends (2–5) · Group travel (6+) · Medium budget</p>
-                    <a class="card-rating" href="/packages/JP2#reviews" aria-label="4.0 out of 5, 10 reviews. Rating from traveler profiles." title="Rating from traveler profiles"${hide_profile_JP2}>
-                      <span class="rating-star" aria-hidden="true">★</span>
+                    <a class="card-rating"
+                      href="/packages/JP2#reviews"
+                      title="Rating from traveler profiles"
+                      ${hide_profile_JP2}>
+                      <span class="rating-star">★</span>
                       <span>4.0 <span class="rating-count">(10 reviews)</span></span>
                     </a>
                     ${rating_JP2}
@@ -191,7 +246,7 @@
                   <a href="/packages/JP2" class="button primary">View package</a>
                   <div class="actions">
                     <button type="button" class="like" data-like="JP2" aria-pressed="false">
-                      <span aria-hidden="true">♡</span> <span>Like</span>
+                      <span>♡</span> <span>Like</span>
                     </button>
                     <button type="button" data-share="/packages/JP2">Share</button>
                   </div>
@@ -201,15 +256,17 @@
           </div>
 
         </section>
+        <!-- FEATURED BLOG STORIES -->
         <section class="section stories">
           <div class="section-heading">
             <div>
               <h2>Featured blogs</h2><p>Travel notes from our community.</p></div>
             <a href="/blogs" class="button outline">All blogs</a>
           </div>
+          <!-- BLOG CARDS: one <article> per story -->
           <div class="blog-grid">
             <article class="blog-card">
-              <a href="/blogs/2" tabindex="-1" aria-hidden="true" class="blog-cover"><img src="/assets/images/photos/uz2-registan-full.jpg" alt="The three historic madrasas surrounding Samarkand’s Registan square" loading="lazy" decoding="async"></a>
+              <a href="/blogs/2" tabindex="-1" class="blog-cover"><img src="/assets/images/photos/uz2-registan-full.jpg" alt="The three historic madrasas surrounding Samarkand’s Registan square" loading="lazy"></a>
               <div class="card-body">
                 <p class="place">Uzbekistan</p>
                 <h3><a href="/blogs/2">Samarkand on a Student Budget</a></h3>
@@ -219,7 +276,7 @@
               </div>
             </article>
             <article class="blog-card">
-              <a href="/blogs/4" tabindex="-1" aria-hidden="true" class="blog-cover"><img src="/assets/images/photos/mv1-maldives-lagoon-reference.jpg" alt="Aerial view of a Maldivian resort shoreline, white sand, and overwater villas beside a turquoise lagoon" loading="lazy" decoding="async"></a>
+              <a href="/blogs/4" tabindex="-1" class="blog-cover"><img src="/assets/images/photos/mv1-maldives-lagoon-reference.jpg" alt="Aerial view of a Maldivian resort shoreline, white sand, and overwater villas beside a turquoise lagoon" loading="lazy"></a>
               <div class="card-body">
                 <p class="place">Maldives</p>
                 <h3><a href="/blogs/4">Snorkeling in the Maldives Without Paying Resort Prices</a></h3>
@@ -229,7 +286,7 @@
               </div>
             </article>
             <article class="blog-card">
-              <a href="/blogs/3" tabindex="-1" aria-hidden="true" class="blog-cover"><img src="/assets/images/photos/tr1-hagia-sophia-evening.jpg" alt="Hagia Sophia’s domes and minarets in warm evening light in Istanbul" loading="lazy" decoding="async"></a>
+              <a href="/blogs/3" tabindex="-1" class="blog-cover"><img src="/assets/images/photos/tr1-hagia-sophia-evening.jpg" alt="Hagia Sophia’s domes and minarets in warm evening light in Istanbul" loading="lazy"></a>
               <div class="card-body">
                 <p class="place">Turkey</p>
                 <h3><a href="/blogs/3">Istanbul for the First Time: Ferries, Simit and a Lost Charger</a></h3>
@@ -240,6 +297,7 @@
             </article>
           </div>
         </section>
+        <!-- ABOUT US -->
         <section class="section about-section" id="about" aria-labelledby="about-title">
           <div class="about-journal">
             <header class="about-entry">
@@ -247,15 +305,16 @@
               <p class="about-definition">Safarnama means <em>travelogue</em>.</p>
               <p>We’re a first-semester university team. We built Safarnama around the questions we ask when planning a trip ourselves. What will it cost? Where will we stop? What should we check before we go?</p>
             </header>
-            <nav class="about-trail" aria-label="Explore Safarnama">
+            <nav class="about-trail">
               <ul>
-                <li><a href="/packages">Compare routes <span aria-hidden="true">↗</span></a></li>
-                <li><a href="/blogs">Read travel stories <span aria-hidden="true">↗</span></a></li>
-                <li><a href="/consultancy">Plan a trip with us <span aria-hidden="true">↗</span></a></li>
+                <li><a href="/packages">Compare routes <span>↗</span></a></li>
+                <li><a href="/blogs">Read travel stories <span>↗</span></a></li>
+                <li><a href="/consultancy">Plan a trip with us <span>↗</span></a></li>
               </ul>
             </nav>
           </div>
         </section>
+        <!-- FAQ: click a question to open its answer -->
         <section class="section faq" id="faq">
           <div>
             <h2>Frequently asked questions</h2><p>What to know before you choose a trip.</p></div>
@@ -275,19 +334,22 @@
           </div>
         </section>
       </main>
+      <!-- FOOTER -->
       <footer class="site-footer">
         <a class="wordmark" href="/">Safarnama</a>
         <p>Travel planning and stories from the road.</p>
         <div><a href="/#about">About us</a> <a href="/#faq">FAQ</a></div>
       </footer>
     </div>
-    <nav class="nav-mobile" aria-label="Mobile navigation">
+    <!-- Menu for phones (stuck to the bottom of the screen) -->
+    <nav class="nav-mobile">
       <a href="/" aria-current="page">Home</a>
       <a href="/packages">Packages</a>
       <a href="/blogs">Blogs</a>
       <a href="/consultancy">Consult</a>
       <details><summary>More</summary><div><a href="/#about">About us</a><a href="/#faq">FAQ</a></div></details>
     </nav>
+    <!-- Small pop-up message box used by the scripts -->
     <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
   </body>
 </html>

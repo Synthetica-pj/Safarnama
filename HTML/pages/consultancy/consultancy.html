@@ -3,23 +3,30 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Compare travel packages, plan an itinerary and discover new destinations with Safarnama.">
-    <meta name="theme-color" content="#F7F5EE">
+    <meta name="description"
+      content="Compare travel packages, plan an itinerary and discover new destinations with Safarnama.">
     <title>Consultancy · Safarnama</title>
     <link rel="icon" href="/assets/images/mark.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/assets/style.css?v=dusk-39">
-    <link rel="stylesheet" href="/assets/photo-framing.css?v=15" media="screen">
-    <script defer src="/assets/currency.js?v=4"></script>
-    <script defer src="/assets/catalog-filters.js?v=3"></script>
-    <script defer src="/assets/site.js?v=1"></script>
-    <script defer src="/assets/consultancy.js?v=5"></script>
+    <!-- STYLES: style.css = layout and colors, photo-framing.css = which part of a photo shows.
+         The ?v=7 at the end makes browsers download a new copy. Raise the number after you edit a CSS or JS file. -->
+    <link rel="stylesheet" href="/assets/style.css?v=7">
+    <link rel="stylesheet" href="/assets/photo-framing.css?v=9">
+    <!-- SCRIPTS: these make the buttons, filters and prices work -->
+    <script defer src="/assets/currency.js?v=7"></script>
+    <script defer src="/assets/catalog-filters.js?v=7"></script>
+    <script defer src="/assets/site.js?v=7"></script>
+    <script defer src="/assets/consultancy.js?v=7"></script>
   </head>
   <body>
+    <!-- Link that lets keyboard users jump straight to the page content -->
     <a class="skip" href="#main">Skip to content</a>
+    <!-- FRAME: the rounded box that holds the whole page -->
     <div class="frame">
+      <!-- TOP BAR: logo, menu and the USD / PKR buttons -->
       <header class="topbar">
-        <a class="wordmark" href="/" aria-label="Safarnama home"><img src="/assets/images/mark.svg" alt="" width="33" height="33">Safarnama</a>
-        <nav class="nav-desktop" aria-label="Main navigation">
+        <a class="wordmark" href="/"><img src="/assets/images/mark.svg" alt="" width="33" height="33">Safarnama</a>
+        <!-- Menu for big screens (hidden on phones) -->
+        <nav class="nav-desktop">
           <a href="/">Home</a>
           <a href="/packages">Packages</a>
           <a href="/blogs">Blogs</a>
@@ -27,11 +34,13 @@
           <a href="/#about">About us</a>
           <a href="/#faq">FAQ</a>
         </nav>
-        <div class="currency" role="group" aria-label="Display currency" data-currency-switch>
+        <!-- USD / PKR buttons. JS/currency.js makes them work -->
+        <div class="currency" data-currency-switch>
           <button type="button" data-currency="USD" aria-pressed="true">USD</button>
           <button type="button" data-currency="PKR" aria-pressed="false">PKR</button>
         </div>
       </header>
+      <!-- MAIN CONTENT: the part that is different on every page -->
       <main id="main" tabindex="-1">
         <section class="section consultancy-page">
           <div class="consult-layout">
@@ -41,12 +50,19 @@
                 <p>Tell us what you have in mind. A consultant can help narrow down the route, budget, and dates.</p>
               </div>
               <figure>
-                <img src="/assets/images/photos/consultancy-mountain-hiking-adventure.jpg" alt="Four hikers with backpacks on a rocky peak, facing a range of snow-covered mountains" fetchpriority="high" decoding="async">
+                <img src="/assets/images/photos/consultancy-mountain-hiking-adventure.jpg"
+                  alt="Four hikers with backpacks on a rocky peak, facing a range of snow-covered mountains">
                 <figcaption>Illustration from <a href="https://stockcake.com/i/mountain-hiking-adventure_1180313_515628" title="Public domain. Original image, displayed uncropped.">StockCake</a></figcaption>
               </figure>
             </div>
-            <form class="stack form-box consult-form" action="/consultancy" method="post" id="consult-form"
-              data-default-currency data-recipient="muhammadbilal9109@gmail.com" data-subject="Safarnama consultancy inquiry">
+            <!-- FORM: the visitor fills it in and the Python server saves it -->
+            <form class="stack form-box consult-form"
+              action="/consultancy"
+              method="post"
+              id="consult-form"
+              data-default-currency
+              data-recipient="muhammadbilal9109@gmail.com"
+              data-subject="Safarnama consultancy inquiry">
               <div>
                 <h2>Your travel brief</h2><p class="caption">Name, email and a destination are required.</p></div>
               <p class="caption" data-draft-instructions>Prepare your inquiry here, then send it from your email app.</p>
@@ -95,27 +111,33 @@
                 </label>
 
                 <label class="form-wide">Interests or access needs <small>Optional. Share what helps us plan.</small>
-                  <textarea name="message" data-draft-label="Interests or access needs" rows="4" maxlength="3000"></textarea></label>
+                  <textarea name="message"
+                    data-draft-label="Interests or access needs"
+                    rows="4"
+                    maxlength="3000"></textarea></label>
               </div>
-              <button class="button primary" type="submit" disabled>Prepare email <span aria-hidden="true">↗</span></button>
+              <button class="button primary" type="submit" disabled>Prepare email <span>↗</span></button>
               <noscript><p class="notice">Enable JavaScript to prepare your email draft.</p></noscript>
             </form>
           </div>
         </section>
       </main>
+      <!-- FOOTER -->
       <footer class="site-footer">
         <a class="wordmark" href="/">Safarnama</a>
         <p>Travel planning and stories from the road.</p>
         <div><a href="/#about">About us</a> <a href="/#faq">FAQ</a></div>
       </footer>
     </div>
-    <nav class="nav-mobile" aria-label="Mobile navigation">
+    <!-- Menu for phones (stuck to the bottom of the screen) -->
+    <nav class="nav-mobile">
       <a href="/">Home</a>
       <a href="/packages">Packages</a>
       <a href="/blogs">Blogs</a>
       <a href="/consultancy" aria-current="page">Consult</a>
       <details><summary>More</summary><div><a href="/#about">About us</a><a href="/#faq">FAQ</a></div></details>
     </nav>
+    <!-- Small pop-up message box used by the scripts -->
     <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
   </body>
 </html>
