@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+      content="Compare travel packages, plan an itinerary and discover new destinations with Safarnama.">
+    <meta name="destination" content="Uzbekistan">
+    <title>Ferghana Valley &amp; Grand Food Tour · Safarnama</title>
+    <link rel="icon" href="/assets/images/mark.svg" type="image/svg+xml">
+    <!-- STYLES: style.css = layout and colors, photo-framing.css = which part of a photo shows.
+         The ?v= number at the end makes browsers download a new copy. Raise the number after you edit a CSS or JS file. -->
+    <link rel="stylesheet" href="/assets/style.css?v=10">
+    <link rel="stylesheet" href="/assets/photo-framing.css?v=10">
+    <!-- SCRIPTS: these make the buttons, filters and prices work -->
+    <script defer src="/assets/currency.js?v=8"></script>
+    <script defer src="/assets/catalog-filters.js?v=8"></script>
+    <script defer src="/assets/site.js?v=8"></script>
+  </head>
+  <body>
+    <!-- Link that lets keyboard users jump straight to the page content -->
+    <a class="skip" href="#main">Skip to content</a>
+    <!-- FRAME: the rounded box that holds the whole page -->
+    <div class="frame">
+      <!-- TOP BAR: logo, menu and the USD / PKR buttons -->
+      <header class="topbar">
+        <a class="wordmark" href="/"><img src="/assets/images/mark.svg" alt="" width="33" height="33">Safarnama</a>
+        <!-- Menu for big screens (hidden on phones) -->
+        <nav class="nav-desktop">
+          <a href="/">Home</a>
+          <a href="/packages" aria-current="page">Packages</a>
+          <a href="/blogs">Blogs</a>
+          <a href="/consultancy">Consultancy</a>
+          <a href="/#about">About us</a>
+          <a href="/#faq">FAQ</a>
+        </nav>
+        <!-- USD / PKR buttons. JS/currency.js makes them work -->
+        <div class="currency" data-currency-switch>
+          <button type="button" data-currency="USD" aria-pressed="true">USD</button>
+          <button type="button" data-currency="PKR" aria-pressed="false">PKR</button>
+        </div>
+      </header>
+      <!-- MAIN CONTENT: the part that is different on every page -->
+      <main id="main" tabindex="-1">
+        <div class="section detail">
+          <a class="back" href="/packages?country=Uzbekistan">‹ Packages in Uzbekistan</a>
+          <!-- Big photo with the trip title -->
+          <div class="detail-hero">
+            <img src="/assets/images/photos/uz6-uzbek-plov-cooking.jpg"
+              alt="Traditional Uzbek plov being cooked outdoors in a large kazan">
+            <div>
+              <div class="page-heading">
+                <p class="place">Uzbekistan</p>
+                <h1>Ferghana Valley &amp; Grand Food Tour</h1>
+              </div>
+              <p class="hero-facts">21 days · Self-guided</p>
+            </div>
+          </div>
+          <p class="caption detail-credit">Destination photo by <a href="https://www.pexels.com/photo/chef-cooking-traditional-food-in-public-19228024/" title="Pexels License. Resized and compressed web copy. Display crop varies by screen.">AXP Photography</a> · Uzbekistan</p>
+          <!-- Links that jump down the page, and the print button -->
+          <div class="detail-rail">
+            <nav>
+              <a href="#route">Route &amp; price</a><a href="#checkpoints">Route checkpoints</a>
+            </nav>
+            <button type="button" class="button outline" data-print-trip hidden>Print itinerary</button>
+          </div>
+
+          <!-- Route map (left) and price box (right) -->
+          <div class="detail-grid" id="route">
+            <!-- Route map -->
+            <figure class="map-shell">
+              <h2>Route map</h2>
+              <img src="/assets/images/route-maps/uz6.png"
+                alt="Kokand Airport (OQN) → Kokand → Margilan → Samarkand → Bukhara → Kokand Airport (OQN)"
+                width="1200"
+                height="690"
+                aria-describedby="map-description">
+              <figcaption>
+                <div class="map-details">
+                  <p id="map-description">Solid lines follow mapped roads. Dashed lines show other or unverified connections. Numbers match the <a href="#checkpoints">route checkpoints</a>.</p>
+
+                  <a href="/assets/images/route-maps/uz6.png"
+                    class="text-link"
+                    target="_blank"
+                    rel="noopener">Open full-size map ↗</a>
+                </div>
+                <p class="caption map-attribution">
+                  <a href="https://www.naturalearthdata.com/">Natural Earth</a> ·
+                  <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> ·
+                  <a href="https://routing.openstreetmap.de/about.html">OSRM routing</a> ·
+                  <a href="https://www.openstreetmap.org/fixthemap">Fix the map</a>
+                </p>
+
+              </figcaption>
+            </figure>
+            <!-- PRICE BOX -->
+            <aside class="summary">
+              <h2>Trip summary</h2>
+              <p class="price"><span data-price-amount="1323.00" data-price-subtract="0">&#36;1,323</span></p>
+              <p class="caption">Estimated land cost per person. Flights are excluded.</p>
+              <p><strong>21 days</strong> · Medium budget</p>
+              <p>Self-guided · Moderate</p>
+              <p>Solo · Friends (2–5)</p>
+              <div class="actions">
+                <button type="button" class="like" data-like="UZ6" aria-pressed="false">
+                  <span>♡</span> <span>Like</span>
+                </button>
+                <button type="button" data-share="/packages/UZ6">Share</button>
+              </div>
+              <a href="/consultancy?package=Ferghana+Valley+%26+Grand+Food+Tour&amp;destination=Uzbekistan" class="button primary">Plan this trip</a>
+            </aside>
+          </div>
+
+          <!-- TRIP DETAILS -->
+          <div class="trip-body">
+            <!-- Day-by-day plan -->
+            <section class="itinerary" id="checkpoints">
+              <h2 id="itinerary">Route checkpoints</h2>
+              <p>Use Kokand and Margilan for the valley portion and separate bases in Samarkand and Bukhara. Reserve time to return east to Kokand.</p>
+              <!-- Numbered stops. Each <li> is one stop -->
+              <ol class="stops">
+                <!-- 1. Kokand Airport (OQN) -->
+                <li id="stop-UZ6-1">
+                  <span class="stop-number">1</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Day 1</strong></p>
+                    <h3>Kokand Airport (OQN)</h3>
+                    <div class="stop-copy">
+                      <p><strong>Day 1</strong>. Reach the Fergana Valley through the confirmed Kokand-area gateway. Settle into your first base and choose a nearby meal.</p>
+                    </div>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-UZ6-2">Kokand</a></h4>
+                      <p>Base yourself in the Kokand area after the verified arrival. Keep the palace, the market and a meal in separate blocks.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Confirm gateway-to-hotel transport and the palace ticket and visiting arrangements.</p>
+                    </div>
+                    <p class="caption"><a href="https://www.openstreetmap.org/?mlat=40.542&amp;mlon=70.991#map=12/40.542/70.991">Map location</a></p>
+                  </div>
+                </li>
+                <!-- 2. Kokand -->
+                <li id="stop-UZ6-2">
+                  <span class="stop-number">2</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Days 2–4</strong></p>
+                    <h3>Kokand</h3>
+                    <div class="stop-copy">
+                      <p>Pair the palace area with a market meal and confirm the onward ride before leaving your Kokand base.</p>
+                      <p><strong>Day 2</strong>. Visit Khudayar Khan Palace if open and look closely at the decorative work. Keep a separate block for the courtyard.</p>
+                      <p><strong>Day 3</strong>. Give a Kokand market and local lunch their own time. Explore the lanes around one known entrance before returning.</p>
+                      <p><strong>Day 4</strong>. Use a quieter Kokand day for an optional heritage visit or a longer meal. Confirm the transport to Margilan.</p>
+                    </div>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-UZ6-3">Margilan</a></h4>
+                      <p>Transfer to Margilan and settle near the places you plan to visit. Give the silk-making visit a separate day from the drive.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Check workshop access and photography arrangements, market hours and a named pickup point.</p>
+                    </div>
+                    <p class="caption"><a href="https://www.openstreetmap.org/?mlat=40.528&amp;mlon=70.942#map=12/40.528/70.942">Map location</a></p>
+                  </div>
+                </li>
+                <!-- 3. Margilan -->
+                <li id="stop-UZ6-3">
+                  <span class="stop-number">3</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Days 5–8</strong></p>
+                    <h3>Margilan</h3>
+                    <div class="stop-copy">
+                      <p>Arrange a workshop visit and leave time for the market. Confirm what the workshop or tasting includes.</p>
+                      <p><strong>Day 5</strong>. Transfer to Margilan and locate your planned market or craft visits. Spend the afternoon getting oriented around the stay.</p>
+                      <p><strong>Day 6</strong>. Arrange a public or approved silk-making visit and allow time for questions. Ask permission before photography in the workshop.</p>
+                      <p><strong>Day 7</strong>. Take a Margilan food outing with a market and a sit-down meal. Compare what you want to try before ordering.</p>
+                      <p><strong>Day 8</strong>. Visit a second craft or market stop and resupply for the intercity journey. Reconfirm the timing and station pickup.</p>
+                    </div>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-UZ6-4">Samarkand</a></h4>
+                      <p>Use the confirmed longer connection toward Samarkand, including an overnight if needed. Leave the Registan visit until after check-in.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Confirm reserved transport, baggage limits and the ride from the arrival station.</p>
+                    </div>
+                    <p class="caption"><a href="https://www.openstreetmap.org/?mlat=40.471&amp;mlon=71.724#map=12/40.471/71.724">Map location</a></p>
+                  </div>
+                </li>
+                <!-- 4. Samarkand -->
+                <li id="stop-UZ6-4">
+                  <span class="stop-number">4</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Days 9–13</strong></p>
+                    <h3>Samarkand</h3>
+                    <div class="stop-copy">
+                      <p>Choose one main heritage site per outing and save space for market and meal stops.</p>
+                      <p><strong>Day 9</strong>. Use the day for the confirmed journey toward Samarkand with an overnight if needed. Keep plans flexible between legs.</p>
+                      <p><strong>Day 10</strong>. Settle in Samarkand and walk near your next heritage visit. Take time to locate entrances and nearby lunch options.</p>
+                      <p><strong>Day 11</strong>. Give the Registan an unhurried morning and stop for a meal after the visit. Save the other landmark for a second day.</p>
+                      <p><strong>Day 12</strong>. Choose another Samarkand site or a neighborhood walk. Leave time for the bazaar and any food purchases you can carry.</p>
+                      <p><strong>Day 13</strong>. Set aside a cooking, tasting or market outing if arranged. Keep a relaxed evening to check the Bukhara connection.</p>
+                    </div>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-UZ6-5">Bukhara</a></h4>
+                      <p>Continue to Bukhara and stay within reach of the old town. Start the trading domes visit when the group has a full daylight block.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Confirm station pickup, where vehicles can reach your hotel and the admissions you want.</p>
+                    </div>
+                    <p class="caption"><a href="https://www.visituzbek.uz/tr/travel-guide/things-to-do-in-samarkand">Source</a></p>
+                  </div>
+                </li>
+                <!-- 5. Bukhara -->
+                <li id="stop-UZ6-5">
+                  <span class="stop-number">5</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Days 14–17</strong></p>
+                    <h3>Bukhara</h3>
+                    <div class="stop-copy">
+                      <p>Plan a slower old-city food day and book the multi-leg return toward Kokand before the final evening.</p>
+                      <p><strong>Day 14</strong>. Take the confirmed connection to Bukhara and settle near the old town. Walk to Lyabi-Hauz if arrival leaves daylight.</p>
+                      <p><strong>Day 15</strong>. Explore the trading domes and neighboring squares in daylight. Choose a local lunch between visits.</p>
+                      <p><strong>Day 16</strong>. Visit a second publicly accessible Bukhara site. Keep a separate time for a market or a tasting you have booked.</p>
+                      <p><strong>Day 17</strong>. Choose a quiet Bukhara walk and a longer meal before the return. Check the onward connections and overnight route.</p>
+                    </div>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-UZ6-6">Kokand Airport (OQN)</a></h4>
+                      <p>Break the return to the Fergana Valley into stages. Sleep near the confirmed Kokand-area connection before departure day.</p>
+                      <p><strong>Day 18</strong>. Start the return toward the Fergana Valley with reserved transport and time between stages. Avoid fixed arrival commitments.</p>
+                      <p><strong>Day 19</strong>. Continue east on the verified routing and leave a buffer for rail or road changes. Keep your accommodation updated.</p>
+                      <p><strong>Day 20</strong>. Finish the return toward Kokand and settle near the confirmed gateway route. Use the evening to pack and check departure details.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Check the actual gateway, reserved legs, overnight and hotel pickup times as separate bookings.</p>
+                    </div>
+                    <p class="caption"><a href="https://www.openstreetmap.org/?mlat=39.774&amp;mlon=64.42#map=12/39.774/64.42">Map location</a></p>
+                  </div>
+                </li>
+                <!-- 6. Kokand Airport (OQN) -->
+                <li id="stop-UZ6-6">
+                  <span class="stop-number">6</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Day 21</strong></p>
+                    <h3>Kokand Airport (OQN)</h3>
+                    <div class="stop-copy">
+                      <p><strong>Day 21</strong>. Leave from the approved gateway with time for the transfer and check-in. Keep a return alternative if service changes.</p>
+                    </div>
+                    <p class="stop-confirmation"><strong>What to confirm</strong> Recheck your departure terminal and carrier’s check-in time. Keep the pickup address and transport booking handy if the return is delayed.</p>
+                    <p class="caption"><a href="https://www.openstreetmap.org/?mlat=40.542&amp;mlon=70.991#map=12/40.542/70.991">Map location</a></p>
+                  </div>
+                </li>
+              </ol>
+              <!-- Note about the travel budget -->
+              <aside class="notice travel-budget">
+                <h3>Budget for your trip</h3>
+                <p>Your estimated land cost is <strong><span data-price-amount="1323.00" data-price-subtract="0">&#36;1,323</span> per person</strong>. Prices vary by date, group size and the options you choose.</p>
+                <p>Allow for the hotels, reserved intercity travel, tastings and any workshop or heritage admission you choose. Include the last airport transfer when comparing transport options.</p>
+              </aside>
+            </section>
+
+          </div>
+        </div>
+      </main>
+      <!-- FOOTER -->
+      <footer class="site-footer">
+        <a class="wordmark" href="/">Safarnama</a>
+        <p>Travel planning and stories from the road.</p>
+        <div><a href="/#about">About us</a> <a href="/#faq">FAQ</a></div>
+      </footer>
+    </div>
+    <!-- Menu for phones (stuck to the bottom of the screen) -->
+    <nav class="nav-mobile">
+      <a href="/">Home</a>
+      <a href="/packages" aria-current="page">Packages</a>
+      <a href="/blogs">Blogs</a>
+      <a href="/consultancy">Consult</a>
+      <details><summary>More</summary><div><a href="/#about">About us</a><a href="/#faq">FAQ</a></div></details>
+    </nav>
+    <!-- Small pop-up message box used by the scripts -->
+    <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>

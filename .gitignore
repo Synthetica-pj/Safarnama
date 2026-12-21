@@ -6,3 +6,5 @@ __pycache__/
 .env.*
 /ASSETS/unused-images/
 /ASSETS/generated-site/
+.vercel
+.env*

@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+      content="Compare travel packages, plan an itinerary and discover new destinations with Safarnama.">
+    <meta name="destination" content="Maldives">
+    <title>Malé &amp; Local Island Escape · Safarnama</title>
+    <link rel="icon" href="/assets/images/mark.svg" type="image/svg+xml">
+    <!-- STYLES: style.css = layout and colors, photo-framing.css = which part of a photo shows.
+         The ?v= number at the end makes browsers download a new copy. Raise the number after you edit a CSS or JS file. -->
+    <link rel="stylesheet" href="/assets/style.css?v=10">
+    <link rel="stylesheet" href="/assets/photo-framing.css?v=10">
+    <!-- SCRIPTS: these make the buttons, filters and prices work -->
+    <script defer src="/assets/currency.js?v=8"></script>
+    <script defer src="/assets/catalog-filters.js?v=8"></script>
+    <script defer src="/assets/site.js?v=8"></script>
+  </head>
+  <body>
+    <!-- Link that lets keyboard users jump straight to the page content -->
+    <a class="skip" href="#main">Skip to content</a>
+    <!-- FRAME: the rounded box that holds the whole page -->
+    <div class="frame">
+      <!-- TOP BAR: logo, menu and the USD / PKR buttons -->
+      <header class="topbar">
+        <a class="wordmark" href="/"><img src="/assets/images/mark.svg" alt="" width="33" height="33">Safarnama</a>
+        <!-- Menu for big screens (hidden on phones) -->
+        <nav class="nav-desktop">
+          <a href="/">Home</a>
+          <a href="/packages" aria-current="page">Packages</a>
+          <a href="/blogs">Blogs</a>
+          <a href="/consultancy">Consultancy</a>
+          <a href="/#about">About us</a>
+          <a href="/#faq">FAQ</a>
+        </nav>
+        <!-- USD / PKR buttons. JS/currency.js makes them work -->
+        <div class="currency" data-currency-switch>
+          <button type="button" data-currency="USD" aria-pressed="true">USD</button>
+          <button type="button" data-currency="PKR" aria-pressed="false">PKR</button>
+        </div>
+      </header>
+      <!-- MAIN CONTENT: the part that is different on every page -->
+      <main id="main" tabindex="-1">
+        <div class="section detail">
+          <a class="back" href="/packages?country=Maldives">‹ Packages in Maldives</a>
+          <!-- Big photo with the trip title -->
+          <div class="detail-hero">
+            <img src="/assets/images/photos/mv1-maldives-lagoon-reference.jpg"
+              alt="Aerial view of a Maldivian resort shoreline, white sand, and overwater villas beside a turquoise lagoon">
+            <div>
+              <div class="page-heading">
+                <p class="place">Maldives</p>
+                <h1>Malé &amp; Local Island Escape</h1>
+              </div>
+              <p class="hero-facts">5 days · Self-guided</p>
+            </div>
+          </div>
+          <p class="caption detail-credit">Photo supplied by the site owner · Maldives</p>
+          <!-- Links that jump down the page, and the print button -->
+          <div class="detail-rail">
+            <nav>
+              <a href="#route">Route &amp; price</a><a href="#checkpoints">Route checkpoints</a>
+            </nav>
+            <button type="button" class="button outline" data-print-trip hidden>Print itinerary</button>
+          </div>
+
+          <!-- Route map (left) and price box (right) -->
+          <div class="detail-grid" id="route">
+            <!-- Route map -->
+            <figure class="map-shell">
+              <h2>Route map</h2>
+              <img src="/assets/images/route-maps/mv1.png"
+                alt="Velana International Airport (MLE) → Malé → Maafushi → Guraidhoo → Velana International Airport (MLE)"
+                width="1200"
+                height="690"
+                aria-describedby="map-description">
+              <figcaption>
+                <div class="map-details">
+                  <p id="map-description">Solid lines follow mapped roads. Dashed lines show other or unverified connections. Numbers match the <a href="#checkpoints">route checkpoints</a>.</p>
+
+                  <a href="/assets/images/route-maps/mv1.png"
+                    class="text-link"
+                    target="_blank"
+                    rel="noopener">Open full-size map ↗</a>
+                </div>
+                <p class="caption map-attribution">
+                  <a href="https://www.naturalearthdata.com/">Natural Earth</a> ·
+                  <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> ·
+                  <a href="https://routing.openstreetmap.de/about.html">OSRM routing</a> ·
+                  <a href="https://www.openstreetmap.org/fixthemap">Fix the map</a>
+                </p>
+
+              </figcaption>
+            </figure>
+            <!-- PRICE BOX -->
+            <aside class="summary">
+              <h2>Trip summary</h2>
+              <p class="price"><span data-price-amount="385.00" data-price-subtract="0">&#36;385</span></p>
+              <p class="caption">Estimated land cost per person. Flights are excluded.</p>
+              <p><strong>5 days</strong> · Low budget</p>
+              <p>Self-guided · Relaxed</p>
+              <p>Solo · Friends (2–5)</p>
+              <div class="actions">
+                <button type="button" class="like" data-like="MV1" aria-pressed="false">
+                  <span>♡</span> <span>Like</span>
+                </button>
+                <button type="button" data-share="/packages/MV1">Share</button>
+              </div>
+              <a href="/consultancy?package=Mal%C3%A9+%26+Local+Island+Escape&amp;destination=Maldives" class="button primary">Plan this trip</a>
+            </aside>
+          </div>
+
+          <!-- TRIP DETAILS -->
+          <div class="trip-body">
+            <!-- Day-by-day plan -->
+            <section class="itinerary" id="checkpoints">
+              <h2 id="itinerary">Route checkpoints</h2>
+              <p>Five self-guided days using Malé for the capital visit, then Maafushi and Guraidhoo for local-island stays. Check ferry operating days before fixing hotel nights.</p>
+              <!-- Numbered stops. Each <li> is one stop -->
+              <ol class="stops">
+                <!-- 1. Velana International Airport (MLE) -->
+                <li id="stop-MV1-1">
+                  <span class="stop-number">1</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Day 1</strong></p>
+                    <h3>Velana International Airport (MLE)</h3>
+                    <div class="stop-copy">
+                      <p>Land at Velana, check your onward dock and keep the arrival afternoon light. Stay in Malé or Hulhumalé for the first night.</p>
+                      <p><strong>Day 1</strong>. Arrive at Velana and continue to the capital side if the connection is suitable. Keep dinner close to your accommodation.</p>
+                    </div>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-MV1-2">Malé</a></h4>
+                      <p>Visit Maldives gives about 10 minutes by car across the bridge to Malé in light traffic. Confirm the fare or use a dated city ferry. Drop luggage before visiting the harbour and market. Give museum and mosque visits separate space around their entry windows.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Confirm the terminal and whether your boat leaves from the airport or Malé. Confirm National Museum hours and admission, mosque visitor access and the town-to-airport transfer.</p>
+                    </div>
+                    <p class="caption">Sources · <a href="https://viamaldives.macl.aero/">Maldives Airports Company, Velana International Airport</a> · <a href="https://corporate.visitmaldives.com/news/industry-news-news/priority-maldives-elevates-airport-experience/">Additional source</a> · <a href="https://www.openstreetmap.org/?mlat=4.192&amp;mlon=73.528#map=12/4.192/73.528">Approximate map point</a></p>
+                  </div>
+                </li>
+                <!-- 2. Malé -->
+                <li id="stop-MV1-2">
+                  <span class="stop-number">2</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Days 1–2</strong></p>
+                    <h3>Malé</h3>
+                    <div class="stop-copy">
+                      <p>Walk the harbor and market area on <strong>day 2</strong>. Choose the museum or a mosque exterior and check visitor rules before entering. Stay on the capital side if the evening boat is uncertain.</p>
+                      <p><strong>Day 2</strong>. Spend the morning around the harbor and market. Choose a museum visit or mosque exterior for the afternoon and check visitor rules before entering.</p>
+                    </div>
+                    <p class="stop-facts">
+                      <span>Visit time <strong>Planning allowance of 2–4 hours for a market and heritage walk</strong></span>
+                    </p>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-MV1-3">Maafushi</a></h4>
+                      <p>Take the dated passenger ferry or speedboat to Maafushi from the confirmed dock. Match the dock location to your booking and allow time for hotel bag pickup and a boat luggage handover.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Confirm the dated ferry or speedboat dock, visitor fare, guesthouse quote and local beach information.</p>
+                    </div>
+                    <p class="caption">Sources · <a href="https://old.visitmaldives.com/male-city/">Visit Maldives, Malé city guide</a> · <a href="https://visitmaldives.com/en/experience/mosques-in-maldives-a-standing-testament-to-the-local-craftsmanship">Additional source</a> · <a href="https://www.openstreetmap.org/?mlat=4.175&amp;mlon=73.509#map=12/4.175/73.509">Approximate map point</a></p>
+                  </div>
+                </li>
+                <!-- 3. Maafushi -->
+                <li id="stop-MV1-3">
+                  <span class="stop-number">3</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Day 3</strong></p>
+                    <h3>Maafushi</h3>
+                    <div class="stop-copy">
+                      <p>Check in to a guesthouse and use the day for the village and designated beach. Agree any boat or beach-equipment price in advance.</p>
+                      <p><strong>Day 3</strong>. Transfer to Maafushi and settle into the guesthouse. Walk the village, then visit the designated beach if conditions allow.</p>
+                    </div>
+                    <p class="stop-facts">
+                      <span>Visit time <strong>Planning allowance of 2–3 hours for a village and beach visit</strong></span>
+                    </p>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-MV1-4">Guraidhoo</a></h4>
+                      <p>Confirm the same-corridor service and a same-day return. Reserve a separate boat if the public schedule leaves no time ashore. Leave enough time for a village walk and a return pickup, especially if the outing and your overnight stay use different islands.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Confirm the Maafushi–Guraidhoo and return connection, fares and whether the route runs on the requested day.</p>
+                    </div>
+                    <p class="caption">Sources · <a href="https://visitmaldives.com/en/experience/pick-a-direction-in-maldives-and-lets-go">Visit Maldives, local-island guide</a> · <a href="https://web.mtcc.mv/schedules-2/">Additional source</a> · <a href="https://www.openstreetmap.org/?mlat=3.941&amp;mlon=73.49#map=12/3.941/73.49">Approximate map point</a></p>
+                  </div>
+                </li>
+                <!-- 4. Guraidhoo -->
+                <li id="stop-MV1-4">
+                  <span class="stop-number">4</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Day 4</strong></p>
+                    <h3>Guraidhoo</h3>
+                    <div class="stop-copy">
+                      <p>Take a short harbor and village walk, then board the return connection. Spend the last night near Velana to allow for the final terminal transfer.</p>
+                      <p><strong>Day 4</strong>. Visit Guraidhoo for a short harbor and village walk. Return on the verified connection and spend the night near Velana.</p>
+                    </div>
+                    <p class="stop-facts">
+                      <span>Visit time <strong>Planning allowance of 1–3 hours ashore</strong></span>
+                    </p>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-MV1-5">Velana International Airport (MLE)</a></h4>
+                      <p>Return through the booked Malé or airport dock and take the hotel transfer toward Velana. Keep the last crossing and land ride clear of last-minute sightseeing so your check-in buffer is available.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Check that the last ride reaches the departure terminal on your ticket. Allow time for check-in after any station, road or pier connection.</p>
+                    </div>
+                    <p class="caption">Sources · <a href="https://web.mtcc.mv/schedules-2/">Maldives Transport and Contracting Company, public ferry schedules</a> · <a href="https://visitmaldives.com/en/directory/local-island-councils">Additional source</a> · <a href="https://www.openstreetmap.org/?mlat=3.901&amp;mlon=73.467#map=12/3.901/73.467">Approximate map point</a></p>
+                  </div>
+                </li>
+                <!-- 5. Velana International Airport (MLE) -->
+                <li id="stop-MV1-5">
+                  <span class="stop-number">5</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Day 5</strong></p>
+                    <h3>Velana International Airport (MLE)</h3>
+                    <div class="stop-copy">
+                      <p>Collect luggage early and leave time for security, terminal access and check-in.</p>
+                      <p><strong>Day 5</strong>. Take the arranged terminal transfer with a full check-in buffer. Use any spare time for breakfast near your lodging.</p>
+                    </div>
+                    <p class="stop-confirmation"><strong>What to confirm</strong> Recheck your departure terminal and carrier’s check-in time. Keep the pickup address and transport booking handy if the return is delayed.</p>
+                    <p class="caption">Sources · <a href="https://viamaldives.macl.aero/">Maldives Airports Company, Velana International Airport</a> · <a href="https://corporate.visitmaldives.com/news/industry-news-news/priority-maldives-elevates-airport-experience/">Additional source</a> · <a href="https://www.openstreetmap.org/?mlat=4.192&amp;mlon=73.528#map=12/4.192/73.528">Approximate map point</a></p>
+                  </div>
+                </li>
+              </ol>
+              <!-- Note about the travel budget -->
+              <aside class="notice travel-budget">
+                <h3>Budget for your trip</h3>
+                <p>Your estimated land cost is <strong><span data-price-amount="385.00" data-price-subtract="0">&#36;385</span> per person</strong>. Prices vary by date, group size and the options you choose.</p>
+                <p>Allow for four nights, basic meals, the airport and island boats and any heritage sites you choose. Speedboat upgrades, beach rentals and excursions can cost extra.</p>
+                <p class="caption">
+                  Check whether your accommodation quote includes <a href="https://mira.gov.mv/Pages/View/whatisgreentax">Maldives Green Tax</a>.
+                  The published rates are <span data-price-amount="6">&#36;6</span> per taxable stay day at hotels and guesthouses with up to
+                  50 registered rooms on inhabited islands, and <span data-price-amount="12">&#36;12</span> at resorts and most other tourist accommodation.
+                </p>
+              </aside>
+            </section>
+
+          </div>
+        </div>
+      </main>
+      <!-- FOOTER -->
+      <footer class="site-footer">
+        <a class="wordmark" href="/">Safarnama</a>
+        <p>Travel planning and stories from the road.</p>
+        <div><a href="/#about">About us</a> <a href="/#faq">FAQ</a></div>
+      </footer>
+    </div>
+    <!-- Menu for phones (stuck to the bottom of the screen) -->
+    <nav class="nav-mobile">
+      <a href="/">Home</a>
+      <a href="/packages" aria-current="page">Packages</a>
+      <a href="/blogs">Blogs</a>
+      <a href="/consultancy">Consult</a>
+      <details><summary>More</summary><div><a href="/#about">About us</a><a href="/#faq">FAQ</a></div></details>
+    </nav>
+    <!-- Small pop-up message box used by the scripts -->
+    <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>

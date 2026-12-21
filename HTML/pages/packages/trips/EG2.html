@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+      content="Compare travel packages, plan an itinerary and discover new destinations with Safarnama.">
+    <meta name="destination" content="Egypt">
+    <title>Nile Cruise: Luxor to Aswan · Safarnama</title>
+    <link rel="icon" href="/assets/images/mark.svg" type="image/svg+xml">
+    <!-- STYLES: style.css = layout and colors, photo-framing.css = which part of a photo shows.
+         The ?v= number at the end makes browsers download a new copy. Raise the number after you edit a CSS or JS file. -->
+    <link rel="stylesheet" href="/assets/style.css?v=10">
+    <link rel="stylesheet" href="/assets/photo-framing.css?v=10">
+    <!-- SCRIPTS: these make the buttons, filters and prices work -->
+    <script defer src="/assets/currency.js?v=8"></script>
+    <script defer src="/assets/catalog-filters.js?v=8"></script>
+    <script defer src="/assets/site.js?v=8"></script>
+  </head>
+  <body>
+    <!-- Link that lets keyboard users jump straight to the page content -->
+    <a class="skip" href="#main">Skip to content</a>
+    <!-- FRAME: the rounded box that holds the whole page -->
+    <div class="frame">
+      <!-- TOP BAR: logo, menu and the USD / PKR buttons -->
+      <header class="topbar">
+        <a class="wordmark" href="/"><img src="/assets/images/mark.svg" alt="" width="33" height="33">Safarnama</a>
+        <!-- Menu for big screens (hidden on phones) -->
+        <nav class="nav-desktop">
+          <a href="/">Home</a>
+          <a href="/packages" aria-current="page">Packages</a>
+          <a href="/blogs">Blogs</a>
+          <a href="/consultancy">Consultancy</a>
+          <a href="/#about">About us</a>
+          <a href="/#faq">FAQ</a>
+        </nav>
+        <!-- USD / PKR buttons. JS/currency.js makes them work -->
+        <div class="currency" data-currency-switch>
+          <button type="button" data-currency="USD" aria-pressed="true">USD</button>
+          <button type="button" data-currency="PKR" aria-pressed="false">PKR</button>
+        </div>
+      </header>
+      <!-- MAIN CONTENT: the part that is different on every page -->
+      <main id="main" tabindex="-1">
+        <div class="section detail">
+          <a class="back" href="/packages?country=Egypt">‹ Packages in Egypt</a>
+          <!-- Big photo with the trip title -->
+          <div class="detail-hero">
+            <img src="/assets/images/photos/eg2-nile-cruise-ship-aswan.jpg"
+              alt="A Nile cruise ship passes a mosque and the riverfront in Aswan">
+            <div>
+              <div class="page-heading">
+                <p class="place">Egypt</p>
+                <h1>Nile Cruise: Luxor to Aswan</h1>
+              </div>
+              <p class="hero-facts">8 days · Guided</p>
+            </div>
+          </div>
+          <p class="caption detail-credit">Destination photo by <a href="https://www.pexels.com/photo/cruise-ship-on-the-nile-with-mosque-in-aswan-32286115/" title="Pexels License. Resized and compressed web copy. Display crop varies by screen.">Indu Bikash Sarker</a> · Nile River, Aswan</p>
+          <!-- Links that jump down the page, and the print button -->
+          <div class="detail-rail">
+            <nav>
+              <a href="#route">Route &amp; price</a><a href="#checkpoints">Route checkpoints</a>
+            </nav>
+            <button type="button" class="button outline" data-print-trip hidden>Print itinerary</button>
+          </div>
+
+          <!-- Route map (left) and price box (right) -->
+          <div class="detail-grid" id="route">
+            <!-- Route map -->
+            <figure class="map-shell">
+              <h2>Route map</h2>
+              <img src="/assets/images/route-maps/eg2.png"
+                alt="Luxor International Airport (LXR) → Luxor → Edfu → Aswan → Luxor International Airport (LXR)"
+                width="1200"
+                height="690"
+                aria-describedby="map-description">
+              <figcaption>
+                <div class="map-details">
+                  <p id="map-description">Solid lines follow mapped roads. Dashed lines show other or unverified connections. Numbers match the <a href="#checkpoints">route checkpoints</a>.</p>
+
+                  <a href="/assets/images/route-maps/eg2.png"
+                    class="text-link"
+                    target="_blank"
+                    rel="noopener">Open full-size map ↗</a>
+                </div>
+                <p class="caption map-attribution">
+                  <a href="https://www.naturalearthdata.com/">Natural Earth</a> ·
+                  <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> ·
+                  <a href="https://routing.openstreetmap.de/about.html">OSRM routing</a> ·
+                  <a href="https://www.openstreetmap.org/fixthemap">Fix the map</a>
+                </p>
+
+              </figcaption>
+            </figure>
+            <!-- PRICE BOX -->
+            <aside class="summary">
+              <h2>Trip summary</h2>
+              <p class="price"><span data-price-amount="896.00" data-price-subtract="0">&#36;896</span></p>
+              <p class="caption">Estimated land cost per person. Flights are excluded.</p>
+              <dl class="guide-breakdown">
+                <div><dt>Base land estimate</dt><dd><span data-price-amount="784.00" data-price-subtract="0">&#36;784</span></dd></div>
+                <div><dt>Guide allowance</dt><dd><span data-price-amount="896.00" data-price-subtract="784.00">&#36;112</span></dd></div>
+              </dl>
+              <p><strong>8 days</strong> · High budget</p>
+              <p>Guided · Relaxed</p>
+              <p>Friends (2–5) · Group travel (6+)</p>
+              <div class="actions">
+                <button type="button" class="like" data-like="EG2" aria-pressed="false">
+                  <span>♡</span> <span>Like</span>
+                </button>
+                <button type="button" data-share="/packages/EG2">Share</button>
+              </div>
+              <a href="/consultancy?package=Nile+Cruise%3A+Luxor+to+Aswan&amp;destination=Egypt" class="button primary">Plan this trip</a>
+            </aside>
+          </div>
+
+          <!-- TRIP DETAILS -->
+          <div class="trip-body">
+            <!-- Day-by-day plan -->
+            <section class="itinerary" id="checkpoints">
+              <h2 id="itinerary">Route checkpoints</h2>
+              <p>Plan the itinerary around a dated cruise or separate Nile-side stays. Verify the Edfu landing and the transfer from Aswan back to Luxor.</p>
+              <!-- Numbered stops. Each <li> is one stop -->
+              <ol class="stops">
+                <!-- 1. Luxor International Airport (LXR) -->
+                <li id="stop-EG2-1">
+                  <span class="stop-number">1</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Day 1</strong></p>
+                    <h3>Luxor International Airport (LXR)</h3>
+                    <div class="stop-copy">
+                      <p><strong>Day 1</strong>. Reach Luxor and confirm cruise embarkation and the first hotel or cabin. Keep an easy first meal close to the base.</p>
+                    </div>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-EG2-2">Luxor</a></h4>
+                      <p>Check in with the cruise operator, then give your first Luxor visits separate time on the appropriate banks.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Confirm the embarkation point, cabin arrangements, shore transfers and which temple tickets are included.</p>
+                    </div>
+                    <p class="caption"><a href="https://www.openstreetmap.org/?mlat=25.671&amp;mlon=32.707#map=12/25.671/32.707">Map location</a></p>
+                  </div>
+                </li>
+                <!-- 2. Luxor -->
+                <li id="stop-EG2-2">
+                  <span class="stop-number">2</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Days 2–3</strong></p>
+                    <h3>Luxor</h3>
+                    <div class="stop-copy">
+                      <p>Select East Bank and West Bank outings around the embarkation time. Confirm which site entrances or ferries you need.</p>
+                      <p><strong>Day 2</strong>. Choose a major Luxor temple visit on the confirmed itinerary. Allow time between courtyards and take a break in shade.</p>
+                      <p><strong>Day 3</strong>. Give a second Luxor-area heritage visit its own morning. Check the crew’s boarding instructions before setting out.</p>
+                    </div>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-EG2-3">Edfu</a></h4>
+                      <p>Use the sail toward Edfu as part of the cruise itinerary. Set the temple visit around the actual sailing and shore transfer.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Confirm the disembarkation point, meeting time, included entry and transport from the dock.</p>
+                    </div>
+                    <p class="caption"><a href="https://www.openstreetmap.org/?mlat=25.699&amp;mlon=32.639#map=12/25.699/32.639">Map location</a></p>
+                  </div>
+                </li>
+                <!-- 3. Edfu -->
+                <li id="stop-EG2-3">
+                  <span class="stop-number">3</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Days 4–5</strong></p>
+                    <h3>Edfu</h3>
+                    <div class="stop-copy">
+                      <p>Ask where the boat docks and how the temple transfer works. Keep the walking option and departure time in view.</p>
+                      <p><strong>Day 4</strong>. Use the river travel block for rest and listening to the cruise briefing. Confirm which excursions your selected sailing covers.</p>
+                      <p><strong>Day 5</strong>. Visit Edfu subject to the actual sailing and site schedule. Agree the shore pickup point and return time with the crew.</p>
+                    </div>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-EG2-4">Aswan</a></h4>
+                      <p>Continue to Aswan and take an easy outing after you arrive. Give Philae its own block if it is in your confirmed plan.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Check the Aswan disembarkation, hotel transfer and which part of the Philae visit includes a boat or entry.</p>
+                    </div>
+                    <p class="caption"><a href="https://www.openstreetmap.org/?mlat=24.978&amp;mlon=32.874#map=12/24.978/32.874">Map location</a></p>
+                  </div>
+                </li>
+                <!-- 4. Aswan -->
+                <li id="stop-EG2-4">
+                  <span class="stop-number">4</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Days 6–7</strong></p>
+                    <h3>Aswan</h3>
+                    <div class="stop-copy">
+                      <p>Choose a river or temple visit and confirm separate boat hire if needed. Keep time for the long return to Luxor.</p>
+                      <p><strong>Day 6</strong>. Reach Aswan and choose one easy public walk or a Nile-side meal after settling in. Keep other plans flexible.</p>
+                      <p><strong>Day 7</strong>. Visit Philae if on your confirmed plan and check the boat arrangement and entry separately. Prepare the return to Luxor afterward.</p>
+                    </div>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-EG2-5">Luxor International Airport (LXR)</a></h4>
+                      <p>Use the separately confirmed return from Aswan toward Luxor. Leave room for transport before moving on to the airport.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Confirm which return service you booked, rides at both ends and the check-in buffer in Luxor.</p>
+                    </div>
+                    <p class="caption"><a href="https://www.openstreetmap.org/?mlat=24.089&amp;mlon=32.899#map=12/24.089/32.899">Map location</a></p>
+                  </div>
+                </li>
+                <!-- 5. Luxor International Airport (LXR) -->
+                <li id="stop-EG2-5">
+                  <span class="stop-number">5</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Day 8</strong></p>
+                    <h3>Luxor International Airport (LXR)</h3>
+                    <div class="stop-copy">
+                      <p><strong>Day 8</strong>. Use the verified Luxor return and keep a generous terminal buffer. Arrange an extra overnight in advance if the timings require it.</p>
+                    </div>
+                    <p class="stop-confirmation"><strong>What to confirm</strong> Recheck your departure terminal and carrier’s check-in time. Keep the pickup address and transport booking handy if the return is delayed.</p>
+                    <p class="caption"><a href="https://www.openstreetmap.org/?mlat=25.671&amp;mlon=32.707#map=12/25.671/32.707">Map location</a></p>
+                  </div>
+                </li>
+              </ol>
+              <!-- Note about the travel budget -->
+              <aside class="notice travel-budget">
+                <h3>Budget for your trip</h3>
+                <p>Your estimated land cost is <strong><span data-price-amount="896.00" data-price-subtract="0">&#36;896</span> per person</strong>. Prices vary by date, group size and the options you choose.</p>
+                <p>Budget for the cabin and the journeys to and from the cruise. Ask which meals, shore transfers, guides and temple admissions are covered by your sailing.</p>
+              </aside>
+            </section>
+
+          </div>
+        </div>
+      </main>
+      <!-- FOOTER -->
+      <footer class="site-footer">
+        <a class="wordmark" href="/">Safarnama</a>
+        <p>Travel planning and stories from the road.</p>
+        <div><a href="/#about">About us</a> <a href="/#faq">FAQ</a></div>
+      </footer>
+    </div>
+    <!-- Menu for phones (stuck to the bottom of the screen) -->
+    <nav class="nav-mobile">
+      <a href="/">Home</a>
+      <a href="/packages" aria-current="page">Packages</a>
+      <a href="/blogs">Blogs</a>
+      <a href="/consultancy">Consult</a>
+      <details><summary>More</summary><div><a href="/#about">About us</a><a href="/#faq">FAQ</a></div></details>
+    </nav>
+    <!-- Small pop-up message box used by the scripts -->
+    <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>

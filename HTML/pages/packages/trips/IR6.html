@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+      content="Compare travel packages, plan an itinerary and discover new destinations with Safarnama.">
+    <meta name="destination" content="Iran">
+    <title>Grand Iran Silk Road · Safarnama</title>
+    <link rel="icon" href="/assets/images/mark.svg" type="image/svg+xml">
+    <!-- STYLES: style.css = layout and colors, photo-framing.css = which part of a photo shows.
+         The ?v= number at the end makes browsers download a new copy. Raise the number after you edit a CSS or JS file. -->
+    <link rel="stylesheet" href="/assets/style.css?v=10">
+    <link rel="stylesheet" href="/assets/photo-framing.css?v=10">
+    <!-- SCRIPTS: these make the buttons, filters and prices work -->
+    <script defer src="/assets/currency.js?v=8"></script>
+    <script defer src="/assets/catalog-filters.js?v=8"></script>
+    <script defer src="/assets/site.js?v=8"></script>
+  </head>
+  <body>
+    <!-- Link that lets keyboard users jump straight to the page content -->
+    <a class="skip" href="#main">Skip to content</a>
+    <!-- FRAME: the rounded box that holds the whole page -->
+    <div class="frame">
+      <!-- TOP BAR: logo, menu and the USD / PKR buttons -->
+      <header class="topbar">
+        <a class="wordmark" href="/"><img src="/assets/images/mark.svg" alt="" width="33" height="33">Safarnama</a>
+        <!-- Menu for big screens (hidden on phones) -->
+        <nav class="nav-desktop">
+          <a href="/">Home</a>
+          <a href="/packages" aria-current="page">Packages</a>
+          <a href="/blogs">Blogs</a>
+          <a href="/consultancy">Consultancy</a>
+          <a href="/#about">About us</a>
+          <a href="/#faq">FAQ</a>
+        </nav>
+        <!-- USD / PKR buttons. JS/currency.js makes them work -->
+        <div class="currency" data-currency-switch>
+          <button type="button" data-currency="USD" aria-pressed="true">USD</button>
+          <button type="button" data-currency="PKR" aria-pressed="false">PKR</button>
+        </div>
+      </header>
+      <!-- MAIN CONTENT: the part that is different on every page -->
+      <main id="main" tabindex="-1">
+        <div class="section detail">
+          <a class="back" href="/packages?country=Iran">‹ Packages in Iran</a>
+          <!-- Big photo with the trip title -->
+          <div class="detail-hero">
+            <img src="/assets/images/photos/ir6-shiraz-pink-mosque.jpg"
+              alt="A symmetrical view of the tiled arches and reflected stained glass inside the Nasir al-Mulk Mosque">
+            <div>
+              <div class="page-heading">
+                <p class="place">Iran</p>
+                <h1>Grand Iran Silk Road</h1>
+              </div>
+              <p class="hero-facts">21 days · Guided</p>
+            </div>
+          </div>
+          <p class="caption detail-credit">Destination photo by <a href="https://commons.wikimedia.org/wiki/File:Nasir_al-_mulk_mosque%2C_Shiraz.jpg" title="CC BY-SA 4.0. Resized and compressed web copy. Display crop varies by screen.">Mohammad Reza Domiri Ganji</a> · Nasir al-Mulk Mosque, Shiraz</p>
+          <!-- Links that jump down the page, and the print button -->
+          <div class="detail-rail">
+            <nav>
+              <a href="#route">Route &amp; price</a><a href="#checkpoints">Route checkpoints</a>
+            </nav>
+            <button type="button" class="button outline" data-print-trip hidden>Print itinerary</button>
+          </div>
+
+          <!-- Route map (left) and price box (right) -->
+          <div class="detail-grid" id="route">
+            <!-- Route map -->
+            <figure class="map-shell">
+              <h2>Route map</h2>
+              <img src="/assets/images/route-maps/ir6.png"
+                alt="Tabriz International Airport (TBZ) → Tabriz → Isfahan → Yazd → Shiraz → Tabriz International Airport (TBZ)"
+                width="1200"
+                height="690"
+                aria-describedby="map-description">
+              <figcaption>
+                <div class="map-details">
+                  <p id="map-description">Solid lines follow mapped roads. Dashed lines show other or unverified connections. Numbers match the <a href="#checkpoints">route checkpoints</a>.</p>
+
+                  <a href="/assets/images/route-maps/ir6.png"
+                    class="text-link"
+                    target="_blank"
+                    rel="noopener">Open full-size map ↗</a>
+                </div>
+                <p class="caption map-attribution">
+                  <a href="https://www.naturalearthdata.com/">Natural Earth</a> ·
+                  <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> ·
+                  <a href="https://routing.openstreetmap.de/about.html">OSRM routing</a> ·
+                  <a href="https://www.openstreetmap.org/fixthemap">Fix the map</a>
+                </p>
+
+              </figcaption>
+            </figure>
+            <!-- PRICE BOX -->
+            <aside class="summary">
+              <h2>Trip summary</h2>
+              <p class="price"><span data-price-amount="1841.00" data-price-subtract="0">&#36;1,841</span></p>
+              <p class="caption">Estimated land cost per person. Flights are excluded.</p>
+              <dl class="guide-breakdown">
+                <div><dt>Base land estimate</dt><dd><span data-price-amount="1547.00" data-price-subtract="0">&#36;1,547</span></dd></div>
+                <div><dt>Guide allowance</dt><dd><span data-price-amount="1841.00" data-price-subtract="1547.00">&#36;294</span></dd></div>
+              </dl>
+              <p><strong>21 days</strong> · High budget</p>
+              <p>Guided · Moderate</p>
+              <p>Friends (2–5) · Group travel (6+)</p>
+              <div class="actions">
+                <button type="button" class="like" data-like="IR6" aria-pressed="false">
+                  <span>♡</span> <span>Like</span>
+                </button>
+                <button type="button" data-share="/packages/IR6">Share</button>
+              </div>
+              <a href="/consultancy?package=Grand+Iran+Silk+Road&amp;destination=Iran" class="button primary">Plan this trip</a>
+            </aside>
+          </div>
+
+          <!-- TRIP DETAILS -->
+          <div class="trip-body">
+            <!-- Day-by-day plan -->
+            <section class="itinerary" id="checkpoints">
+              <h2 id="itinerary">Route checkpoints</h2>
+              <p>Use four city bases on this long circuit. Reserve travel days between them and include time for the final return to Tabriz.</p>
+              <!-- Numbered stops. Each <li> is one stop -->
+              <ol class="stops">
+                <!-- 1. Tabriz International Airport (TBZ) -->
+                <li id="stop-IR6-1">
+                  <span class="stop-number">1</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Day 1</strong></p>
+                    <h3>Tabriz International Airport (TBZ)</h3>
+                    <div class="stop-copy">
+                      <p><strong>Day 1</strong>. Arrive in Tabriz and settle into the first city stay. Locate a known entrance for tomorrow’s bazaar visit.</p>
+                    </div>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-IR6-2">Tabriz</a></h4>
+                      <p>Leave luggage at your Tabriz base and explore the covered bazaar in short sections. Save the later day for an additional neighborhood visit.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Confirm the hotel’s road access and a shared meeting point in the market.</p>
+                    </div>
+                    <p class="caption"><a href="https://www.openstreetmap.org/?mlat=38.134&amp;mlon=46.235#map=12/38.134/46.235">Map location</a></p>
+                  </div>
+                </li>
+                <!-- 2. Tabriz -->
+                <li id="stop-IR6-2">
+                  <span class="stop-number">2</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Days 2–3</strong></p>
+                    <h3>Tabriz</h3>
+                    <div class="stop-copy">
+                      <p>Start with the covered bazaar and leave a day for a second city visit or rest before the southbound departure.</p>
+                      <p><strong>Day 2</strong>. Explore the covered bazaar in a few manageable sections and stop for tea. Agree on a meeting point if the group splits.</p>
+                      <p><strong>Day 3</strong>. Choose a second Tabriz outing or revisit a part of the market in daylight. Keep time to arrange the long southbound transfer.</p>
+                    </div>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-IR6-3">Isfahan</a></h4>
+                      <p>Break the southbound journey into the agreed road or rail stages. Reach the Isfahan base before planning the square visit.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Confirm the intermediate stay, luggage handoff and the last transfer to your accommodation.</p>
+                    </div>
+                    <p class="caption"><a href="https://www.openstreetmap.org/?mlat=38.08&amp;mlon=46.292#map=12/38.08/46.292">Map location</a></p>
+                  </div>
+                </li>
+                <!-- 3. Isfahan -->
+                <li id="stop-IR6-3">
+                  <span class="stop-number">3</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Days 4–8</strong></p>
+                    <h3>Isfahan</h3>
+                    <div class="stop-copy">
+                      <p>Give the central square and craft lanes separate blocks from the riverside and bridge areas.</p>
+                      <p><strong>Day 4</strong>. Start the journey toward Isfahan with the overnight and driver confirmed. Keep stops brief to protect the road schedule.</p>
+                      <p><strong>Day 5</strong>. Finish the transfer and settle near the central heritage area. Take a short orientation walk only if arrival is early.</p>
+                      <p><strong>Day 6</strong>. Spend a full block around Naqsh-e Jahan Square. Choose one interior visit after checking entry and time.</p>
+                      <p><strong>Day 7</strong>. Explore the craft lanes separately from the main square. Stop for a meal and allow time to return before shops close.</p>
+                      <p><strong>Day 8</strong>. Choose a riverside or bridge-area walk and a quiet meal. Confirm the onward journey toward Yazd after the outing.</p>
+                    </div>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-IR6-4">Yazd</a></h4>
+                      <p>Move from Isfahan to Yazd overland. Keep the first evening for check-in and an easy introduction to the lanes around your stay.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Ask whether the vehicle can reach the lodging and which public interiors need separate admission.</p>
+                    </div>
+                    <p class="caption"><a href="https://www.openstreetmap.org/?mlat=32.657&amp;mlon=51.677#map=12/32.657/51.677">Map location</a></p>
+                  </div>
+                </li>
+                <!-- 4. Yazd -->
+                <li id="stop-IR6-4">
+                  <span class="stop-number">4</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Days 9–12</strong></p>
+                    <h3>Yazd</h3>
+                    <div class="stop-copy">
+                      <p>Explore the historic centre on foot from your accommodation if accessible. Reserve a slower day ahead of the next transfer.</p>
+                      <p><strong>Day 9</strong>. Transfer to Yazd and check in near the historic lanes. Explore the immediate area before dark if time allows.</p>
+                      <p><strong>Day 10</strong>. Take a public walk in Yazd for windcatchers and courtyard houses. Use a nearby lunch spot for a break.</p>
+                      <p><strong>Day 11</strong>. Give a second heritage area or accessible public interior a separate visit. Leave room for a different site if access changes.</p>
+                      <p><strong>Day 12</strong>. Keep a slower Yazd day for a missed visit or rest. Check the Shiraz road pickup and accommodation before packing.</p>
+                    </div>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-IR6-5">Shiraz</a></h4>
+                      <p>Keep the Yazd–Shiraz journey and a garden or market visit on separate days. Settle in before adding an optional outing.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Confirm which ride leaves from your hotel and how much time you need to reach the chosen garden or heritage site.</p>
+                    </div>
+                    <p class="caption"><a href="https://www.openstreetmap.org/?mlat=31.897&amp;mlon=54.357#map=12/31.897/54.357">Map location</a></p>
+                  </div>
+                </li>
+                <!-- 5. Shiraz -->
+                <li id="stop-IR6-5">
+                  <span class="stop-number">5</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Days 13–17</strong></p>
+                    <h3>Shiraz</h3>
+                    <div class="stop-copy">
+                      <p>Choose a garden, market and optional nearby heritage excursion. Keep enough time to get back to Tabriz.</p>
+                      <p><strong>Day 13</strong>. Travel to Shiraz and make the evening easy after the drive. Choose a courtyard or short walk only if check-in is early.</p>
+                      <p><strong>Day 14</strong>. Give a Shiraz garden its own morning and plan a nearby lunch. Keep the rest of the day close to the base.</p>
+                      <p><strong>Day 15</strong>. Spend a second day around the market and older lanes. Set aside time to compare entrances and explore on foot.</p>
+                      <p><strong>Day 16</strong>. Select an optional nearby heritage outing if transport is arranged. Use the day for a second city visit if the excursion changes.</p>
+                      <p><strong>Day 17</strong>. Make a last easy Shiraz visit before the long journey north. Confirm the return stages and timing with the operator.</p>
+                    </div>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-IR6-6">Tabriz International Airport (TBZ)</a></h4>
+                      <p>Start the staged return north and leave the later days for long connections and positioning near Tabriz Airport.</p>
+                      <p><strong>Day 18</strong>. Begin the planned return toward Tabriz. Keep time open for road stops and late check-in.</p>
+                      <p><strong>Day 19</strong>. Continue the assigned intercity leg with a large connection buffer. Confirm the gateway-side stay once the arrival time is clearer.</p>
+                      <p><strong>Day 20</strong>. Finish positioning near the Tabriz gateway and use the day to recover or pack. Confirm the final transfer before dinner.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Double-check each overnight and the final airport ride, especially if separate tickets or drivers are involved.</p>
+                    </div>
+                    <p class="caption"><a href="https://www.openstreetmap.org/?mlat=29.61&amp;mlon=52.532#map=12/29.61/52.532">Map location</a></p>
+                  </div>
+                </li>
+                <!-- 6. Tabriz International Airport (TBZ) -->
+                <li id="stop-IR6-6">
+                  <span class="stop-number">6</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Day 21</strong></p>
+                    <h3>Tabriz International Airport (TBZ)</h3>
+                    <div class="stop-copy">
+                      <p><strong>Day 21</strong>. Reach the Tabriz terminal with time for the ride and check-in. Keep the morning free of city commitments.</p>
+                    </div>
+                    <p class="stop-confirmation"><strong>What to confirm</strong> Recheck your departure terminal and carrier’s check-in time. Keep the pickup address and transport booking handy if the return is delayed.</p>
+                    <p class="caption"><a href="https://www.openstreetmap.org/?mlat=38.134&amp;mlon=46.235#map=12/38.134/46.235">Map location</a></p>
+                  </div>
+                </li>
+              </ol>
+              <!-- Note about the travel budget -->
+              <aside class="notice travel-budget">
+                <h3>Budget for your trip</h3>
+                <p>Your estimated land cost is <strong><span data-price-amount="1841.00" data-price-subtract="0">&#36;1,841</span> per person</strong>. Prices vary by date, group size and the options you choose.</p>
+                <p>Budget for rooms in the four city bases, meals, heritage admissions and the full return to Tabriz. For separate tickets, compare both the fare and any station transfers or baggage charges.</p>
+              </aside>
+            </section>
+
+          </div>
+        </div>
+      </main>
+      <!-- FOOTER -->
+      <footer class="site-footer">
+        <a class="wordmark" href="/">Safarnama</a>
+        <p>Travel planning and stories from the road.</p>
+        <div><a href="/#about">About us</a> <a href="/#faq">FAQ</a></div>
+      </footer>
+    </div>
+    <!-- Menu for phones (stuck to the bottom of the screen) -->
+    <nav class="nav-mobile">
+      <a href="/">Home</a>
+      <a href="/packages" aria-current="page">Packages</a>
+      <a href="/blogs">Blogs</a>
+      <a href="/consultancy">Consult</a>
+      <details><summary>More</summary><div><a href="/#about">About us</a><a href="/#faq">FAQ</a></div></details>
+    </nav>
+    <!-- Small pop-up message box used by the scripts -->
+    <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>

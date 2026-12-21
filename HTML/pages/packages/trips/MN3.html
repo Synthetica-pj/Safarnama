@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+      content="Compare travel packages, plan an itinerary and discover new destinations with Safarnama.">
+    <meta name="destination" content="Mongolia">
+    <title>Gobi Desert Explorer · Safarnama</title>
+    <link rel="icon" href="/assets/images/mark.svg" type="image/svg+xml">
+    <!-- STYLES: style.css = layout and colors, photo-framing.css = which part of a photo shows.
+         The ?v= number at the end makes browsers download a new copy. Raise the number after you edit a CSS or JS file. -->
+    <link rel="stylesheet" href="/assets/style.css?v=10">
+    <link rel="stylesheet" href="/assets/photo-framing.css?v=10">
+    <!-- SCRIPTS: these make the buttons, filters and prices work -->
+    <script defer src="/assets/currency.js?v=8"></script>
+    <script defer src="/assets/catalog-filters.js?v=8"></script>
+    <script defer src="/assets/site.js?v=8"></script>
+  </head>
+  <body>
+    <!-- Link that lets keyboard users jump straight to the page content -->
+    <a class="skip" href="#main">Skip to content</a>
+    <!-- FRAME: the rounded box that holds the whole page -->
+    <div class="frame">
+      <!-- TOP BAR: logo, menu and the USD / PKR buttons -->
+      <header class="topbar">
+        <a class="wordmark" href="/"><img src="/assets/images/mark.svg" alt="" width="33" height="33">Safarnama</a>
+        <!-- Menu for big screens (hidden on phones) -->
+        <nav class="nav-desktop">
+          <a href="/">Home</a>
+          <a href="/packages" aria-current="page">Packages</a>
+          <a href="/blogs">Blogs</a>
+          <a href="/consultancy">Consultancy</a>
+          <a href="/#about">About us</a>
+          <a href="/#faq">FAQ</a>
+        </nav>
+        <!-- USD / PKR buttons. JS/currency.js makes them work -->
+        <div class="currency" data-currency-switch>
+          <button type="button" data-currency="USD" aria-pressed="true">USD</button>
+          <button type="button" data-currency="PKR" aria-pressed="false">PKR</button>
+        </div>
+      </header>
+      <!-- MAIN CONTENT: the part that is different on every page -->
+      <main id="main" tabindex="-1">
+        <div class="section detail">
+          <a class="back" href="/packages?country=Mongolia">‹ Packages in Mongolia</a>
+          <!-- Big photo with the trip title -->
+          <div class="detail-hero">
+            <img src="/assets/images/photos/mn3.jpg"
+              alt="Khongoryn Els sand dunes in the Gobi">
+            <div>
+              <div class="page-heading">
+                <p class="place">Mongolia</p>
+                <h1>Gobi Desert Explorer</h1>
+              </div>
+              <p class="hero-facts">10 days · Guided</p>
+            </div>
+          </div>
+          <p class="caption detail-credit">Destination photo by <a href="https://commons.wikimedia.org/wiki/File:Khongoryn_Els_sand_dunes.jpg" title="CC BY-SA 3.0. Resized and compressed web copy. Display crop varies by screen.">Zoharby</a> · Khongoryn Els, Gobi Desert</p>
+          <!-- Links that jump down the page, and the print button -->
+          <div class="detail-rail">
+            <nav>
+              <a href="#route">Route &amp; price</a><a href="#checkpoints">Route checkpoints</a>
+            </nav>
+            <button type="button" class="button outline" data-print-trip hidden>Print itinerary</button>
+          </div>
+
+          <!-- Route map (left) and price box (right) -->
+          <div class="detail-grid" id="route">
+            <!-- Route map -->
+            <figure class="map-shell">
+              <h2>Route map</h2>
+              <img src="/assets/images/route-maps/mn3.png"
+                alt="Gurvan Saikhan Airport (DLZ) → Yolyn Am → Khongoryn Els → Flaming Cliffs → Gurvan Saikhan Airport (DLZ)"
+                width="1200"
+                height="690"
+                aria-describedby="map-description">
+              <figcaption>
+                <div class="map-details">
+                  <p id="map-description">Solid lines follow mapped roads. Dashed lines show other or unverified connections. Numbers match the <a href="#checkpoints">route checkpoints</a>.</p>
+
+                  <a href="/assets/images/route-maps/mn3.png"
+                    class="text-link"
+                    target="_blank"
+                    rel="noopener">Open full-size map ↗</a>
+                </div>
+                <p class="caption map-attribution">
+                  <a href="https://www.naturalearthdata.com/">Natural Earth</a> ·
+                  <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> ·
+                  <a href="https://routing.openstreetmap.de/about.html">OSRM routing</a> ·
+                  <a href="https://www.openstreetmap.org/fixthemap">Fix the map</a>
+                </p>
+
+              </figcaption>
+            </figure>
+            <!-- PRICE BOX -->
+            <aside class="summary">
+              <h2>Trip summary</h2>
+              <p class="price"><span data-price-amount="980.00" data-price-subtract="0">&#36;980</span></p>
+              <p class="caption">Estimated land cost per person. Flights are excluded.</p>
+              <dl class="guide-breakdown">
+                <div><dt>Base land estimate</dt><dd><span data-price-amount="840.00" data-price-subtract="0">&#36;840</span></dd></div>
+                <div><dt>Guide allowance</dt><dd><span data-price-amount="980.00" data-price-subtract="840.00">&#36;140</span></dd></div>
+              </dl>
+              <p><strong>10 days</strong> · High budget</p>
+              <p>Guided · Adventurous</p>
+              <p>Friends (2–5) · Group travel (6+)</p>
+              <div class="actions">
+                <button type="button" class="like" data-like="MN3" aria-pressed="false">
+                  <span>♡</span> <span>Like</span>
+                </button>
+                <button type="button" data-share="/packages/MN3">Share</button>
+              </div>
+              <a href="/consultancy?package=Gobi+Desert+Explorer&amp;destination=Mongolia" class="button primary">Plan this trip</a>
+            </aside>
+          </div>
+
+          <!-- TRIP DETAILS -->
+          <div class="trip-body">
+            <!-- Day-by-day plan -->
+            <section class="itinerary" id="checkpoints">
+              <h2 id="itinerary">Route checkpoints</h2>
+              <p>Use a local vehicle and keep flexible blocks between Gobi sites. Confirm a dated Dalanzadgad connection and each camp before booking.</p>
+              <!-- Numbered stops. Each <li> is one stop -->
+              <ol class="stops">
+                <!-- 1. Gurvan Saikhan Airport (DLZ) -->
+                <li id="stop-MN3-1">
+                  <span class="stop-number">1</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Day 1</strong></p>
+                    <h3>Gurvan Saikhan Airport (DLZ)</h3>
+                    <div class="stop-copy">
+                      <p><strong>Day 1</strong>. Arrive in Dalanzadgad and meet the driver. Check the water, fuel and first camp arrangements before leaving the town.</p>
+                    </div>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-MN3-2">Yolyn Am</a></h4>
+                      <p>Leave Dalanzadgad with the supplies you need for the gorge. Take a short first walk and meet the driver at the agreed point afterward.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Check gorge access, water for the group and where the vehicle waits.</p>
+                    </div>
+                    <p class="caption"><a href="https://www.openstreetmap.org/?mlat=43.591&amp;mlon=104.43#map=12/43.591/104.43">Map location</a></p>
+                  </div>
+                </li>
+                <!-- 2. Yolyn Am -->
+                <li id="stop-MN3-2">
+                  <span class="stop-number">2</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Days 2–3</strong></p>
+                    <h3>Yolyn Am</h3>
+                    <div class="stop-copy">
+                      <p>Choose a short gorge walk with the guide. Confirm conditions before setting off and allow time to return to the vehicle.</p>
+                      <p><strong>Day 2</strong>. Travel toward Yolyn Am and choose an easy first look at the gorge. Confirm where the vehicle will wait.</p>
+                      <p><strong>Day 3</strong>. Walk a second short gorge section if the guide confirms conditions. Keep a roadside or town stop as a weather alternative.</p>
+                    </div>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-MN3-3">Khongoryn Els</a></h4>
+                      <p>Take the local vehicle toward Khongoryn Els. Plan the camp check-in before choosing a dune walk or a quieter evening.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Confirm fuel and water stops, camp meals and which pickup serves the dune viewpoint.</p>
+                    </div>
+                    <p class="caption"><a href="https://www.openstreetmap.org/?mlat=43.49&amp;mlon=104.064#map=12/43.49/104.064">Map location</a></p>
+                  </div>
+                </li>
+                <!-- 3. Khongoryn Els -->
+                <li id="stop-MN3-3">
+                  <span class="stop-number">3</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Days 4–6</strong></p>
+                    <h3>Khongoryn Els</h3>
+                    <div class="stop-copy">
+                      <p>Use a camp near the dunes. Reserve time for a lookout and agree on any camel or walking outing that fits weather and ability.</p>
+                      <p><strong>Day 4</strong>. Drive toward Khongoryn Els and settle near the dunes. Use the rest of the day to check the camp facilities.</p>
+                      <p><strong>Day 5</strong>. Walk to a guide-approved dune viewpoint in suitable weather. Leave time at camp to rest from heat, wind and sand.</p>
+                      <p><strong>Day 6</strong>. Choose an optional local walking or camel outing if it suits the group. Use the rest of the day for a quiet meal or photos.</p>
+                    </div>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-MN3-4">Flaming Cliffs</a></h4>
+                      <p>Allow a road day toward the Flaming Cliffs. Save the main viewpoint visit for a time when the guide confirms conditions.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Check the track, overnight location, visitor access and where you will meet the driver at the cliffs.</p>
+                    </div>
+                    <p class="caption"><a href="https://www.openstreetmap.org/?mlat=43.641&amp;mlon=102.12#map=12/43.641/102.12">Map location</a></p>
+                  </div>
+                </li>
+                <!-- 4. Flaming Cliffs -->
+                <li id="stop-MN3-4">
+                  <span class="stop-number">4</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Days 7–8</strong></p>
+                    <h3>Flaming Cliffs</h3>
+                    <div class="stop-copy">
+                      <p>Visit the cliffs from an approved viewpoint and allow time for the drive back toward the gateway.</p>
+                      <p><strong>Day 7</strong>. Begin the road journey toward the Flaming Cliffs. Check viewpoint access and where you will sleep before leaving the dunes.</p>
+                      <p><strong>Day 8</strong>. Visit a permitted Flaming Cliffs viewpoint. Allow time to see the layers and leave loose rock and fossils in place.</p>
+                    </div>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-MN3-5">Gurvan Saikhan Airport (DLZ)</a></h4>
+                      <p>Return toward Dalanzadgad, sleep in town and give the terminal transfer its own time the following day.</p>
+                      <p><strong>Day 9</strong>. Return toward Dalanzadgad and take an easy town evening. Use the buffer to cover any slower desert road stages.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Confirm the last road pickup, next connection and any camp or room allowance if the return changes.</p>
+                    </div>
+                    <p class="caption"><a href="https://www.openstreetmap.org/?mlat=44.13&amp;mlon=103.724#map=12/44.13/103.724">Map location</a></p>
+                  </div>
+                </li>
+                <!-- 5. Gurvan Saikhan Airport (DLZ) -->
+                <li id="stop-MN3-5">
+                  <span class="stop-number">5</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Day 10</strong></p>
+                    <h3>Gurvan Saikhan Airport (DLZ)</h3>
+                    <div class="stop-copy">
+                      <p><strong>Day 10</strong>. Take the terminal transfer after checking your next connection. Keep a late breakfast optional and luggage ready.</p>
+                    </div>
+                    <p class="stop-confirmation"><strong>What to confirm</strong> Recheck your departure terminal and carrier’s check-in time. Keep the pickup address and transport booking handy if the return is delayed.</p>
+                    <p class="caption"><a href="https://www.openstreetmap.org/?mlat=43.591&amp;mlon=104.43#map=12/43.591/104.43">Map location</a></p>
+                  </div>
+                </li>
+              </ol>
+              <!-- Note about the travel budget -->
+              <aside class="notice travel-budget">
+                <h3>Budget for your trip</h3>
+                <p>Your estimated land cost is <strong><span data-price-amount="980.00" data-price-subtract="0">&#36;980</span> per person</strong>. Prices vary by date, group size and the options you choose.</p>
+                <p>Allow for your driver, fuel, drinking water, camp meals and entry at the stops your driver confirms. A camel outing and a private camp upgrade can cost extra.</p>
+              </aside>
+            </section>
+
+          </div>
+        </div>
+      </main>
+      <!-- FOOTER -->
+      <footer class="site-footer">
+        <a class="wordmark" href="/">Safarnama</a>
+        <p>Travel planning and stories from the road.</p>
+        <div><a href="/#about">About us</a> <a href="/#faq">FAQ</a></div>
+      </footer>
+    </div>
+    <!-- Menu for phones (stuck to the bottom of the screen) -->
+    <nav class="nav-mobile">
+      <a href="/">Home</a>
+      <a href="/packages" aria-current="page">Packages</a>
+      <a href="/blogs">Blogs</a>
+      <a href="/consultancy">Consult</a>
+      <details><summary>More</summary><div><a href="/#about">About us</a><a href="/#faq">FAQ</a></div></details>
+    </nav>
+    <!-- Small pop-up message box used by the scripts -->
+    <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>

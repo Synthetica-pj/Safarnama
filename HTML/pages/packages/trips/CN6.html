@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+      content="Compare travel packages, plan an itinerary and discover new destinations with Safarnama.">
+    <meta name="destination" content="China">
+    <title>China Grand Tour: Beijing to Yunnan · Safarnama</title>
+    <link rel="icon" href="/assets/images/mark.svg" type="image/svg+xml">
+    <!-- STYLES: style.css = layout and colors, photo-framing.css = which part of a photo shows.
+         The ?v= number at the end makes browsers download a new copy. Raise the number after you edit a CSS or JS file. -->
+    <link rel="stylesheet" href="/assets/style.css?v=10">
+    <link rel="stylesheet" href="/assets/photo-framing.css?v=10">
+    <!-- SCRIPTS: these make the buttons, filters and prices work -->
+    <script defer src="/assets/currency.js?v=8"></script>
+    <script defer src="/assets/catalog-filters.js?v=8"></script>
+    <script defer src="/assets/site.js?v=8"></script>
+  </head>
+  <body>
+    <!-- Link that lets keyboard users jump straight to the page content -->
+    <a class="skip" href="#main">Skip to content</a>
+    <!-- FRAME: the rounded box that holds the whole page -->
+    <div class="frame">
+      <!-- TOP BAR: logo, menu and the USD / PKR buttons -->
+      <header class="topbar">
+        <a class="wordmark" href="/"><img src="/assets/images/mark.svg" alt="" width="33" height="33">Safarnama</a>
+        <!-- Menu for big screens (hidden on phones) -->
+        <nav class="nav-desktop">
+          <a href="/">Home</a>
+          <a href="/packages" aria-current="page">Packages</a>
+          <a href="/blogs">Blogs</a>
+          <a href="/consultancy">Consultancy</a>
+          <a href="/#about">About us</a>
+          <a href="/#faq">FAQ</a>
+        </nav>
+        <!-- USD / PKR buttons. JS/currency.js makes them work -->
+        <div class="currency" data-currency-switch>
+          <button type="button" data-currency="USD" aria-pressed="true">USD</button>
+          <button type="button" data-currency="PKR" aria-pressed="false">PKR</button>
+        </div>
+      </header>
+      <!-- MAIN CONTENT: the part that is different on every page -->
+      <main id="main" tabindex="-1">
+        <div class="section detail">
+          <a class="back" href="/packages?country=China">‹ Packages in China</a>
+          <!-- Big photo with the trip title -->
+          <div class="detail-hero">
+            <img src="/assets/images/photos/cn6-lijiang-black-dragon-pool.jpg"
+              alt="A stone bridge and pavilion reflected in Black Dragon Pool with Jade Dragon Snow Mountain beyond">
+            <div>
+              <div class="page-heading">
+                <p class="place">China</p>
+                <h1>China Grand Tour: Beijing to Yunnan</h1>
+              </div>
+              <p class="hero-facts">21 days · Guided</p>
+            </div>
+          </div>
+          <p class="caption detail-credit">Destination photo by <a href="https://www.pexels.com/photo/scenic-view-of-black-dragon-pool-in-lijiang-34644900/" title="Pexels License. Resized and compressed web copy. Display crop varies by screen.">David Tran</a> · Black Dragon Pool, Lijiang</p>
+          <!-- Links that jump down the page, and the print button -->
+          <div class="detail-rail">
+            <nav>
+              <a href="#route">Route &amp; price</a><a href="#checkpoints">Route checkpoints</a>
+            </nav>
+            <button type="button" class="button outline" data-print-trip hidden>Print itinerary</button>
+          </div>
+
+          <!-- Route map (left) and price box (right) -->
+          <div class="detail-grid" id="route">
+            <!-- Route map -->
+            <figure class="map-shell">
+              <h2>Route map</h2>
+              <img src="/assets/images/route-maps/cn6.png"
+                alt="Xi’an Xianyang International Airport (XIY) → Xi&#x27;an → Chengdu → Lijiang → Shanghai → Xi’an Xianyang International Airport (XIY)"
+                width="1200"
+                height="690"
+                aria-describedby="map-description">
+              <figcaption>
+                <div class="map-details">
+                  <p id="map-description">Solid lines follow mapped roads. Dashed lines show other or unverified connections. Numbers match the <a href="#checkpoints">route checkpoints</a>.</p>
+
+                  <a href="/assets/images/route-maps/cn6.png"
+                    class="text-link"
+                    target="_blank"
+                    rel="noopener">Open full-size map ↗</a>
+                </div>
+                <p class="caption map-attribution">
+                  <a href="https://www.naturalearthdata.com/">Natural Earth</a> ·
+                  <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> ·
+                  <a href="https://routing.openstreetmap.de/about.html">OSRM routing</a> ·
+                  <a href="https://www.openstreetmap.org/fixthemap">Fix the map</a>
+                </p>
+
+              </figcaption>
+            </figure>
+            <!-- PRICE BOX -->
+            <aside class="summary">
+              <h2>Trip summary</h2>
+              <p class="price"><span data-price-amount="2205.00" data-price-subtract="0">&#36;2,205</span></p>
+              <p class="caption">Estimated land cost per person. Flights are excluded.</p>
+              <dl class="guide-breakdown">
+                <div><dt>Base land estimate</dt><dd><span data-price-amount="1911.00" data-price-subtract="0">&#36;1,911</span></dd></div>
+                <div><dt>Guide allowance</dt><dd><span data-price-amount="2205.00" data-price-subtract="1911.00">&#36;294</span></dd></div>
+              </dl>
+              <p><strong>21 days</strong> · High budget</p>
+              <p>Guided · Moderate</p>
+              <p>Group travel (6+)</p>
+              <div class="actions">
+                <button type="button" class="like" data-like="CN6" aria-pressed="false">
+                  <span>♡</span> <span>Like</span>
+                </button>
+                <button type="button" data-share="/packages/CN6">Share</button>
+              </div>
+              <a href="/consultancy?package=China+Grand+Tour%3A+Beijing+to+Yunnan&amp;destination=China" class="button primary">Plan this trip</a>
+            </aside>
+          </div>
+
+          <!-- TRIP DETAILS -->
+          <div class="trip-body">
+            <!-- Day-by-day plan -->
+            <section class="itinerary" id="checkpoints">
+              <h2 id="itinerary">Route checkpoints</h2>
+              <p>The listed circuit runs Xi’an, Chengdu, Lijiang and Shanghai before returning to Xi’an. Reserve the longest segments and keep a final gateway buffer.</p>
+              <!-- Numbered stops. Each <li> is one stop -->
+              <ol class="stops">
+                <!-- 1. Xi’an Xianyang International Airport (XIY) -->
+                <li id="stop-CN6-1">
+                  <span class="stop-number">1</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Day 1</strong></p>
+                    <h3>Xi’an Xianyang International Airport (XIY)</h3>
+                    <div class="stop-copy">
+                      <p><strong>Day 1</strong>. Arrive through the catalog’s Xi’an gateway and settle into your first base. Confirm the long circuit and reserved transfers.</p>
+                    </div>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-CN6-2">Xi&#x27;an</a></h4>
+                      <p>Use your Xi’an hotel as a base for a short orientation walk and later heritage outings. Choose a nearby meal for your first city visit.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Verify the gateway transfer and any required reservations at the city sites you choose.</p>
+                    </div>
+                    <p class="caption"><a href="https://www.openstreetmap.org/?mlat=34.447&amp;mlon=108.754#map=12/34.447/108.754">Map location</a></p>
+                  </div>
+                </li>
+                <!-- 2. Xi'an -->
+                <li id="stop-CN6-2">
+                  <span class="stop-number">2</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Days 2–4</strong></p>
+                    <h3>Xi&#x27;an</h3>
+                    <div class="stop-copy">
+                      <p>Use a first city block for an old quarter or wall visit. Price a longer heritage outing separately.</p>
+                      <p><strong>Day 2</strong>. Start with a walk in central Xi’an and a local meal. Choose one heritage area to explore at a comfortable pace.</p>
+                      <p><strong>Day 3</strong>. Give a second Xi’an heritage outing its own time. Use the afternoon for a market walk or an easy rest near the stay.</p>
+                      <p><strong>Day 4</strong>. Keep a flexible Xi’an day for a museum or a delayed visit. Prepare for the confirmed Chengdu connection.</p>
+                    </div>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-CN6-3">Chengdu</a></h4>
+                      <p>Travel to Chengdu and check in near useful transport. Leave time for neighborhood food and park visits in separate blocks.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Confirm the connection, baggage and which arrival point your hotel pickup serves.</p>
+                    </div>
+                    <p class="caption"><a href="https://www.openstreetmap.org/?mlat=34.265&amp;mlon=108.954#map=12/34.265/108.954">Map location</a></p>
+                  </div>
+                </li>
+                <!-- 3. Chengdu -->
+                <li id="stop-CN6-3">
+                  <span class="stop-number">3</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Days 5–8</strong></p>
+                    <h3>Chengdu</h3>
+                    <div class="stop-copy">
+                      <p>Select a neighbourhood food outing and a separate optional admission. Confirm your departure for Yunnan.</p>
+                      <p><strong>Day 5</strong>. Travel to Chengdu and settle near useful transport. Plan a short evening outing and confirm your first local visit.</p>
+                      <p><strong>Day 6</strong>. Choose a Chengdu neighborhood and a public park or heritage area. Take time to stop for tea before lunch.</p>
+                      <p><strong>Day 7</strong>. Give a food outing or market block its own day. Ask about spice levels and choose a meal the group can share.</p>
+                      <p><strong>Day 8</strong>. Select an optional confirmed visit around Chengdu or make this a closure reserve. Check the approach to Lijiang before packing.</p>
+                    </div>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-CN6-4">Lijiang</a></h4>
+                      <p>Give the longer connection toward Lijiang room for transfers. Settle near your planned old-town walks before adding a second outing.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Check the transfer points, vehicle access near your lodging and reservations for optional excursions.</p>
+                    </div>
+                    <p class="caption"><a href="https://www.openstreetmap.org/?mlat=30.658&amp;mlon=104.064#map=12/30.658/104.064">Map location</a></p>
+                  </div>
+                </li>
+                <!-- 4. Lijiang -->
+                <li id="stop-CN6-4">
+                  <span class="stop-number">4</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Days 9–14</strong></p>
+                    <h3>Lijiang</h3>
+                    <div class="stop-copy">
+                      <p>Start slowly in the old town and consider a nearby village outing when settled. Confirm mountain or lift access if planning it.</p>
+                      <p><strong>Day 9</strong>. Begin the journey to Lijiang with enough time for connections and baggage. Keep check-in flexible if the travel stages run long.</p>
+                      <p><strong>Day 10</strong>. Settle near Lijiang’s old town and make a short orientation walk. Confirm an accessible route if your group prefers fewer steps.</p>
+                      <p><strong>Day 11</strong>. Walk public old-town lanes with time for a market or courtyard visit. Pause for lunch instead of covering the whole area at once.</p>
+                      <p><strong>Day 12</strong>. Give Black Dragon Pool or a similar accessible local visit its own block. Choose a viewpoint based on weather and current access.</p>
+                      <p><strong>Day 13</strong>. Use a second Lijiang day for a slower walk or an approved area outing. Keep an easy land option if conditions change.</p>
+                      <p><strong>Day 14</strong>. Reserve part of the day for rain or a missed visit. Check the Shanghai transfer, baggage and next hotel before evening.</p>
+                    </div>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-CN6-5">Shanghai</a></h4>
+                      <p>Continue to Shanghai and leave the first evening close to your hotel. Keep the Bund and the garden or heritage neighborhood on different days.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Confirm the exact arrival terminal or station, baggage and how you will reach the hotel.</p>
+                    </div>
+                    <p class="caption"><a href="https://www.openstreetmap.org/?mlat=26.873&amp;mlon=100.233#map=12/26.873/100.233">Map location</a></p>
+                  </div>
+                </li>
+                <!-- 5. Shanghai -->
+                <li id="stop-CN6-5">
+                  <span class="stop-number">5</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Days 15–18</strong></p>
+                    <h3>Shanghai</h3>
+                    <div class="stop-copy">
+                      <p>Fit the riverfront and a different neighbourhood into separate outings. Leave time for the Xi’an return.</p>
+                      <p><strong>Day 15</strong>. Take the confirmed onward connection to Shanghai. Keep any evening outing close to the accommodation.</p>
+                      <p><strong>Day 16</strong>. Walk the Bund and spend time comparing views on either side of the river. Leave an unhurried break for food.</p>
+                      <p><strong>Day 17</strong>. Choose a Shanghai garden or heritage neighborhood. Use a separate afternoon block for shopping or a quiet meal if desired.</p>
+                      <p><strong>Day 18</strong>. Spend a second city day in a different district and keep transport simple. Confirm the return to Xi’an once back at the hotel.</p>
+                    </div>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-CN6-6">Xi’an Xianyang International Airport (XIY)</a></h4>
+                      <p>Start the return toward Xi’an with an overnight near your actual departure route. Keep the final day for the terminal transfer.</p>
+                      <p><strong>Day 19</strong>. Start the return toward Xi’an using the verified connection. Allow overnight time if needed between travel stages.</p>
+                      <p><strong>Day 20</strong>. Position near the Xi’an gateway and finish packing. Keep this day available for delayed rail or road connections.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Check which terminal and airport your booking uses, with a buffer for the preceding connection.</p>
+                    </div>
+                    <p class="caption"><a href="https://www.openstreetmap.org/?mlat=31.23&amp;mlon=121.474#map=12/31.23/121.474">Map location</a></p>
+                  </div>
+                </li>
+                <!-- 6. Xi’an Xianyang International Airport (XIY) -->
+                <li id="stop-CN6-6">
+                  <span class="stop-number">6</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Day 21</strong></p>
+                    <h3>Xi’an Xianyang International Airport (XIY)</h3>
+                    <div class="stop-copy">
+                      <p><strong>Day 21</strong>. Reach the selected Xi’an terminal with the required check-in buffer. Leave the last morning open around luggage and transport.</p>
+                    </div>
+                    <p class="stop-confirmation"><strong>What to confirm</strong> Recheck your departure terminal and carrier’s check-in time. Keep the pickup address and transport booking handy if the return is delayed.</p>
+                    <p class="caption"><a href="https://www.openstreetmap.org/?mlat=34.447&amp;mlon=108.754#map=12/34.447/108.754">Map location</a></p>
+                  </div>
+                </li>
+              </ol>
+              <!-- Note about the travel budget -->
+              <aside class="notice travel-budget">
+                <h3>Budget for your trip</h3>
+                <p>Your estimated land cost is <strong><span data-price-amount="2205.00" data-price-subtract="0">&#36;2,205</span> per person</strong>. Prices vary by date, group size and the options you choose.</p>
+                <p>Allow for intercity fares, baggage, city hotels, chosen day tours and admission. When booking separate airport connections, include the cost of reaching and leaving each terminal.</p>
+              </aside>
+            </section>
+
+          </div>
+        </div>
+      </main>
+      <!-- FOOTER -->
+      <footer class="site-footer">
+        <a class="wordmark" href="/">Safarnama</a>
+        <p>Travel planning and stories from the road.</p>
+        <div><a href="/#about">About us</a> <a href="/#faq">FAQ</a></div>
+      </footer>
+    </div>
+    <!-- Menu for phones (stuck to the bottom of the screen) -->
+    <nav class="nav-mobile">
+      <a href="/">Home</a>
+      <a href="/packages" aria-current="page">Packages</a>
+      <a href="/blogs">Blogs</a>
+      <a href="/consultancy">Consult</a>
+      <details><summary>More</summary><div><a href="/#about">About us</a><a href="/#faq">FAQ</a></div></details>
+    </nav>
+    <!-- Small pop-up message box used by the scripts -->
+    <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>

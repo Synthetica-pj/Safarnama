@@ -4,32 +4,16 @@ const consultancyForm = document.querySelector("#consult-form");
 const draftInstructions = consultancyForm.querySelector("[data-draft-instructions]");
 const draftResult = consultancyForm.querySelector("[data-draft-result]");
 const draftLink = consultancyForm.querySelector("[data-draft-link]");
-const prepareButton = consultancyForm.querySelector("button[type=submit]");
 
-async function prefillTrip() {
-  const packageId = new URLSearchParams(window.location.search).get("package");
-  if (!packageId || !/^[A-Z]{2}\d+$/.test(packageId)) return;
-
-  try {
-    // Use the details already written in the package's HTML.
-    const response = await fetch(`/packages/${packageId}`, {signal: AbortSignal.timeout(4000)});
-    if (!response.ok) return;
-
-    const head = (await response.text()).split("</head>", 1)[0];
-    const packagePage = new DOMParser().parseFromString(head, "text/html");
-    const packageName = packagePage.title.replace(/ · Safarnama$/, "").trim();
-    const packageCountry = packagePage.querySelector('meta[name="destination"]')?.content.trim();
-    if (!packageName || !packageCountry) return;
-
-    const selectedTrip = consultancyForm.querySelector("[data-selected-trip]");
-    selectedTrip.querySelector("strong").textContent = packageName;
-    selectedTrip.hidden = false;
-    consultancyForm.elements.namedItem("package").value = packageName;
-    const destinationInput = consultancyForm.elements.namedItem("destination");
-    if (!destinationInput.value) destinationInput.value = packageCountry;
-  } catch {
-    // The visitor can still enter a destination if the package lookup fails.
-  }
+// "Plan this trip" links carry the trip name and country in the address.
+const tripDetails = new URLSearchParams(location.search);
+const packageName = tripDetails.get("package");
+if (packageName) {
+  const selectedTrip = consultancyForm.querySelector("[data-selected-trip]");
+  selectedTrip.querySelector("strong").textContent = packageName;
+  selectedTrip.hidden = false;
+  consultancyForm.elements.namedItem("package").value = packageName;
+  consultancyForm.elements.namedItem("destination").value = tripDetails.get("destination") || "";
 }
 
 function clearDraft() {
@@ -58,4 +42,4 @@ consultancyForm.addEventListener("submit", event => {
 
 consultancyForm.addEventListener("input", clearDraft);
 document.addEventListener("safarnama-currency-change", clearDraft);
-prefillTrip().finally(() => { prepareButton.disabled = false; });
+consultancyForm.querySelector("button[type=submit]").disabled = false;

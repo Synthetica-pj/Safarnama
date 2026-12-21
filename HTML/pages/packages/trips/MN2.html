@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+      content="Compare travel packages, plan an itinerary and discover new destinations with Safarnama.">
+    <meta name="destination" content="Mongolia">
+    <title>Nomad Life: Ger Camp &amp; Horse Riding · Safarnama</title>
+    <link rel="icon" href="/assets/images/mark.svg" type="image/svg+xml">
+    <!-- STYLES: style.css = layout and colors, photo-framing.css = which part of a photo shows.
+         The ?v= number at the end makes browsers download a new copy. Raise the number after you edit a CSS or JS file. -->
+    <link rel="stylesheet" href="/assets/style.css?v=10">
+    <link rel="stylesheet" href="/assets/photo-framing.css?v=10">
+    <!-- SCRIPTS: these make the buttons, filters and prices work -->
+    <script defer src="/assets/currency.js?v=8"></script>
+    <script defer src="/assets/catalog-filters.js?v=8"></script>
+    <script defer src="/assets/site.js?v=8"></script>
+  </head>
+  <body>
+    <!-- Link that lets keyboard users jump straight to the page content -->
+    <a class="skip" href="#main">Skip to content</a>
+    <!-- FRAME: the rounded box that holds the whole page -->
+    <div class="frame">
+      <!-- TOP BAR: logo, menu and the USD / PKR buttons -->
+      <header class="topbar">
+        <a class="wordmark" href="/"><img src="/assets/images/mark.svg" alt="" width="33" height="33">Safarnama</a>
+        <!-- Menu for big screens (hidden on phones) -->
+        <nav class="nav-desktop">
+          <a href="/">Home</a>
+          <a href="/packages" aria-current="page">Packages</a>
+          <a href="/blogs">Blogs</a>
+          <a href="/consultancy">Consultancy</a>
+          <a href="/#about">About us</a>
+          <a href="/#faq">FAQ</a>
+        </nav>
+        <!-- USD / PKR buttons. JS/currency.js makes them work -->
+        <div class="currency" data-currency-switch>
+          <button type="button" data-currency="USD" aria-pressed="true">USD</button>
+          <button type="button" data-currency="PKR" aria-pressed="false">PKR</button>
+        </div>
+      </header>
+      <!-- MAIN CONTENT: the part that is different on every page -->
+      <main id="main" tabindex="-1">
+        <div class="section detail">
+          <a class="back" href="/packages?country=Mongolia">‹ Packages in Mongolia</a>
+          <!-- Big photo with the trip title -->
+          <div class="detail-hero">
+            <img src="/assets/images/photos/yurts-and-mountains-mongolia.jpg"
+              alt="A row of gers and grazing animals on a wide steppe beneath misty mountains in warm light">
+            <div>
+              <div class="page-heading">
+                <p class="place">Mongolia</p>
+                <h1>Nomad Life: Ger Camp &amp; Horse Riding</h1>
+              </div>
+              <p class="hero-facts">7 days · Guided</p>
+            </div>
+          </div>
+          <p class="caption detail-credit">Photo supplied by the site owner</p>
+          <!-- Links that jump down the page, and the print button -->
+          <div class="detail-rail">
+            <nav>
+              <a href="#route">Route &amp; price</a><a href="#checkpoints">Route checkpoints</a>
+            </nav>
+            <button type="button" class="button outline" data-print-trip hidden>Print itinerary</button>
+          </div>
+
+          <!-- Route map (left) and price box (right) -->
+          <div class="detail-grid" id="route">
+            <!-- Route map -->
+            <figure class="map-shell">
+              <h2>Route map</h2>
+              <img src="/assets/images/route-maps/mn2.png"
+                alt="Chinggis Khaan International Airport (UBN) → Hustai National Park → Kharkhorin → Orkhon Waterfall → Chinggis Khaan International Airport (UBN)"
+                width="1200"
+                height="690"
+                aria-describedby="map-description">
+              <figcaption>
+                <div class="map-details">
+                  <p id="map-description">Solid lines follow mapped roads. Dashed lines show other or unverified connections. Numbers match the <a href="#checkpoints">route checkpoints</a>.</p>
+
+                  <a href="/assets/images/route-maps/mn2.png"
+                    class="text-link"
+                    target="_blank"
+                    rel="noopener">Open full-size map ↗</a>
+                </div>
+                <p class="caption map-attribution">
+                  <a href="https://www.naturalearthdata.com/">Natural Earth</a> ·
+                  <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> ·
+                  <a href="https://routing.openstreetmap.de/about.html">OSRM routing</a> ·
+                  <a href="https://www.openstreetmap.org/fixthemap">Fix the map</a>
+                </p>
+
+              </figcaption>
+            </figure>
+            <!-- PRICE BOX -->
+            <aside class="summary">
+              <h2>Trip summary</h2>
+              <p class="price"><span data-price-amount="637.00" data-price-subtract="0">&#36;637</span></p>
+              <p class="caption">Estimated land cost per person. Flights are excluded.</p>
+              <dl class="guide-breakdown">
+                <div><dt>Base land estimate</dt><dd><span data-price-amount="539.00" data-price-subtract="0">&#36;539</span></dd></div>
+                <div><dt>Guide allowance</dt><dd><span data-price-amount="637.00" data-price-subtract="539.00">&#36;98</span></dd></div>
+              </dl>
+              <p><strong>7 days</strong> · Medium budget</p>
+              <p>Guided · Moderate</p>
+              <p>Friends (2–5) · Group travel (6+)</p>
+              <div class="actions">
+                <button type="button" class="like" data-like="MN2" aria-pressed="false">
+                  <span>♡</span> <span>Like</span>
+                </button>
+                <button type="button" data-share="/packages/MN2">Share</button>
+              </div>
+              <a href="/consultancy?package=Nomad+Life%3A+Ger+Camp+%26+Horse+Riding&amp;destination=Mongolia" class="button primary">Plan this trip</a>
+            </aside>
+          </div>
+
+          <!-- TRIP DETAILS -->
+          <div class="trip-body">
+            <!-- Day-by-day plan -->
+            <section class="itinerary" id="checkpoints">
+              <h2 id="itinerary">Route checkpoints</h2>
+              <p>Use a guided vehicle between park, ger camp and waterfall visits. Confirm overnight facilities, riding ability and a comfortable return plan.</p>
+              <!-- Numbered stops. Each <li> is one stop -->
+              <ol class="stops">
+                <!-- 1. Chinggis Khaan International Airport (UBN) -->
+                <li id="stop-MN2-1">
+                  <span class="stop-number">1</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Day 1</strong></p>
+                    <h3>Chinggis Khaan International Airport (UBN)</h3>
+                    <div class="stop-copy">
+                      <p><strong>Day 1</strong>. Reach Ulaanbaatar and review the vehicle and ger-camp arrangements. Keep time to buy supplies before leaving the city.</p>
+                    </div>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-MN2-2">Hustai National Park</a></h4>
+                      <p>Meet your driver in Ulaanbaatar and travel to Hustai. Use the first afternoon to orient yourself before the wildlife outing.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Confirm the gate, camp booking, vehicle support and where ranger guidance applies.</p>
+                    </div>
+                    <p class="caption"><a href="https://www.openstreetmap.org/?mlat=47.647&amp;mlon=106.819#map=12/47.647/106.819">Map location</a></p>
+                  </div>
+                </li>
+                <!-- 2. Hustai National Park -->
+                <li id="stop-MN2-2">
+                  <span class="stop-number">2</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Days 2–3</strong></p>
+                    <h3>Hustai National Park</h3>
+                    <div class="stop-copy">
+                      <p>Choose a guided wildlife visit and leave time for observing from approved viewing areas. Keep sightings uncertain.</p>
+                      <p><strong>Day 2</strong>. Drive to Hustai National Park and check in near the planned visit. Ask about wildlife viewing and a dependable return to the camp.</p>
+                      <p><strong>Day 3</strong>. Join a ranger-approved Hustai outing and bring time for patient viewing from a respectful distance. Keep afternoon plans flexible.</p>
+                    </div>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-MN2-3">Kharkhorin</a></h4>
+                      <p>Continue to Kharkhorin and set time aside for a museum or monastery visit before the next rural leg.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Check fuel and meal stops, entry options and who handles any change of vehicle.</p>
+                    </div>
+                    <p class="caption"><a href="https://www.openstreetmap.org/?mlat=47.729&amp;mlon=105.895#map=12/47.729/105.895">Map location</a></p>
+                  </div>
+                </li>
+                <!-- 3. Kharkhorin -->
+                <li id="stop-MN2-3">
+                  <span class="stop-number">3</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Days 4–5</strong></p>
+                    <h3>Kharkhorin</h3>
+                    <div class="stop-copy">
+                      <p>Use Kharkhorin as a culture and resupply stop. Set time aside for a monastery or museum before the next rural leg.</p>
+                      <p><strong>Day 4</strong>. Continue to Kharkhorin and use daylight for a short public site or market visit. Rest after the drive.</p>
+                      <p><strong>Day 5</strong>. Visit Erdene Zuu or a local museum if open and use lunch to resupply. Confirm the next day’s track to the waterfall.</p>
+                    </div>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-MN2-4">Orkhon Waterfall</a></h4>
+                      <p>Use the driver’s approved approach to Orkhon Waterfall. Choose a viewpoint that suits the group and agree on the return to your camp.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Confirm track access, vehicle suitability and whether any optional riding includes a handler and equipment.</p>
+                    </div>
+                    <p class="caption"><a href="https://www.openstreetmap.org/?mlat=47.198&amp;mlon=102.827#map=12/47.198/102.827">Map location</a></p>
+                  </div>
+                </li>
+                <!-- 4. Orkhon Waterfall -->
+                <li id="stop-MN2-4">
+                  <span class="stop-number">4</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Day 6</strong></p>
+                    <h3>Orkhon Waterfall</h3>
+                    <div class="stop-copy">
+                      <p>Confirm the track and waterfall access with the driver. Select an easy viewing route if it suits the group better than a longer walk.</p>
+                      <p><strong>Day 6</strong>. Take the approved vehicle route to Orkhon Waterfall. Choose an accessible viewpoint and keep any horse outing subject to the operator’s assessment.</p>
+                    </div>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-MN2-5">Chinggis Khaan International Airport (UBN)</a></h4>
+                      <p>Start the long return early and use agreed fuel and rest stops. Allow a buffer before the Ulaanbaatar terminal transfer.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Confirm the last fuel stop, route, and whether you need a night near the gateway.</p>
+                    </div>
+                    <p class="caption"><a href="https://www.openstreetmap.org/?mlat=46.785&amp;mlon=101.963#map=12/46.785/101.963">Map location</a></p>
+                  </div>
+                </li>
+                <!-- 5. Chinggis Khaan International Airport (UBN) -->
+                <li id="stop-MN2-5">
+                  <span class="stop-number">5</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Day 7</strong></p>
+                    <h3>Chinggis Khaan International Airport (UBN)</h3>
+                    <div class="stop-copy">
+                      <p><strong>Day 7</strong>. Start the return toward the Ulaanbaatar gateway early. Leave enough space for the rural road, terminal transfer and check-in.</p>
+                    </div>
+                    <p class="stop-confirmation"><strong>What to confirm</strong> Recheck your departure terminal and carrier’s check-in time. Keep the pickup address and transport booking handy if the return is delayed.</p>
+                    <p class="caption"><a href="https://www.openstreetmap.org/?mlat=47.647&amp;mlon=106.819#map=12/47.647/106.819">Map location</a></p>
+                  </div>
+                </li>
+              </ol>
+              <!-- Note about the travel budget -->
+              <aside class="notice travel-budget">
+                <h3>Budget for your trip</h3>
+                <p>Your estimated land cost is <strong><span data-price-amount="637.00" data-price-subtract="0">&#36;637</span> per person</strong>. Prices vary by date, group size and the options you choose.</p>
+                <p>Allow for a driver and fuel, camp nights, meals and park entry. Horse hire and lessons are optional. If you want to ride, ask whether the price includes a helmet and a local handler.</p>
+              </aside>
+            </section>
+
+          </div>
+        </div>
+      </main>
+      <!-- FOOTER -->
+      <footer class="site-footer">
+        <a class="wordmark" href="/">Safarnama</a>
+        <p>Travel planning and stories from the road.</p>
+        <div><a href="/#about">About us</a> <a href="/#faq">FAQ</a></div>
+      </footer>
+    </div>
+    <!-- Menu for phones (stuck to the bottom of the screen) -->
+    <nav class="nav-mobile">
+      <a href="/">Home</a>
+      <a href="/packages" aria-current="page">Packages</a>
+      <a href="/blogs">Blogs</a>
+      <a href="/consultancy">Consult</a>
+      <details><summary>More</summary><div><a href="/#about">About us</a><a href="/#faq">FAQ</a></div></details>
+    </nav>
+    <!-- Small pop-up message box used by the scripts -->
+    <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>

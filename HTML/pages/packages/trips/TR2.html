@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+      content="Compare travel packages, plan an itinerary and discover new destinations with Safarnama.">
+    <meta name="destination" content="Turkey">
+    <title>Cappadocia Balloons &amp; Cave Hotels · Safarnama</title>
+    <link rel="icon" href="/assets/images/mark.svg" type="image/svg+xml">
+    <!-- STYLES: style.css = layout and colors, photo-framing.css = which part of a photo shows.
+         The ?v= number at the end makes browsers download a new copy. Raise the number after you edit a CSS or JS file. -->
+    <link rel="stylesheet" href="/assets/style.css?v=10">
+    <link rel="stylesheet" href="/assets/photo-framing.css?v=10">
+    <!-- SCRIPTS: these make the buttons, filters and prices work -->
+    <script defer src="/assets/currency.js?v=8"></script>
+    <script defer src="/assets/catalog-filters.js?v=8"></script>
+    <script defer src="/assets/site.js?v=8"></script>
+  </head>
+  <body>
+    <!-- Link that lets keyboard users jump straight to the page content -->
+    <a class="skip" href="#main">Skip to content</a>
+    <!-- FRAME: the rounded box that holds the whole page -->
+    <div class="frame">
+      <!-- TOP BAR: logo, menu and the USD / PKR buttons -->
+      <header class="topbar">
+        <a class="wordmark" href="/"><img src="/assets/images/mark.svg" alt="" width="33" height="33">Safarnama</a>
+        <!-- Menu for big screens (hidden on phones) -->
+        <nav class="nav-desktop">
+          <a href="/">Home</a>
+          <a href="/packages" aria-current="page">Packages</a>
+          <a href="/blogs">Blogs</a>
+          <a href="/consultancy">Consultancy</a>
+          <a href="/#about">About us</a>
+          <a href="/#faq">FAQ</a>
+        </nav>
+        <!-- USD / PKR buttons. JS/currency.js makes them work -->
+        <div class="currency" data-currency-switch>
+          <button type="button" data-currency="USD" aria-pressed="true">USD</button>
+          <button type="button" data-currency="PKR" aria-pressed="false">PKR</button>
+        </div>
+      </header>
+      <!-- MAIN CONTENT: the part that is different on every page -->
+      <main id="main" tabindex="-1">
+        <div class="section detail">
+          <a class="back" href="/packages?country=Turkey">‹ Packages in Turkey</a>
+          <!-- Big photo with the trip title -->
+          <div class="detail-hero">
+            <img src="/assets/images/photos/tr2-goreme-balloon-sunrise.jpg"
+              alt="Colorful hot-air balloons crossing above Göreme’s sunlit rock formations at dawn">
+            <div>
+              <div class="page-heading">
+                <p class="place">Turkey</p>
+                <h1>Cappadocia Balloons &amp; Cave Hotels</h1>
+              </div>
+              <p class="hero-facts">6 days · Self-guided</p>
+            </div>
+          </div>
+          <p class="caption detail-credit">Destination photo by <a href="https://www.pexels.com/photo/hot-air-balloons-over-cappadocia-s-unique-landscape-29289215/" title="Pexels License. Resized and compressed web copy. Display crop varies by screen.">Alan Wang</a> · Göreme, Cappadocia</p>
+          <!-- Links that jump down the page, and the print button -->
+          <div class="detail-rail">
+            <nav>
+              <a href="#route">Route &amp; price</a><a href="#checkpoints">Route checkpoints</a>
+            </nav>
+            <button type="button" class="button outline" data-print-trip hidden>Print itinerary</button>
+          </div>
+
+          <!-- Route map (left) and price box (right) -->
+          <div class="detail-grid" id="route">
+            <!-- Route map -->
+            <figure class="map-shell">
+              <h2>Route map</h2>
+              <img src="/assets/images/route-maps/tr2.png"
+                alt="Nevşehir Kapadokya Airport (NAV) → Göreme → Uçhisar → Ihlara Valley → Nevşehir Kapadokya Airport (NAV)"
+                width="1200"
+                height="690"
+                aria-describedby="map-description">
+              <figcaption>
+                <div class="map-details">
+                  <p id="map-description">Solid lines follow mapped roads. Dashed lines show other or unverified connections. Numbers match the <a href="#checkpoints">route checkpoints</a>.</p>
+
+                  <a href="/assets/images/route-maps/tr2.png"
+                    class="text-link"
+                    target="_blank"
+                    rel="noopener">Open full-size map ↗</a>
+                </div>
+                <p class="caption map-attribution">
+                  <a href="https://www.naturalearthdata.com/">Natural Earth</a> ·
+                  <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> ·
+                  <a href="https://routing.openstreetmap.de/about.html">OSRM routing</a> ·
+                  <a href="https://www.openstreetmap.org/fixthemap">Fix the map</a>
+                </p>
+
+              </figcaption>
+            </figure>
+            <!-- PRICE BOX -->
+            <aside class="summary">
+              <h2>Trip summary</h2>
+              <p class="price"><span data-price-amount="546.00" data-price-subtract="0">&#36;546</span></p>
+              <p class="caption">Estimated land cost per person. Flights are excluded.</p>
+              <p><strong>6 days</strong> · High budget</p>
+              <p>Self-guided · Relaxed / Moderate</p>
+              <p>Friends (2–5) · Group travel (6+)</p>
+              <div class="actions">
+                <button type="button" class="like" data-like="TR2" aria-pressed="false">
+                  <span>♡</span> <span>Like</span>
+                </button>
+                <button type="button" data-share="/packages/TR2">Share</button>
+              </div>
+              <a href="/consultancy?package=Cappadocia+Balloons+%26+Cave+Hotels&amp;destination=Turkey" class="button primary">Plan this trip</a>
+            </aside>
+          </div>
+
+          <!-- TRIP DETAILS -->
+          <div class="trip-body">
+            <!-- Day-by-day plan -->
+            <section class="itinerary" id="checkpoints">
+              <h2 id="itinerary">Route checkpoints</h2>
+              <p>Use one Cappadocia base near Göreme. Keep flexible mornings for a balloon booking and arrange the valley transfer separately.</p>
+              <!-- Numbered stops. Each <li> is one stop -->
+              <ol class="stops">
+                <!-- 1. Nevşehir Kapadokya Airport (NAV) -->
+                <li id="stop-TR2-1">
+                  <span class="stop-number">1</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Day 1</strong></p>
+                    <h3>Nevşehir Kapadokya Airport (NAV)</h3>
+                    <div class="stop-copy">
+                      <p><strong>Day 1</strong>. Arrive through Nevşehir and settle in Göreme. Take a short walk to learn the meeting points before the next morning.</p>
+                    </div>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-TR2-2">Göreme</a></h4>
+                      <p>Settle in Göreme from Nevşehir and keep the first main outing to a nearby viewpoint or an open-air site.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Confirm the hotel pickup point and how a balloon booking is handled if the weather changes.</p>
+                    </div>
+                    <p class="caption"><a href="https://www.openstreetmap.org/?mlat=38.771&amp;mlon=34.534#map=12/38.771/34.534">Map location</a></p>
+                  </div>
+                </li>
+                <!-- 2. Göreme -->
+                <li id="stop-TR2-2">
+                  <span class="stop-number">2</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Days 2–3</strong></p>
+                    <h3>Göreme</h3>
+                    <div class="stop-copy">
+                      <p>Choose a short viewpoint or outdoor museum visit. Keep the first suitable morning flexible if booking a balloon outing.</p>
+                      <p><strong>Day 2</strong>. Choose a Göreme viewpoint or outdoor museum visit. Keep any balloon outing flexible according to the operator and the weather.</p>
+                      <p><strong>Day 3</strong>. Spend a separate block exploring the public lanes and viewpoints around Göreme. Use this morning as a balloon reserve if booked.</p>
+                    </div>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-TR2-3">Uçhisar</a></h4>
+                      <p>Take a short road transfer or an agreed walk to Uçhisar. Return to the Göreme area after the visit if using the same hotel.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Check the castle’s stairs, entry, meeting location and whether a viewpoint makes a better fit.</p>
+                    </div>
+                    <p class="caption"><a href="https://www.openstreetmap.org/?mlat=38.643&amp;mlon=34.829#map=12/38.643/34.829">Map location</a></p>
+                  </div>
+                </li>
+                <!-- 3. Uçhisar -->
+                <li id="stop-TR2-3">
+                  <span class="stop-number">3</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Day 4</strong></p>
+                    <h3>Uçhisar</h3>
+                    <div class="stop-copy">
+                      <p>Plan a village walk and book any castle entry separately. Confirm steps and steep sections before choosing your route.</p>
+                      <p><strong>Day 4</strong>. Visit Uçhisar village and choose a castle visit only if stairs and access suit the group. Allow time for lunch nearby.</p>
+                    </div>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-TR2-4">Ihlara Valley</a></h4>
+                      <p>Book the outward ride and return before starting Ihlara. Choose a valley section that suits your time and walking pace.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Confirm both trail gates, admission, the pickup time and what happens if your walk runs late.</p>
+                    </div>
+                    <p class="caption"><a href="https://www.openstreetmap.org/?mlat=38.63&amp;mlon=34.805#map=12/38.63/34.805">Map location</a></p>
+                  </div>
+                </li>
+                <!-- 4. Ihlara Valley -->
+                <li id="stop-TR2-4">
+                  <span class="stop-number">4</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Day 5</strong></p>
+                    <h3>Ihlara Valley</h3>
+                    <div class="stop-copy">
+                      <p>Arrange drop-off and pickup for the selected Ihlara section. Allow time for river paths, an optional meal and the drive back.</p>
+                      <p><strong>Day 5</strong>. Arrange both ends of a selected Ihlara Valley section before walking. Leave time along the river and use the agreed exit.</p>
+                    </div>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-TR2-5">Nevşehir Kapadokya Airport (NAV)</a></h4>
+                      <p>Have breakfast near your cave hotel and use the booked road pickup to Nevşehir. Allow time to bring bags up from stepped lodging.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Confirm vehicle access, terminal details and the pickup contact before your last night.</p>
+                    </div>
+                    <p class="caption"><a href="https://www.openstreetmap.org/?mlat=38.254&amp;mlon=34.294#map=12/38.254/34.294">Map location</a></p>
+                  </div>
+                </li>
+                <!-- 5. Nevşehir Kapadokya Airport (NAV) -->
+                <li id="stop-TR2-5">
+                  <span class="stop-number">5</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Day 6</strong></p>
+                    <h3>Nevşehir Kapadokya Airport (NAV)</h3>
+                    <div class="stop-copy">
+                      <p><strong>Day 6</strong>. Keep a final breakfast near your cave hotel and check the road pickup to Nevşehir. Leave the morning free of additional excursions.</p>
+                    </div>
+                    <p class="stop-confirmation"><strong>What to confirm</strong> Recheck your departure terminal and carrier’s check-in time. Keep the pickup address and transport booking handy if the return is delayed.</p>
+                    <p class="caption"><a href="https://www.openstreetmap.org/?mlat=38.771&amp;mlon=34.534#map=12/38.771/34.534">Map location</a></p>
+                  </div>
+                </li>
+              </ol>
+              <!-- Note about the travel budget -->
+              <aside class="notice travel-budget">
+                <h3>Budget for your trip</h3>
+                <p>Your estimated land cost is <strong><span data-price-amount="546.00" data-price-subtract="0">&#36;546</span> per person</strong>. Prices vary by date, group size and the options you choose.</p>
+                <p>Allow for five nights near Göreme, valley transfers and the sites you choose. A balloon flight and private guiding are optional. Check what happens to your balloon payment if weather cancels the flight.</p>
+              </aside>
+            </section>
+
+          </div>
+        </div>
+      </main>
+      <!-- FOOTER -->
+      <footer class="site-footer">
+        <a class="wordmark" href="/">Safarnama</a>
+        <p>Travel planning and stories from the road.</p>
+        <div><a href="/#about">About us</a> <a href="/#faq">FAQ</a></div>
+      </footer>
+    </div>
+    <!-- Menu for phones (stuck to the bottom of the screen) -->
+    <nav class="nav-mobile">
+      <a href="/">Home</a>
+      <a href="/packages" aria-current="page">Packages</a>
+      <a href="/blogs">Blogs</a>
+      <a href="/consultancy">Consult</a>
+      <details><summary>More</summary><div><a href="/#about">About us</a><a href="/#faq">FAQ</a></div></details>
+    </nav>
+    <!-- Small pop-up message box used by the scripts -->
+    <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>

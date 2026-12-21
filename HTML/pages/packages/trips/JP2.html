@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+      content="Compare travel packages, plan an itinerary and discover new destinations with Safarnama.">
+    <meta name="destination" content="Japan">
+    <title>Kyoto &amp; Nara Temples · Safarnama</title>
+    <link rel="icon" href="/assets/images/mark.svg" type="image/svg+xml">
+    <!-- STYLES: style.css = layout and colors, photo-framing.css = which part of a photo shows.
+         The ?v= number at the end makes browsers download a new copy. Raise the number after you edit a CSS or JS file. -->
+    <link rel="stylesheet" href="/assets/style.css?v=10">
+    <link rel="stylesheet" href="/assets/photo-framing.css?v=10">
+    <!-- SCRIPTS: these make the buttons, filters and prices work -->
+    <script defer src="/assets/currency.js?v=8"></script>
+    <script defer src="/assets/catalog-filters.js?v=8"></script>
+    <script defer src="/assets/site.js?v=8"></script>
+  </head>
+  <body>
+    <!-- Link that lets keyboard users jump straight to the page content -->
+    <a class="skip" href="#main">Skip to content</a>
+    <!-- FRAME: the rounded box that holds the whole page -->
+    <div class="frame">
+      <!-- TOP BAR: logo, menu and the USD / PKR buttons -->
+      <header class="topbar">
+        <a class="wordmark" href="/"><img src="/assets/images/mark.svg" alt="" width="33" height="33">Safarnama</a>
+        <!-- Menu for big screens (hidden on phones) -->
+        <nav class="nav-desktop">
+          <a href="/">Home</a>
+          <a href="/packages" aria-current="page">Packages</a>
+          <a href="/blogs">Blogs</a>
+          <a href="/consultancy">Consultancy</a>
+          <a href="/#about">About us</a>
+          <a href="/#faq">FAQ</a>
+        </nav>
+        <!-- USD / PKR buttons. JS/currency.js makes them work -->
+        <div class="currency" data-currency-switch>
+          <button type="button" data-currency="USD" aria-pressed="true">USD</button>
+          <button type="button" data-currency="PKR" aria-pressed="false">PKR</button>
+        </div>
+      </header>
+      <!-- MAIN CONTENT: the part that is different on every page -->
+      <main id="main" tabindex="-1">
+        <div class="section detail">
+          <a class="back" href="/packages?country=Japan">‹ Packages in Japan</a>
+          <!-- Big photo with the trip title -->
+          <div class="detail-hero">
+            <img src="/assets/images/photos/jp2-kiyomizu-cherry-blossoms.jpg"
+              alt="The red pagoda at Kiyomizu-dera framed by spring cherry blossoms">
+            <div>
+              <div class="page-heading">
+                <p class="place">Japan</p>
+                <h1>Kyoto &amp; Nara Temples</h1>
+              </div>
+              <p class="hero-facts">7 days · Self-guided</p>
+            </div>
+          </div>
+          <p class="caption detail-credit">Destination photo by <a href="https://www.pexels.com/photo/kiyomizu-dera-temple-with-cherry-blossoms-in-kyoto-30999823/" title="Pexels License. Resized and compressed web copy. Display crop varies by screen.">Hui Z</a> · Kiyomizu-dera, Kyoto</p>
+          <!-- Links that jump down the page, and the print button -->
+          <div class="detail-rail">
+            <nav>
+              <a href="#route">Route &amp; price</a><a href="#checkpoints">Route checkpoints</a>
+            </nav>
+            <button type="button" class="button outline" data-print-trip hidden>Print itinerary</button>
+          </div>
+
+          <!-- Route map (left) and price box (right) -->
+          <div class="detail-grid" id="route">
+            <!-- Route map -->
+            <figure class="map-shell">
+              <h2>Route map</h2>
+              <img src="/assets/images/route-maps/jp2.png"
+                alt="Osaka Itami Airport (ITM) → Nara → Fushimi Inari → Kinkaku-ji → Arashiyama → Osaka Itami Airport (ITM)"
+                width="1200"
+                height="690"
+                aria-describedby="map-description">
+              <figcaption>
+                <div class="map-details">
+                  <p id="map-description">Solid lines follow mapped roads. Dashed lines show other or unverified connections. Numbers match the <a href="#checkpoints">route checkpoints</a>.</p>
+
+                  <a href="/assets/images/route-maps/jp2.png"
+                    class="text-link"
+                    target="_blank"
+                    rel="noopener">Open full-size map ↗</a>
+                </div>
+                <p class="caption map-attribution">
+                  <a href="https://www.naturalearthdata.com/">Natural Earth</a> ·
+                  <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> ·
+                  <a href="https://routing.openstreetmap.de/about.html">OSRM routing</a> ·
+                  <a href="https://www.openstreetmap.org/fixthemap">Fix the map</a>
+                </p>
+
+              </figcaption>
+            </figure>
+            <!-- PRICE BOX -->
+            <aside class="summary">
+              <h2>Trip summary</h2>
+              <p class="price"><span data-price-amount="1029.00" data-price-subtract="0">&#36;1,029</span></p>
+              <p class="caption">Estimated land cost per person. Flights are excluded.</p>
+              <p><strong>7 days</strong> · Medium budget</p>
+              <p>Self-guided · Relaxed</p>
+              <p>Friends (2–5) · Group travel (6+)</p>
+              <div class="actions">
+                <button type="button" class="like" data-like="JP2" aria-pressed="false">
+                  <span>♡</span> <span>Like</span>
+                </button>
+                <button type="button" data-share="/packages/JP2">Share</button>
+              </div>
+              <a href="/consultancy?package=Kyoto+%26+Nara+Temples&amp;destination=Japan" class="button primary">Plan this trip</a>
+            </aside>
+          </div>
+
+          <!-- TRIP DETAILS -->
+          <div class="trip-body">
+            <!-- Day-by-day plan -->
+            <section class="itinerary" id="checkpoints">
+              <h2 id="itinerary">Route checkpoints</h2>
+              <p>Seven days from Osaka Itami through Nara and three Kyoto areas. Spend the first night near Nara or the arrival side and use one Kyoto base for the rest.</p>
+              <!-- Numbered stops. Each <li> is one stop -->
+              <ol class="stops">
+                <!-- 1. Osaka Itami Airport (ITM) -->
+                <li id="stop-JP2-1">
+                  <span class="stop-number">1</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Day 1</strong></p>
+                    <h3>Osaka Itami Airport (ITM)</h3>
+                    <div class="stop-copy">
+                      <p>Arrive at Osaka Itami and confirm the bus, transfer route or airport ride for the Nara leg.</p>
+                      <p><strong>Day 1</strong>. Arrive at Itami and make the confirmed transfer to your first base. Leave the evening free for an easy meal after check-in.</p>
+                    </div>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-JP2-2">Nara</a></h4>
+                      <p>Take a confirmed airport-to-Nara ground route or connect through Osaka. Drop bags before the Nara Park outing and allow time to reach the Great Buddha Hall at the admission you choose.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Confirm the ground transfer and check any separate Kansai or Tokyo airport connection on the actual dates. Confirm the correct age, group or museum ticket. The Great Buddha Hall is the representative paid visit.</p>
+                    </div>
+                    <p class="caption">Sources · <a href="https://www.osaka-airport.co.jp/en/access/from-airport/bus">Osaka Itami Airport, buses from the airport</a> · <a href="https://www.openstreetmap.org/?mlat=34.785&amp;mlon=135.438#map=12/34.785/135.438">Approximate map point</a></p>
+                  </div>
+                </li>
+                <!-- 2. Nara -->
+                <li id="stop-JP2-2">
+                  <span class="stop-number">2</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Days 1–2</strong></p>
+                    <h3>Nara</h3>
+                    <div class="stop-copy">
+                      <p>Use <strong>day 1</strong> to arrive. On <strong>day 2</strong>, visit the Nara Park area and choose the Great Buddha Hall. Leave the museum as a separate option and follow local rules around deer.</p>
+                      <p><strong>Day 2</strong>. Walk through Nara Park and set aside time for the Great Buddha Hall at Tōdai-ji. Keep the museum optional and respect the posted guidance around deer.</p>
+                    </div>
+                    <p class="stop-facts">
+                      <span>Visit time <strong>Planning allowance of 2–4 hours for the park and Tōdai-ji</strong></span>
+                      <span>Published price <strong><span data-price-amount="4.9708" data-price-cents="true" data-price-prefix="">&#36;4.97</span></strong></span>
+                    </p>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-JP2-3">Fushimi Inari</a></h4>
+                      <p>Take a dated rail service to the Kyoto base and head to Fushimi Inari on <strong>day 3</strong>. Build city-to-city baggage time around the Kyoto stay and choose the Fushimi Inari turnaround before you start climbing.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> The full mountain loop is published. Confirm trail access, rail fare and refreshments for the chosen outing.</p>
+                    </div>
+                    <p class="caption">Individual adult Great Buddha Hall admission. The museum joint pass is priced separately.</p>
+                    <p class="caption">Sources · <a href="https://www.todaiji.or.jp/en/information/haikan/">Tōdai-ji, opening hours and admission</a> · <a href="https://visitnara.jp/venues/A00485/">Additional source</a> · <a href="https://www.openstreetmap.org/?mlat=34.689&amp;mlon=135.84#map=12/34.689/135.84">Approximate map point</a></p>
+                  </div>
+                </li>
+                <!-- 3. Fushimi Inari -->
+                <li id="stop-JP2-3">
+                  <span class="stop-number">3</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Day 3</strong></p>
+                    <h3>Fushimi Inari</h3>
+                    <div class="stop-copy">
+                      <p>Choose a shorter walk through the torii gates if the full loop does not suit the group. Start early and leave the later part of the day free.</p>
+                      <p><strong>Day 3</strong>. Visit Fushimi Inari early and pick a turnaround point before climbing. Leave the rest of the day open for lunch and a short Kyoto neighborhood walk.</p>
+                    </div>
+                    <p class="stop-facts">
+                      <span>Visit time <strong>The visitor guide gives 2–3 hours for the full mountain loop</strong></span>
+                    </p>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-JP2-4">Kinkaku-ji</a></h4>
+                      <p>Use city transport to the northwest Kyoto temple district on <strong>day 4</strong>. Give the next temple a fresh morning and allow time for the ride, the entrance walk and the return bus or taxi pickup.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Recheck special-exhibition admission and quote the bus or taxi fare separately.</p>
+                    </div>
+                    <p class="caption">Sources · <a href="https://www.japan.travel/en/spot/1128/">Japan National Tourism Organization, Fushimi Inari Taisha</a> · <a href="https://www.openstreetmap.org/?mlat=34.968&amp;mlon=135.772#map=12/34.968/135.772">Approximate map point</a></p>
+                  </div>
+                </li>
+                <!-- 4. Kinkaku-ji -->
+                <li id="stop-JP2-4">
+                  <span class="stop-number">4</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Day 4</strong></p>
+                    <h3>Kinkaku-ji</h3>
+                    <div class="stop-copy">
+                      <p>Follow the public route around the Golden Pavilion and pond. Confirm opening hours and return to the same Kyoto hotel.</p>
+                      <p><strong>Day 4</strong>. Follow the visitor path around Kinkaku-ji and its pond. Plan a separate lunch stop and return to the same Kyoto hotel.</p>
+                    </div>
+                    <p class="stop-facts">
+                      <span>Visit time <strong>Planning allowance of 1–2 hours for the visitor route</strong></span>
+                      <span>Published price <strong><span data-price-amount="3.10675" data-price-cents="true" data-price-prefix="">&#36;3.11</span></strong></span>
+                    </p>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-JP2-5">Arashiyama</a></h4>
+                      <p>Use local rail or bus to Arashiyama on <strong>day 5</strong>. Keep the bamboo paths and river visit flexible around crowds, and reserve a second morning for a quieter walk or garden.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Confirm any paid temple, rail outing or gardens separately from the public lanes.</p>
+                    </div>
+                    <p class="caption">General admission for the Kinkaku-ji visitor route. Student prices differ.</p>
+                    <p class="caption">Sources · <a href="https://www.shokoku-ji.jp/en/kinkakuji/access/">Shōkoku-ji, Kinkaku-ji visit information</a> · <a href="https://www.openstreetmap.org/?mlat=35.039&amp;mlon=135.729#map=12/35.039/135.729">Approximate map point</a></p>
+                  </div>
+                </li>
+                <!-- 5. Arashiyama -->
+                <li id="stop-JP2-5">
+                  <span class="stop-number">5</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Days 5–6</strong></p>
+                    <h3>Arashiyama</h3>
+                    <div class="stop-copy">
+                      <p>See the bamboo grove and river on <strong>day 5</strong>. Keep <strong>day 6</strong> for a garden, a slower second walk or a move closer to Itami before an early departure.</p>
+                      <p><strong>Day 5</strong>. Pair Arashiyama’s bamboo paths with the river, leaving time for crowds and the train back. Choose a single nearby place for lunch.</p>
+                      <p><strong>Day 6</strong>. Try a garden or a quieter second walk in Arashiyama. Keep the latter part of the day available to reposition for an early Itami departure.</p>
+                    </div>
+                    <p class="stop-facts">
+                      <span>Visit time <strong>Planning allowance of 2–3 hours for the grove and riverside</strong></span>
+                    </p>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-JP2-6">Osaka Itami Airport (ITM)</a></h4>
+                      <p>Use the confirmed Kyoto-side rail or airport bus connection to Osaka Itami. Leave room for station walks and luggage, especially when the confirmed itinerary has more than one change.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Check that the last ride reaches the departure terminal on your ticket. Allow time for check-in after any station, road or pier connection.</p>
+                    </div>
+                    <p class="caption">Sources · <a href="https://www.japan.travel/en/spot/1141/">Japan National Tourism Organization, Arashiyama Bamboo Grove</a> · <a href="https://www.openstreetmap.org/?mlat=35.017&amp;mlon=135.672#map=12/35.017/135.672">Approximate map point</a></p>
+                  </div>
+                </li>
+                <!-- 6. Osaka Itami Airport (ITM) -->
+                <li id="stop-JP2-6">
+                  <span class="stop-number">6</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Day 7</strong></p>
+                    <h3>Osaka Itami Airport (ITM)</h3>
+                    <div class="stop-copy">
+                      <p>Leave enough time for the Itami transfer, check-in and any later connection.</p>
+                      <p><strong>Day 7</strong>. Set out for Itami with enough time for changes, luggage and terminal check-in. Keep any final errands close to the hotel.</p>
+                    </div>
+                    <p class="stop-confirmation"><strong>What to confirm</strong> Recheck your departure terminal and carrier’s check-in time. Keep the pickup address and transport booking handy if the return is delayed.</p>
+                    <p class="caption">Sources · <a href="https://www.osaka-airport.co.jp/en/access/from-airport/bus">Osaka Itami Airport, buses from the airport</a> · <a href="https://www.openstreetmap.org/?mlat=34.785&amp;mlon=135.438#map=12/34.785/135.438">Approximate map point</a></p>
+                  </div>
+                </li>
+              </ol>
+              <!-- Note about the travel budget -->
+              <aside class="notice travel-budget">
+                <h3>Budget for your trip</h3>
+                <p>Your estimated land cost is <strong><span data-price-amount="1029.00" data-price-subtract="0">&#36;1,029</span> per person</strong>. Prices vary by date, group size and the options you choose.</p>
+                <p>Allow for six nights, airport transfers, local rail or buses, meals and temple admissions. Extra gardens and scenic rail outings have separate tickets.</p>
+              </aside>
+            </section>
+
+          </div>
+        </div>
+      </main>
+      <!-- FOOTER -->
+      <footer class="site-footer">
+        <a class="wordmark" href="/">Safarnama</a>
+        <p>Travel planning and stories from the road.</p>
+        <div><a href="/#about">About us</a> <a href="/#faq">FAQ</a></div>
+      </footer>
+    </div>
+    <!-- Menu for phones (stuck to the bottom of the screen) -->
+    <nav class="nav-mobile">
+      <a href="/">Home</a>
+      <a href="/packages" aria-current="page">Packages</a>
+      <a href="/blogs">Blogs</a>
+      <a href="/consultancy">Consult</a>
+      <details><summary>More</summary><div><a href="/#about">About us</a><a href="/#faq">FAQ</a></div></details>
+    </nav>
+    <!-- Small pop-up message box used by the scripts -->
+    <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>

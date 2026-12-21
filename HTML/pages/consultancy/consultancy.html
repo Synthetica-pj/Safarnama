@@ -8,14 +8,14 @@
     <title>Consultancy · Safarnama</title>
     <link rel="icon" href="/assets/images/mark.svg" type="image/svg+xml">
     <!-- STYLES: style.css = layout and colors, photo-framing.css = which part of a photo shows.
-         The ?v=7 at the end makes browsers download a new copy. Raise the number after you edit a CSS or JS file. -->
-    <link rel="stylesheet" href="/assets/style.css?v=7">
-    <link rel="stylesheet" href="/assets/photo-framing.css?v=9">
+         The ?v= number at the end makes browsers download a new copy. Raise the number after you edit a CSS or JS file. -->
+    <link rel="stylesheet" href="/assets/style.css?v=10">
+    <link rel="stylesheet" href="/assets/photo-framing.css?v=10">
     <!-- SCRIPTS: these make the buttons, filters and prices work -->
-    <script defer src="/assets/currency.js?v=7"></script>
-    <script defer src="/assets/catalog-filters.js?v=7"></script>
-    <script defer src="/assets/site.js?v=7"></script>
-    <script defer src="/assets/consultancy.js?v=7"></script>
+    <script defer src="/assets/currency.js?v=8"></script>
+    <script defer src="/assets/catalog-filters.js?v=8"></script>
+    <script defer src="/assets/site.js?v=8"></script>
+    <script defer src="/assets/consultancy.js?v=8"></script>
   </head>
   <body>
     <!-- Link that lets keyboard users jump straight to the page content -->
@@ -55,10 +55,8 @@
                 <figcaption>Illustration from <a href="https://stockcake.com/i/mountain-hiking-adventure_1180313_515628" title="Public domain. Original image, displayed uncropped.">StockCake</a></figcaption>
               </figure>
             </div>
-            <!-- FORM: the visitor fills it in and the Python server saves it -->
+            <!-- FORM: the script turns it into an email draft -->
             <form class="stack form-box consult-form"
-              action="/consultancy"
-              method="post"
               id="consult-form"
               data-default-currency
               data-recipient="muhammadbilal9109@gmail.com"

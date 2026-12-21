@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+      content="Compare travel packages, plan an itinerary and discover new destinations with Safarnama.">
+    <meta name="destination" content="Egypt">
+    <title>White Desert, Siwa &amp; Oases · Safarnama</title>
+    <link rel="icon" href="/assets/images/mark.svg" type="image/svg+xml">
+    <!-- STYLES: style.css = layout and colors, photo-framing.css = which part of a photo shows.
+         The ?v= number at the end makes browsers download a new copy. Raise the number after you edit a CSS or JS file. -->
+    <link rel="stylesheet" href="/assets/style.css?v=10">
+    <link rel="stylesheet" href="/assets/photo-framing.css?v=10">
+    <!-- SCRIPTS: these make the buttons, filters and prices work -->
+    <script defer src="/assets/currency.js?v=8"></script>
+    <script defer src="/assets/catalog-filters.js?v=8"></script>
+    <script defer src="/assets/site.js?v=8"></script>
+  </head>
+  <body>
+    <!-- Link that lets keyboard users jump straight to the page content -->
+    <a class="skip" href="#main">Skip to content</a>
+    <!-- FRAME: the rounded box that holds the whole page -->
+    <div class="frame">
+      <!-- TOP BAR: logo, menu and the USD / PKR buttons -->
+      <header class="topbar">
+        <a class="wordmark" href="/"><img src="/assets/images/mark.svg" alt="" width="33" height="33">Safarnama</a>
+        <!-- Menu for big screens (hidden on phones) -->
+        <nav class="nav-desktop">
+          <a href="/">Home</a>
+          <a href="/packages" aria-current="page">Packages</a>
+          <a href="/blogs">Blogs</a>
+          <a href="/consultancy">Consultancy</a>
+          <a href="/#about">About us</a>
+          <a href="/#faq">FAQ</a>
+        </nav>
+        <!-- USD / PKR buttons. JS/currency.js makes them work -->
+        <div class="currency" data-currency-switch>
+          <button type="button" data-currency="USD" aria-pressed="true">USD</button>
+          <button type="button" data-currency="PKR" aria-pressed="false">PKR</button>
+        </div>
+      </header>
+      <!-- MAIN CONTENT: the part that is different on every page -->
+      <main id="main" tabindex="-1">
+        <div class="section detail">
+          <a class="back" href="/packages?country=Egypt">‹ Packages in Egypt</a>
+          <!-- Big photo with the trip title -->
+          <div class="detail-hero">
+            <img src="/assets/images/photos/eg5.jpg"
+              alt="Chalk rock formations in Egypt’s White Desert">
+            <div>
+              <div class="page-heading">
+                <p class="place">Egypt</p>
+                <h1>White Desert, Siwa &amp; Oases</h1>
+              </div>
+              <p class="hero-facts">15 days · Guided</p>
+            </div>
+          </div>
+          <p class="caption detail-credit">Destination photo by <a href="https://commons.wikimedia.org/wiki/File:White_Desert%2C_Rock_formations_in_desert_landscape%2C_Egypt.jpg" title="CC BY 4.0. Resized and compressed web copy. Display crop varies by screen.">Vyacheslav Argenberg</a> · White Desert, Egypt</p>
+          <!-- Links that jump down the page, and the print button -->
+          <div class="detail-rail">
+            <nav>
+              <a href="#route">Route &amp; price</a><a href="#checkpoints">Route checkpoints</a>
+            </nav>
+            <button type="button" class="button outline" data-print-trip hidden>Print itinerary</button>
+          </div>
+
+          <!-- Route map (left) and price box (right) -->
+          <div class="detail-grid" id="route">
+            <!-- Route map -->
+            <figure class="map-shell">
+              <h2>Route map</h2>
+              <img src="/assets/images/route-maps/eg5.png"
+                alt="Sphinx International Airport (SPX) → Bahariya → White Desert → Siwa → Alexandria → Sphinx International Airport (SPX)"
+                width="1200"
+                height="690"
+                aria-describedby="map-description">
+              <figcaption>
+                <div class="map-details">
+                  <p id="map-description">Solid lines follow mapped roads. Dashed lines show other or unverified connections. Numbers match the <a href="#checkpoints">route checkpoints</a>.</p>
+
+                  <a href="/assets/images/route-maps/eg5.png"
+                    class="text-link"
+                    target="_blank"
+                    rel="noopener">Open full-size map ↗</a>
+                </div>
+                <p class="caption map-attribution">
+                  <a href="https://www.naturalearthdata.com/">Natural Earth</a> ·
+                  <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> ·
+                  <a href="https://routing.openstreetmap.de/about.html">OSRM routing</a> ·
+                  <a href="https://www.openstreetmap.org/fixthemap">Fix the map</a>
+                </p>
+
+              </figcaption>
+            </figure>
+            <!-- PRICE BOX -->
+            <aside class="summary">
+              <h2>Trip summary</h2>
+              <p class="price"><span data-price-amount="1260.00" data-price-subtract="0">&#36;1,260</span></p>
+              <p class="caption">Estimated land cost per person. Flights are excluded.</p>
+              <dl class="guide-breakdown">
+                <div><dt>Base land estimate</dt><dd><span data-price-amount="1050.00" data-price-subtract="0">&#36;1,050</span></dd></div>
+                <div><dt>Guide allowance</dt><dd><span data-price-amount="1260.00" data-price-subtract="1050.00">&#36;210</span></dd></div>
+              </dl>
+              <p><strong>15 days</strong> · High budget</p>
+              <p>Guided · Adventurous / Moderate</p>
+              <p>Friends (2–5) · Group travel (6+)</p>
+              <div class="actions">
+                <button type="button" class="like" data-like="EG5" aria-pressed="false">
+                  <span>♡</span> <span>Like</span>
+                </button>
+                <button type="button" data-share="/packages/EG5">Share</button>
+              </div>
+              <a href="/consultancy?package=White+Desert%2C+Siwa+%26+Oases&amp;destination=Egypt" class="button primary">Plan this trip</a>
+            </aside>
+          </div>
+
+          <!-- TRIP DETAILS -->
+          <div class="trip-body">
+            <!-- Day-by-day plan -->
+            <section class="itinerary" id="checkpoints">
+              <h2 id="itinerary">Route checkpoints</h2>
+              <p>Make Bahariya and Siwa separate stays and leave time for the long desert crossings. Plan the Alexandria visit before the Sphinx Airport return.</p>
+              <!-- Numbered stops. Each <li> is one stop -->
+              <ol class="stops">
+                <!-- 1. Sphinx International Airport (SPX) -->
+                <li id="stop-EG5-1">
+                  <span class="stop-number">1</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Day 1</strong></p>
+                    <h3>Sphinx International Airport (SPX)</h3>
+                    <div class="stop-copy">
+                      <p><strong>Day 1</strong>. Arrive through Sphinx and settle on the appropriate side of the city. Confirm vehicles, water and overnight stops with your operator.</p>
+                    </div>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-EG5-2">Bahariya</a></h4>
+                      <p>Leave the Sphinx side of Cairo for Bahariya with the operator. Keep arrival for check-in and a briefing before the desert outing.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Confirm the vehicle, overnight facilities, supplies and the latest route information.</p>
+                    </div>
+                    <p class="caption"><a href="https://www.openstreetmap.org/?mlat=30.11&amp;mlon=30.895#map=12/30.11/30.895">Map location</a></p>
+                  </div>
+                </li>
+                <!-- 2. Bahariya -->
+                <li id="stop-EG5-2">
+                  <span class="stop-number">2</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Days 2–4</strong></p>
+                    <h3>Bahariya</h3>
+                    <div class="stop-copy">
+                      <p>Use Bawiti as the planning base. Confirm your guide, desert departure and resupply before leaving the oasis.</p>
+                      <p><strong>Day 2</strong>. Drive toward Bahariya and leave the rest of the day for settling in. Ask about nearby public areas that suit a short walk.</p>
+                      <p><strong>Day 3</strong>. Take a Bahariya oasis outing and give the local landscape time. Keep a separate supplies and lunch stop before returning.</p>
+                      <p><strong>Day 4</strong>. Keep a Bahariya reserve for road and weather changes. Confirm the permitted White Desert access and camping arrangements.</p>
+                    </div>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-EG5-3">White Desert</a></h4>
+                      <p>Travel into the White Desert on the permitted approach. Stop at designated viewpoints and keep changes within the operator’s plan.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Verify site access, overnight arrangements, water and which local fees are included.</p>
+                    </div>
+                    <p class="caption"><a href="https://www.openstreetmap.org/?mlat=28.351&amp;mlon=28.863#map=12/28.351/28.863">Map location</a></p>
+                  </div>
+                </li>
+                <!-- 3. White Desert -->
+                <li id="stop-EG5-3">
+                  <span class="stop-number">3</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Days 5–6</strong></p>
+                    <h3>White Desert</h3>
+                    <div class="stop-copy">
+                      <p>Use a permitted desert outing with an operator. Confirm whether nights are camped or in town and what water and meals are covered.</p>
+                      <p><strong>Day 5</strong>. Enter the approved White Desert route with the operator and stop at designated viewpoints. Check the facilities and supplies before settling.</p>
+                      <p><strong>Day 6</strong>. Explore additional formations from the permitted route if conditions allow. Give the afternoon to rest or a short second outing.</p>
+                    </div>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-EG5-4">Siwa</a></h4>
+                      <p>Use the agreed exit from the desert and allow time for the longer approach to Siwa. Keep the first oasis outing for after check-in.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Confirm fuel and food stops, the intermediate overnight if needed, and where the driver can reach your lodging.</p>
+                    </div>
+                    <p class="caption"><a href="https://www.openstreetmap.org/?mlat=27.271&amp;mlon=28.217#map=12/27.271/28.217">Map location</a></p>
+                  </div>
+                </li>
+                <!-- 4. Siwa -->
+                <li id="stop-EG5-4">
+                  <span class="stop-number">4</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Days 7–11</strong></p>
+                    <h3>Siwa</h3>
+                    <div class="stop-copy">
+                      <p>Choose one oasis and one heritage outing. Check the long westbound and coastal connections before setting out.</p>
+                      <p><strong>Day 7</strong>. Start the desert exit and confirm the long approach toward Siwa. Use an intermediate stay if required by the route.</p>
+                      <p><strong>Day 8</strong>. Continue to Siwa and settle near your planned visits. Keep the evening close to your lodging after the road.</p>
+                      <p><strong>Day 9</strong>. Choose a public heritage visit in Siwa and use the cooler part of the day for walking. Add a long lunch break.</p>
+                      <p><strong>Day 10</strong>. Give the oasis a second accessible outing or use it as a rest day. Confirm the onward vehicle and daylight departure.</p>
+                      <p><strong>Day 11</strong>. Reserve time for weather or a missed Siwa visit. Prepare for the longer road journey toward Alexandria.</p>
+                    </div>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-EG5-5">Alexandria</a></h4>
+                      <p>Give the Siwa–Alexandria road leg its own day. Stay close to the waterfront or your planned transport, then visit the shore separately.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Check driver handoffs, hotel access and any changes to the arrival time.</p>
+                    </div>
+                    <p class="caption"><a href="https://www.openstreetmap.org/?mlat=29.203&amp;mlon=25.52#map=12/29.203/25.52">Map location</a></p>
+                  </div>
+                </li>
+                <!-- 5. Alexandria -->
+                <li id="stop-EG5-5">
+                  <span class="stop-number">5</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Days 12–13</strong></p>
+                    <h3>Alexandria</h3>
+                    <div class="stop-copy">
+                      <p>Leave time for a short coastal stop and arrange the final transfer back to the Sphinx gateway.</p>
+                      <p><strong>Day 12</strong>. Travel toward Alexandria and check in when the road allows. Keep the evening meal near your hotel.</p>
+                      <p><strong>Day 13</strong>. Take an Alexandria waterfront walk and a separate lunch. Choose one nearby heritage stop if time and access permit.</p>
+                    </div>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-EG5-6">Sphinx International Airport (SPX)</a></h4>
+                      <p>Use the verified road return toward the Sphinx gateway. Stay near your terminal route before the last morning.</p>
+                      <p><strong>Day 14</strong>. Use the verified road transfer back toward the Sphinx gateway. Stay near the terminal route and keep dinner easy.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Confirm the actual airport, driver and hotel-to-terminal timing.</p>
+                    </div>
+                    <p class="caption"><a href="https://www.openstreetmap.org/?mlat=31.2&amp;mlon=29.918#map=12/31.2/29.918">Map location</a></p>
+                  </div>
+                </li>
+                <!-- 6. Sphinx International Airport (SPX) -->
+                <li id="stop-EG5-6">
+                  <span class="stop-number">6</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Day 15</strong></p>
+                    <h3>Sphinx International Airport (SPX)</h3>
+                    <div class="stop-copy">
+                      <p><strong>Day 15</strong>. Leave for Sphinx with a full road and terminal buffer. Keep the final morning available if the previous drive was delayed.</p>
+                    </div>
+                    <p class="stop-confirmation"><strong>What to confirm</strong> Recheck your departure terminal and carrier’s check-in time. Keep the pickup address and transport booking handy if the return is delayed.</p>
+                    <p class="caption"><a href="https://www.openstreetmap.org/?mlat=30.11&amp;mlon=30.895#map=12/30.11/30.895">Map location</a></p>
+                  </div>
+                </li>
+              </ol>
+              <!-- Note about the travel budget -->
+              <aside class="notice travel-budget">
+                <h3>Budget for your trip</h3>
+                <p>Your estimated land cost is <strong><span data-price-amount="1260.00" data-price-subtract="0">&#36;1,260</span> per person</strong>. Prices vary by date, group size and the options you choose.</p>
+                <p>Budget for your desert operator, the vehicle, overnight stays, meals and site access. Ask your operator which local guiding, permits and access fees their price covers.</p>
+              </aside>
+            </section>
+
+          </div>
+        </div>
+      </main>
+      <!-- FOOTER -->
+      <footer class="site-footer">
+        <a class="wordmark" href="/">Safarnama</a>
+        <p>Travel planning and stories from the road.</p>
+        <div><a href="/#about">About us</a> <a href="/#faq">FAQ</a></div>
+      </footer>
+    </div>
+    <!-- Menu for phones (stuck to the bottom of the screen) -->
+    <nav class="nav-mobile">
+      <a href="/">Home</a>
+      <a href="/packages" aria-current="page">Packages</a>
+      <a href="/blogs">Blogs</a>
+      <a href="/consultancy">Consult</a>
+      <details><summary>More</summary><div><a href="/#about">About us</a><a href="/#faq">FAQ</a></div></details>
+    </nav>
+    <!-- Small pop-up message box used by the scripts -->
+    <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>

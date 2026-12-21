@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+      content="Compare travel packages, plan an itinerary and discover new destinations with Safarnama.">
+    <meta name="destination" content="Pakistan">
+    <title>Skardu &amp; Deosai Adventure · Safarnama</title>
+    <link rel="icon" href="/assets/images/mark.svg" type="image/svg+xml">
+    <!-- STYLES: style.css = layout and colors, photo-framing.css = which part of a photo shows.
+         The ?v= number at the end makes browsers download a new copy. Raise the number after you edit a CSS or JS file. -->
+    <link rel="stylesheet" href="/assets/style.css?v=10">
+    <link rel="stylesheet" href="/assets/photo-framing.css?v=10">
+    <!-- SCRIPTS: these make the buttons, filters and prices work -->
+    <script defer src="/assets/currency.js?v=8"></script>
+    <script defer src="/assets/catalog-filters.js?v=8"></script>
+    <script defer src="/assets/site.js?v=8"></script>
+  </head>
+  <body>
+    <!-- Link that lets keyboard users jump straight to the page content -->
+    <a class="skip" href="#main">Skip to content</a>
+    <!-- FRAME: the rounded box that holds the whole page -->
+    <div class="frame">
+      <!-- TOP BAR: logo, menu and the USD / PKR buttons -->
+      <header class="topbar">
+        <a class="wordmark" href="/"><img src="/assets/images/mark.svg" alt="" width="33" height="33">Safarnama</a>
+        <!-- Menu for big screens (hidden on phones) -->
+        <nav class="nav-desktop">
+          <a href="/">Home</a>
+          <a href="/packages" aria-current="page">Packages</a>
+          <a href="/blogs">Blogs</a>
+          <a href="/consultancy">Consultancy</a>
+          <a href="/#about">About us</a>
+          <a href="/#faq">FAQ</a>
+        </nav>
+        <!-- USD / PKR buttons. JS/currency.js makes them work -->
+        <div class="currency" data-currency-switch>
+          <button type="button" data-currency="USD" aria-pressed="true">USD</button>
+          <button type="button" data-currency="PKR" aria-pressed="false">PKR</button>
+        </div>
+      </header>
+      <!-- MAIN CONTENT: the part that is different on every page -->
+      <main id="main" tabindex="-1">
+        <div class="section detail">
+          <a class="back" href="/packages?country=Pakistan">‹ Packages in Pakistan</a>
+          <!-- Big photo with the trip title -->
+          <div class="detail-hero">
+            <img src="/assets/images/photos/pk3.jpg"
+              alt="Green meadows in Deosai National Park with mountain slopes behind them">
+            <div>
+              <div class="page-heading">
+                <p class="place">Pakistan</p>
+                <h1>Skardu &amp; Deosai Adventure</h1>
+              </div>
+              <p class="hero-facts">10 days · Guided</p>
+            </div>
+          </div>
+          <p class="caption detail-credit">Destination photo by <a href="https://commons.wikimedia.org/wiki/File:Green_Deosai_Plains.jpg" title="CC BY-SA 4.0. Resized and compressed web copy. Display crop varies by screen.">Moiz Ismaili</a> · Deosai National Park</p>
+          <!-- Links that jump down the page, and the print button -->
+          <div class="detail-rail">
+            <nav>
+              <a href="#route">Route &amp; price</a><a href="#checkpoints">Route checkpoints</a>
+            </nav>
+            <button type="button" class="button outline" data-print-trip hidden>Print itinerary</button>
+          </div>
+
+          <!-- Route map (left) and price box (right) -->
+          <div class="detail-grid" id="route">
+            <!-- Route map -->
+            <figure class="map-shell">
+              <h2>Route map</h2>
+              <img src="/assets/images/route-maps/pk3.png"
+                alt="Skardu Airport (KDU) → Skardu → Shangrila Lake → Deosai Plains → Shigar Fort → Skardu Airport (KDU)"
+                width="1200"
+                height="690"
+                aria-describedby="map-description">
+              <figcaption>
+                <div class="map-details">
+                  <p id="map-description">Solid lines follow mapped roads. Dashed lines show other or unverified connections. Numbers match the <a href="#checkpoints">route checkpoints</a>.</p>
+
+                  <a href="/assets/images/route-maps/pk3.png"
+                    class="text-link"
+                    target="_blank"
+                    rel="noopener">Open full-size map ↗</a>
+                </div>
+                <p class="caption map-attribution">
+                  <a href="https://www.naturalearthdata.com/">Natural Earth</a> ·
+                  <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> ·
+                  <a href="https://routing.openstreetmap.de/about.html">OSRM routing</a> ·
+                  <a href="https://www.openstreetmap.org/fixthemap">Fix the map</a>
+                </p>
+
+              </figcaption>
+            </figure>
+            <!-- PRICE BOX -->
+            <aside class="summary">
+              <h2>Trip summary</h2>
+              <p class="price"><span data-price-amount="910.00" data-price-subtract="0">&#36;910</span></p>
+              <p class="caption">Estimated land cost per person. Flights are excluded.</p>
+              <dl class="guide-breakdown">
+                <div><dt>Base land estimate</dt><dd><span data-price-amount="770.00" data-price-subtract="0">&#36;770</span></dd></div>
+                <div><dt>Guide allowance</dt><dd><span data-price-amount="910.00" data-price-subtract="770.00">&#36;140</span></dd></div>
+              </dl>
+              <p><strong>10 days</strong> · High budget</p>
+              <p>Guided · Adventurous</p>
+              <p>Friends (2–5) · Group travel (6+)</p>
+              <div class="actions">
+                <button type="button" class="like" data-like="PK3" aria-pressed="false">
+                  <span>♡</span> <span>Like</span>
+                </button>
+                <button type="button" data-share="/packages/PK3">Share</button>
+              </div>
+              <a href="/consultancy?package=Skardu+%26+Deosai+Adventure&amp;destination=Pakistan" class="button primary">Plan this trip</a>
+            </aside>
+          </div>
+
+          <!-- TRIP DETAILS -->
+          <div class="trip-body">
+            <!-- Day-by-day plan -->
+            <section class="itinerary" id="checkpoints">
+              <h2 id="itinerary">Route checkpoints</h2>
+              <p>Use Skardu as your base for Lower Kachura and a seasonal Deosai visit. Spend two days around Shigar and return to Skardu for the final night. <strong>Days 3</strong>, 5 and 7 offer room to adapt to weather and access.</p>
+              <!-- Numbered stops. Each <li> is one stop -->
+              <ol class="stops">
+                <!-- 1. Skardu Airport (KDU) -->
+                <li id="stop-PK3-1">
+                  <span class="stop-number">1</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Day 1</strong></p>
+                    <h3>Skardu Airport (KDU)</h3>
+                    <div class="stop-copy">
+                      <p>Meet the operator after baggage claim and check in at your Skardu hotel. Have a meal, take a short walk nearby if there is daylight and confirm the first pickup with your host.</p>
+                    </div>
+                    <p class="stop-facts">
+                      <span>Visit time <strong>Arrival and a light first afternoon</strong></span>
+                    </p>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-PK3-2">Skardu</a></h4>
+                      <p>Take the booked road transfer into Skardu and use that hotel as your base for the first outings. Set aside travel time even if your hotel looks close on the map.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Share your arrival details and agree on a meeting point. Confirm whether the operator can move the hotel and road bookings if arrival changes.</p>
+                    </div>
+                    <p class="caption">Sources · <a href="https://paa.gov.pk/">Pakistan Airports Authority</a> · <a href="https://www.openstreetmap.org/?mlat=35.335&amp;mlon=75.536#map=12/35.335/75.536">Approximate map point</a></p>
+                  </div>
+                </li>
+                <!-- 2. Skardu -->
+                <li id="stop-PK3-2">
+                  <span class="stop-number">2</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Days 2–3</strong></p>
+                    <h3>Skardu</h3>
+                    <div class="stop-copy">
+                      <p><strong>Day 2</strong>. Take an easy town walk and check the layers, water storage and day gear you’ll need for Deosai. Keep the evening close to the hotel.</p>
+                      <p><strong>Day 3</strong>. Visit a nearby viewpoint in clear weather or keep the day for arrival delays. Pick up snacks and water for the next road outings.</p>
+                    </div>
+                    <p class="stop-facts">
+                      <span>Visit time <strong>2–3 hours for a light half-day outing</strong></span>
+                    </p>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-PK3-3">Shangrila Lake</a></h4>
+                      <p>Make Lower Kachura a day trip on <strong>day 4</strong>. Use Skardu as your return point and keep the ride and walk separate so the group can spend the time it wants by the water.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Check resort day access at Lower Kachura, the visitor entrance and whether a shore visit and boat ride are priced separately. Agree on the driver’s waiting and return times.</p>
+                    </div>
+                    <p class="caption">Sources · <a href="https://www.visitgilgitbaltistan.gov.pk/public/index.php/district/id/3">Gilgit-Baltistan Tourism Department, Skardu district</a> · <a href="https://www.openstreetmap.org/?mlat=35.298&amp;mlon=75.635#map=12/35.298/75.635">Approximate map point</a></p>
+                  </div>
+                </li>
+                <!-- 3. Shangrila Lake -->
+                <li id="stop-PK3-3">
+                  <span class="stop-number">3</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Days 4–5</strong></p>
+                    <h3>Shangrila Lake</h3>
+                    <div class="stop-copy">
+                      <p><strong>Day 4</strong>. Confirm the day-visitor gate and spend time on the open part of the Lower Kachura shore. Leave room for photos or a meal before your driver takes you back to Skardu.</p>
+                      <p><strong>Day 5</strong>. Choose another accessible lake outing with your driver or rest at the hotel. Confirm the Deosai approach before committing to the next morning.</p>
+                    </div>
+                    <p class="stop-facts">
+                      <span>Visit time <strong>1–2 hours at Lower Kachura, plus transfer time</strong></span>
+                    </p>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-PK3-4">Deosai Plains</a></h4>
+                      <p>Return to your Skardu hotel after the lake visit. Leave from Skardu in a suitable 4×4 on <strong>day 6</strong> for Deosai, with <strong>day 7</strong> held in reserve. Treat the park as a day trip and arrange the return to your Skardu-area lodging before setting off.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Ask your driver which approach is open, where entry fees are collected and whether fuel, waiting and a packed lunch are included. Agree on a turnaround time and a lower-valley outing if both park days are unavailable.</p>
+                    </div>
+                    <p class="caption">Sources · <a href="https://e-tourism.visitgilgitbaltistan.gov.pk/tourist-destinations/kachura-lake-shangrila-lake">Gilgit-Baltistan Tourism Department, Lower Kachura Lake</a> · <a href="https://shangrilaresorts.com.pk/contact/">Additional source</a> · <a href="https://www.openstreetmap.org/?mlat=35.426&amp;mlon=75.455#map=12/35.426/75.455">Approximate map point</a></p>
+                  </div>
+                </li>
+                <!-- 4. Deosai Plains -->
+                <li id="stop-PK3-4">
+                  <span class="stop-number">4</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Days 6–7</strong></p>
+                    <h3>Deosai Plains</h3>
+                    <div class="stop-copy">
+                      <p><strong>Day 6</strong>. Take a suitable vehicle and use the open Deosai approach with your guide. Choose short daylight stops near the vehicle, then return to your base at a lower elevation.</p>
+                      <p><strong>Day 7</strong>. Use the reserve day if access delayed the plains visit. If both days are closed, choose a lower-valley outing with a dependable return and keep your Shigar plans.</p>
+                    </div>
+                    <p class="stop-facts">
+                      <span>Visit time <strong>2–4 hours at open viewpoints, plus the road journey</strong></span>
+                    </p>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-PK3-5">Shigar Fort</a></h4>
+                      <p>Return to your Skardu-area base after the plains. On <strong>day 8</strong>, drive into Shigar, drop your bags at your lodging if you are staying there, and spend the rest of the day at the fort and in the lanes nearby. Keep lunch close to the fort so the group can split up if it wants.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Check the fort’s public tour arrangements before leaving Skardu. Confirm which areas your ticket covers, where the driver can wait and whether any members of your group need a shorter route from the drop-off.</p>
+                    </div>
+                    <p class="caption">Sources · <a href="https://e-tourism.visitgilgitbaltistan.gov.pk/tourist-destinations/deosai">Gilgit-Baltistan Tourism Department, Deosai</a> · <a href="https://www.openstreetmap.org/?mlat=35.001&amp;mlon=75.478#map=12/35.001/75.478">Approximate map point</a></p>
+                  </div>
+                </li>
+                <!-- 5. Shigar Fort -->
+                <li id="stop-PK3-5">
+                  <span class="stop-number">5</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Days 8–9</strong></p>
+                    <h3>Shigar Fort</h3>
+                    <div class="stop-copy">
+                      <p><strong>Day 8</strong>. Drive from Skardu to Shigar. Visit the fort’s public or guided areas if open, with time for lunch nearby.</p>
+                      <p><strong>Day 9</strong>. Take a slower Shigar Valley outing and allow time for photos. Return to your Skardu hotel for the last night and confirm the terminal pickup before settling in.</p>
+                    </div>
+                    <p class="stop-facts">
+                      <span>Visit time <strong>1–2 hours at the fort, with separate valley time</strong></span>
+                    </p>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-PK3-6">Skardu Airport (KDU)</a></h4>
+                      <p>Return from Shigar to Skardu on <strong>day 9</strong>. Arrange the <strong>day 10</strong> airport ride from the hotel rather than trying to cover the whole route from Shigar before check-in.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Confirm the fort tour timetable and any meal or entry fees. Verify the last-night hotel booking, group luggage space and the next morning’s airport pickup.</p>
+                    </div>
+                    <p class="caption">Sources · <a href="https://e-tourism.visitgilgitbaltistan.gov.pk/tourist-destinations/shigar-fort">Gilgit-Baltistan Tourism Department, Shigar Fort</a> · <a href="https://www.openstreetmap.org/?mlat=35.428&amp;mlon=75.738#map=12/35.428/75.738">Approximate map point</a></p>
+                  </div>
+                </li>
+                <!-- 6. Skardu Airport (KDU) -->
+                <li id="stop-PK3-6">
+                  <span class="stop-number">6</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Day 10</strong></p>
+                    <h3>Skardu Airport (KDU)</h3>
+                    <div class="stop-copy">
+                      <p>Have breakfast and check out with your bags ready for the booked ride. Allow a buffer at the terminal. The Skardu base gives you a place to wait or revise arrangements if departure shifts.</p>
+                    </div>
+                    <p class="stop-facts">
+                      <span>Visit time <strong>Terminal transfer and airline check-in</strong></span>
+                    </p>
+                    <p class="stop-confirmation"><strong>What to confirm</strong> Check your departure status and the hotel’s extra-night terms. Ask the operator what road alternatives are practical for your dates if regional services change.</p>
+                    <p class="caption">Sources · <a href="https://paa.gov.pk/">Pakistan Airports Authority</a> · <a href="https://www.openstreetmap.org/?mlat=35.335&amp;mlon=75.536#map=12/35.335/75.536">Approximate map point</a></p>
+                  </div>
+                </li>
+              </ol>
+              <!-- Note about the travel budget -->
+              <aside class="notice travel-budget">
+                <h3>Budget for your trip</h3>
+                <p>Your estimated land cost is <strong><span data-price-amount="910.00" data-price-subtract="0">&#36;910</span> per person</strong>. Prices vary by date, group size and the options you choose.</p>
+                <p>Plan for nine nights, meals, regular road transport, a Deosai 4×4, guide time and park and fort admissions. Ask whether the vehicle rate includes fuel and waiting time. Resort day entry, boating and room upgrades can add to your total.</p>
+              </aside>
+            </section>
+
+          </div>
+        </div>
+      </main>
+      <!-- FOOTER -->
+      <footer class="site-footer">
+        <a class="wordmark" href="/">Safarnama</a>
+        <p>Travel planning and stories from the road.</p>
+        <div><a href="/#about">About us</a> <a href="/#faq">FAQ</a></div>
+      </footer>
+    </div>
+    <!-- Menu for phones (stuck to the bottom of the screen) -->
+    <nav class="nav-mobile">
+      <a href="/">Home</a>
+      <a href="/packages" aria-current="page">Packages</a>
+      <a href="/blogs">Blogs</a>
+      <a href="/consultancy">Consult</a>
+      <details><summary>More</summary><div><a href="/#about">About us</a><a href="/#faq">FAQ</a></div></details>
+    </nav>
+    <!-- Small pop-up message box used by the scripts -->
+    <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>

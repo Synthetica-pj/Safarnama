@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+      content="Compare travel packages, plan an itinerary and discover new destinations with Safarnama.">
+    <meta name="destination" content="Mongolia">
+    <title>Khuvsgul Lake &amp; Reindeer People · Safarnama</title>
+    <link rel="icon" href="/assets/images/mark.svg" type="image/svg+xml">
+    <!-- STYLES: style.css = layout and colors, photo-framing.css = which part of a photo shows.
+         The ?v= number at the end makes browsers download a new copy. Raise the number after you edit a CSS or JS file. -->
+    <link rel="stylesheet" href="/assets/style.css?v=10">
+    <link rel="stylesheet" href="/assets/photo-framing.css?v=10">
+    <!-- SCRIPTS: these make the buttons, filters and prices work -->
+    <script defer src="/assets/currency.js?v=8"></script>
+    <script defer src="/assets/catalog-filters.js?v=8"></script>
+    <script defer src="/assets/site.js?v=8"></script>
+  </head>
+  <body>
+    <!-- Link that lets keyboard users jump straight to the page content -->
+    <a class="skip" href="#main">Skip to content</a>
+    <!-- FRAME: the rounded box that holds the whole page -->
+    <div class="frame">
+      <!-- TOP BAR: logo, menu and the USD / PKR buttons -->
+      <header class="topbar">
+        <a class="wordmark" href="/"><img src="/assets/images/mark.svg" alt="" width="33" height="33">Safarnama</a>
+        <!-- Menu for big screens (hidden on phones) -->
+        <nav class="nav-desktop">
+          <a href="/">Home</a>
+          <a href="/packages" aria-current="page">Packages</a>
+          <a href="/blogs">Blogs</a>
+          <a href="/consultancy">Consultancy</a>
+          <a href="/#about">About us</a>
+          <a href="/#faq">FAQ</a>
+        </nav>
+        <!-- USD / PKR buttons. JS/currency.js makes them work -->
+        <div class="currency" data-currency-switch>
+          <button type="button" data-currency="USD" aria-pressed="true">USD</button>
+          <button type="button" data-currency="PKR" aria-pressed="false">PKR</button>
+        </div>
+      </header>
+      <!-- MAIN CONTENT: the part that is different on every page -->
+      <main id="main" tabindex="-1">
+        <div class="section detail">
+          <a class="back" href="/packages?country=Mongolia">‹ Packages in Mongolia</a>
+          <!-- Big photo with the trip title -->
+          <div class="detail-hero">
+            <img src="/assets/images/photos/mn5.jpg" alt="Lake Khövsgöl and its shoreline">
+            <div>
+              <div class="page-heading">
+                <p class="place">Mongolia</p>
+                <h1>Khuvsgul Lake &amp; Reindeer People</h1>
+              </div>
+              <p class="hero-facts">15 days · Guided</p>
+            </div>
+          </div>
+          <p class="caption detail-credit">Destination photo by <a href="https://commons.wikimedia.org/wiki/File:Lake_Kh%C3%B6vsg%C3%B6l%2C_Mongolia.jpg" title="CC0 1.0. Resized and compressed web copy. Display crop varies by screen.">Bernard Gagnon</a> · Lake Khövsgöl, Mongolia</p>
+          <!-- Links that jump down the page, and the print button -->
+          <div class="detail-rail">
+            <nav>
+              <a href="#route">Route &amp; price</a><a href="#checkpoints">Route checkpoints</a>
+            </nav>
+            <button type="button" class="button outline" data-print-trip hidden>Print itinerary</button>
+          </div>
+
+          <!-- Route map (left) and price box (right) -->
+          <div class="detail-grid" id="route">
+            <!-- Route map -->
+            <figure class="map-shell">
+              <h2>Route map</h2>
+              <img src="/assets/images/route-maps/mn5.png"
+                alt="Moron Airport (MXV) → Moron → Khuvsgul Lake → Tsaatan Camps → Moron Airport (MXV)"
+                width="1200"
+                height="690"
+                aria-describedby="map-description">
+              <figcaption>
+                <div class="map-details">
+                  <p id="map-description">Solid lines follow mapped roads. Dashed lines show other or unverified connections. Numbers match the <a href="#checkpoints">route checkpoints</a>.</p>
+
+                  <a href="/assets/images/route-maps/mn5.png"
+                    class="text-link"
+                    target="_blank"
+                    rel="noopener">Open full-size map ↗</a>
+                </div>
+                <p class="caption map-attribution">
+                  <a href="https://www.naturalearthdata.com/">Natural Earth</a> ·
+                  <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> ·
+                  <a href="https://routing.openstreetmap.de/about.html">OSRM routing</a> ·
+                  <a href="https://www.openstreetmap.org/fixthemap">Fix the map</a>
+                </p>
+
+              </figcaption>
+            </figure>
+            <!-- PRICE BOX -->
+            <aside class="summary">
+              <h2>Trip summary</h2>
+              <p class="price"><span data-price-amount="1575.00" data-price-subtract="0">&#36;1,575</span></p>
+              <p class="caption">Estimated land cost per person. Flights are excluded.</p>
+              <dl class="guide-breakdown">
+                <div><dt>Base land estimate</dt><dd><span data-price-amount="1365.00" data-price-subtract="0">&#36;1,365</span></dd></div>
+                <div><dt>Guide allowance</dt><dd><span data-price-amount="1575.00" data-price-subtract="1365.00">&#36;210</span></dd></div>
+              </dl>
+              <p><strong>15 days</strong> · High budget</p>
+              <p>Guided · Adventurous</p>
+              <p>Friends (2–5) · Group travel (6+)</p>
+              <div class="actions">
+                <button type="button" class="like" data-like="MN5" aria-pressed="false">
+                  <span>♡</span> <span>Like</span>
+                </button>
+                <button type="button" data-share="/packages/MN5">Share</button>
+              </div>
+              <a href="/consultancy?package=Khuvsgul+Lake+%26+Reindeer+People&amp;destination=Mongolia" class="button primary">Plan this trip</a>
+            </aside>
+          </div>
+
+          <!-- TRIP DETAILS -->
+          <div class="trip-body">
+            <!-- Day-by-day plan -->
+            <section class="itinerary" id="checkpoints">
+              <h2 id="itinerary">Route checkpoints</h2>
+              <p>Start with supplies in Moron, then split the lake and remote community visits. Allow extra time for weather and the last Moron night.</p>
+              <!-- Numbered stops. Each <li> is one stop -->
+              <ol class="stops">
+                <!-- 1. Moron Airport (MXV) -->
+                <li id="stop-MN5-1">
+                  <span class="stop-number">1</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Day 1</strong></p>
+                    <h3>Moron Airport (MXV)</h3>
+                    <div class="stop-copy">
+                      <p><strong>Day 1</strong>. Arrive at Moron and meet the driver. Check the initial camp and village-visit arrangements before moving away from town.</p>
+                    </div>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-MN5-2">Moron</a></h4>
+                      <p>Use Moron to organize food, water and the vehicle for the lake. Keep the first outings close to town before the longer leg.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Confirm the driver’s number, weather update and the supplies that the first camp provides.</p>
+                    </div>
+                    <p class="caption"><a href="https://www.openstreetmap.org/?mlat=49.663&amp;mlon=100.099#map=12/49.663/100.099">Map location</a></p>
+                  </div>
+                </li>
+                <!-- 2. Moron -->
+                <li id="stop-MN5-2">
+                  <span class="stop-number">2</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Days 2–3</strong></p>
+                    <h3>Moron</h3>
+                    <div class="stop-copy">
+                      <p>Use Moron for arrival and resupply. Confirm the driver, first camp and return arrangements before leaving town.</p>
+                      <p><strong>Day 2</strong>. Buy water and other supplies in Moron and choose a small outing nearby. Confirm how your bags will move between camps.</p>
+                      <p><strong>Day 3</strong>. Settle the lake route and check the forecast before leaving. Keep a Moron reserve block if the track is delayed.</p>
+                    </div>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-MN5-3">Khuvsgul Lake</a></h4>
+                      <p>Transfer to the chosen Khövsgöl shore base. Use the area near your accommodation for the first walk and leave lake transport flexible.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Confirm the cabin or ger, meal times and licensed operator if you choose a boat trip.</p>
+                    </div>
+                    <p class="caption"><a href="https://www.openstreetmap.org/?mlat=49.636&amp;mlon=100.164#map=12/49.636/100.164">Map location</a></p>
+                  </div>
+                </li>
+                <!-- 3. Khuvsgul Lake -->
+                <li id="stop-MN5-3">
+                  <span class="stop-number">3</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Days 4–8</strong></p>
+                    <h3>Khuvsgul Lake</h3>
+                    <div class="stop-copy">
+                      <p>Choose a shore base and a short walk or optional boat outing. Keep a spare day if lake weather prevents the planned visit.</p>
+                      <p><strong>Day 4</strong>. Transfer to the chosen Khövsgöl shore base and get oriented near the accommodation. Ask where an accessible lakeside walk starts.</p>
+                      <p><strong>Day 5</strong>. Follow an easy public shoreline route with time to stop and look across the lake. Keep a dry afternoon activity available.</p>
+                      <p><strong>Day 6</strong>. Choose a second shore visit or an optional authorized boat outing if conditions allow. Confirm full return arrangements before boarding.</p>
+                      <p><strong>Day 7</strong>. Keep a free day near the lake for weather. Use the extra time for rest or a longer meal with a lake view.</p>
+                      <p><strong>Day 8</strong>. Take a short walk or resupply before the remote leg. Reconfirm the community visit and camping arrangements with the operator.</p>
+                    </div>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-MN5-4">Tsaatan Camps</a></h4>
+                      <p>Take the agreed approach toward the community only after the operator and host confirm access. Keep separate time for the overnight stages.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Confirm local permission, hosting costs, photography expectations and the backup plan if access changes.</p>
+                    </div>
+                    <p class="caption"><a href="https://www.openstreetmap.org/?mlat=50.44&amp;mlon=100.166#map=12/50.44/100.166">Map location</a></p>
+                  </div>
+                </li>
+                <!-- 4. Tsaatan Camps -->
+                <li id="stop-MN5-4">
+                  <span class="stop-number">4</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Days 9–12</strong></p>
+                    <h3>Tsaatan Camps</h3>
+                    <div class="stop-copy">
+                      <p>Arrange the community visit through a locally approved operator. Confirm permission and access before setting off.</p>
+                      <p><strong>Day 9</strong>. Start the approach toward the agreed community area with a suitable vehicle. Give this day to road travel and camp setup.</p>
+                      <p><strong>Day 10</strong>. Continue on the access route approved by the operator. Keep vehicle, walking or riding stages flexible around local conditions.</p>
+                      <p><strong>Day 11</strong>. Visit only with community permission and an agreed host. Take time to listen and ask before making photographs.</p>
+                      <p><strong>Day 12</strong>. Keep a spare community or camp day for weather. Follow the host’s preference for any second visit, meal or craft activity.</p>
+                    </div>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-MN5-5">Moron Airport (MXV)</a></h4>
+                      <p>Return toward Moron in the agreed stages. Keep an overnight in town or nearby so the final connection has a buffer.</p>
+                      <p><strong>Day 13</strong>. Begin the return toward Moron with supplies packed. Leave daylight for slower tracks and a contingency overnight.</p>
+                      <p><strong>Day 14</strong>. Reach Moron or the confirmed gateway-side base and recover after the road journey. Check the final connection and baggage.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Confirm the road pickup, lodging check-in and terminal ride before leaving the remote area.</p>
+                    </div>
+                    <p class="caption"><a href="https://www.openstreetmap.org/?mlat=51.16&amp;mlon=99.35#map=12/51.16/99.35">Map location</a></p>
+                  </div>
+                </li>
+                <!-- 5. Moron Airport (MXV) -->
+                <li id="stop-MN5-5">
+                  <span class="stop-number">5</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Day 15</strong></p>
+                    <h3>Moron Airport (MXV)</h3>
+                    <div class="stop-copy">
+                      <p><strong>Day 15</strong>. Check out and use the agreed terminal transfer. Keep the last morning open for delays from the previous rural stages.</p>
+                    </div>
+                    <p class="stop-confirmation"><strong>What to confirm</strong> Recheck your departure terminal and carrier’s check-in time. Keep the pickup address and transport booking handy if the return is delayed.</p>
+                    <p class="caption"><a href="https://www.openstreetmap.org/?mlat=49.663&amp;mlon=100.099#map=12/49.663/100.099">Map location</a></p>
+                  </div>
+                </li>
+              </ol>
+              <!-- Note about the travel budget -->
+              <aside class="notice travel-budget">
+                <h3>Budget for your trip</h3>
+                <p>Your estimated land cost is <strong><span data-price-amount="1575.00" data-price-subtract="0">&#36;1,575</span> per person</strong>. Prices vary by date, group size and the options you choose.</p>
+                <p>Budget for the driver and guide, meals, fuel and lakeside accommodation. If you arrange a community visit, agree the transport and any hosting contribution through your local operator.</p>
+              </aside>
+            </section>
+
+          </div>
+        </div>
+      </main>
+      <!-- FOOTER -->
+      <footer class="site-footer">
+        <a class="wordmark" href="/">Safarnama</a>
+        <p>Travel planning and stories from the road.</p>
+        <div><a href="/#about">About us</a> <a href="/#faq">FAQ</a></div>
+      </footer>
+    </div>
+    <!-- Menu for phones (stuck to the bottom of the screen) -->
+    <nav class="nav-mobile">
+      <a href="/">Home</a>
+      <a href="/packages" aria-current="page">Packages</a>
+      <a href="/blogs">Blogs</a>
+      <a href="/consultancy">Consult</a>
+      <details><summary>More</summary><div><a href="/#about">About us</a><a href="/#faq">FAQ</a></div></details>
+    </nav>
+    <!-- Small pop-up message box used by the scripts -->
+    <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>

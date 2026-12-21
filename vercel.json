@@ -1,19 +1,78 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": null,
   "builds": [
-    {"src": "package.json", "use": "@vercel/static-build", "config": {"distDir": "ASSETS/generated-site"}},
-    {"src": "PYTHON/app.py", "use": "@vercel/python", "config": {"includeFiles": ["HTML/**", "PYTHON/catalog.json"], "excludeFiles": "{ASSETS,CSS,JS}/**"}}
+    {
+      "src": "PYTHON/chat.py",
+      "use": "@vercel/python",
+      "config": {
+        "includeFiles": [
+          "PYTHON/catalog.json"
+        ],
+        "excludeFiles": "{ASSETS,CSS,JS,HTML}/**"
+      }
+    },
+    {
+      "src": "HTML/**",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "CSS/**",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "JS/**",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "ASSETS/images/**",
+      "use": "@vercel/static"
+    }
   ],
   "routes": [
-    {"src": "/about/?", "methods": ["GET", "HEAD"], "status": 303, "headers": {"Location": "/#about"}},
-    {"src": "/consultancy/?", "methods": ["POST"], "status": 405, "headers": {"Allow": "GET, HEAD"}},
-    {"src": "/(?:packages/[A-Z]{2}[0-9]+|blogs/(?:write|[0-9]+|[a-f0-9]{16}))/?", "methods": ["POST"], "dest": "/PYTHON/app.py"},
-    {"src": "/api/chat/?", "dest": "/PYTHON/app.py"},
-    {"src": "/(?:api/visitor-content|blogs/[a-f0-9]{16}|guest-photo/[a-f0-9]{16}/[0-9]+)/?", "methods": ["GET", "HEAD"], "dest": "/PYTHON/app.py"},
-    {"src": "/", "methods": ["GET", "HEAD"], "dest": "/index.html"},
-    {"src": "/(packages(?:/[A-Z]{2}[0-9]+)?|blogs(?:/write|/[0-9]+)?|consultancy)/?", "methods": ["GET", "HEAD"], "dest": "/$1.html", "check": true},
-    {"handle": "filesystem"},
-    {"src": "/.*", "dest": "/404.html", "status": 404}
+    {
+      "src": "/api/chat",
+      "dest": "/PYTHON/chat.py"
+    },
+    {
+      "src": "/assets/images/(.*)",
+      "dest": "/ASSETS/images/$1"
+    },
+    {
+      "src": "/assets/(.*\\.css)",
+      "dest": "/CSS/$1"
+    },
+    {
+      "src": "/assets/(.*\\.js)",
+      "dest": "/JS/$1"
+    },
+    {
+      "src": "/",
+      "dest": "/HTML/pages/home.html"
+    },
+    {
+      "src": "/packages/?",
+      "dest": "/HTML/pages/packages/catalog.html"
+    },
+    {
+      "src": "/packages/([A-Z]{2}[0-9]+)/?",
+      "dest": "/HTML/pages/packages/trips/$1.html"
+    },
+    {
+      "src": "/blogs/?",
+      "dest": "/HTML/pages/blogs/blog-list.html"
+    },
+    {
+      "src": "/blogs/([0-9]+)/?",
+      "dest": "/HTML/pages/blogs/articles/blog-$1.html"
+    },
+    {
+      "src": "/consultancy/?",
+      "dest": "/HTML/pages/consultancy/consultancy.html"
+    },
+    {
+      "src": "/.*",
+      "dest": "/HTML/pages/errors/not-found.html",
+      "status": 404
+    }
   ]
 }

@@ -8,13 +8,13 @@
     <title>Istanbul for the First Time: Ferries, Simit and a Lost Charger · Safarnama</title>
     <link rel="icon" href="/assets/images/mark.svg" type="image/svg+xml">
     <!-- STYLES: style.css = layout and colors, photo-framing.css = which part of a photo shows.
-         The ?v=7 at the end makes browsers download a new copy. Raise the number after you edit a CSS or JS file. -->
-    <link rel="stylesheet" href="/assets/style.css?v=7">
-    <link rel="stylesheet" href="/assets/photo-framing.css?v=9">
+         The ?v= number at the end makes browsers download a new copy. Raise the number after you edit a CSS or JS file. -->
+    <link rel="stylesheet" href="/assets/style.css?v=10">
+    <link rel="stylesheet" href="/assets/photo-framing.css?v=10">
     <!-- SCRIPTS: these make the buttons, filters and prices work -->
-    <script defer src="/assets/currency.js?v=7"></script>
-    <script defer src="/assets/catalog-filters.js?v=7"></script>
-    <script defer src="/assets/site.js?v=7"></script>
+    <script defer src="/assets/currency.js?v=8"></script>
+    <script defer src="/assets/catalog-filters.js?v=8"></script>
+    <script defer src="/assets/site.js?v=8"></script>
   </head>
   <body>
     <!-- Link that lets keyboard users jump straight to the page content -->
@@ -72,43 +72,6 @@
             <p class="caption story-source"><a class="text-link" href="https://sehirhatlari.istanbul/en/seferler">Şehir Hatları ferry timetables</a></p>
           </div>
           <!-- COMMENTS: existing comments and the form to add one -->
-          <section class="discussion-grid blog-discussion"
-            id="comments"
-            aria-labelledby="discussion-title">
-            <div>
-              <h2 id="discussion-title">Discussion</h2>
-              <div data-visitor-content="comments">$comments</div>
-              <div class="discussion-archive">
-                <p class="caption">Safarnama profiles</p>
-                <!-- List of reviews or comments -->
-                <ul class="discussion">
-                  <li>
-                    <span class="avatar">I</span>
-                    <div><strong>Imran Yousaf</strong> <p>The lost charger story made me laugh. Great ferry tip!</p></div>
-                  </li>
-                  <li>
-                    <span class="avatar">H</span>
-                    <div><strong>Hafsa Javed</strong> <p>I wrote down both ferry piers and a backup return service. It makes the breakfast trip feel easier to plan.</p></div>
-                  </li>
-                  <li>
-                    <span class="avatar">M</span>
-                    <div><strong>Meera Iqbal</strong> <p>The idea of using the last day for a favorite neighborhood suits our group better than booking another tour.</p></div>
-                  </li>
-                </ul>
-              </div>
-            </div>
-            <div>
-              <h2>Write a comment</h2>
-              <div data-visitor-content="message">$message</div>
-              <!-- FORM: the visitor fills it in and the Python server saves it -->
-              <form method="post" action="/blogs/3#comments" class="stack form-box">
-                <label>Name<input name="name" required maxlength="80" autocomplete="name" value="$name"></label>
-
-                <label>Your comment<textarea name="text" required maxlength="1600" rows="4">$text</textarea></label>
-                <button type="submit" class="button primary">Post comment</button>
-              </form>
-            </div>
-          </section>
         </article>
       </main>
       <!-- FOOTER -->

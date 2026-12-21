@@ -2,7 +2,7 @@
    Safarnama stylesheet (beginner-friendly version)
 
    How to read this file:
-   - Each block looks like:   .class-name { property: value; }
+   - Each block looks like: .class-name { property: value; }
    - The page is built from boxes. "padding" is space inside a box,
      "margin" is space outside it, "gap" is space between items.
    - Sizes are written in plain pixels (px) so they are easy to change.
@@ -12,7 +12,6 @@
    ===================================================================== */
 
 @import url("https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600&family=Outfit:wght@300;400;500;600;700&display=swap");
-
 
 /* ---------- 1. Colors and basic settings ---------- */
 
@@ -67,12 +66,6 @@ html {
 /* The word "hidden" in the HTML hides an element. */
 [hidden] {
   display: none !important;
-}
-
-/* Some sections are filled in by JavaScript. "contents" means:
-   do not draw a box for this wrapper, just show what is inside it. */
-[data-visitor-content] {
-  display: contents;
 }
 
 img {
@@ -132,7 +125,6 @@ figcaption {
   font-size: 14px;
   margin-top: 8px;
 }
-
 
 /* ---------- 2. Page frame, top bar, currency buttons, footer ---------- */
 
@@ -257,7 +249,6 @@ figcaption {
   padding: 10px 0;
 }
 
-
 /* ---------- 3. Sections and headings ---------- */
 
 .section {
@@ -316,7 +307,6 @@ figcaption {
 .reading > section + section {
   margin-top: 35px;
 }
-
 
 /* ---------- 4. Home page: banner, search box, shortcuts ---------- */
 
@@ -441,7 +431,6 @@ figcaption {
   margin-left: auto;
 }
 
-
 /* ---------- 5. Buttons and links ---------- */
 
 .button, .actions button {
@@ -488,7 +477,6 @@ button:disabled, input:disabled, textarea:disabled {
   min-height: 44px;
   margin-bottom: 12px;
 }
-
 
 /* ---------- 6. Package cards and blog cards ---------- */
 
@@ -577,28 +565,6 @@ button:disabled, input:disabled, textarea:disabled {
   margin-top: 2px;
 }
 
-.card-rating {
-  display: flex;
-  align-items: baseline;
-  gap: 5px;
-  font-weight: 600;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.card-rating:hover {
-  text-decoration: underline;
-}
-
-.rating-star {
-  color: #a06a0a;
-}
-
-.rating-count {
-  color: var(--muted);
-  font-weight: 400;
-}
-
 /* "margin-top: auto" pushes the price to the bottom of the card. */
 .card-price {
   margin-top: auto;
@@ -608,10 +574,6 @@ button:disabled, input:disabled, textarea:disabled {
   font-size: 25px;
   font-weight: 600;
   line-height: 1;
-}
-
-.star {
-  color: var(--grape-deep);
 }
 
 .card-bottom {
@@ -685,7 +647,6 @@ button:disabled, input:disabled, textarea:disabled {
   min-height: 44px;
   margin-top: auto;
 }
-
 
 /* ---------- 7. Home page: about section and FAQ ---------- */
 
@@ -840,7 +801,6 @@ summary {
 .faq details p {
   padding: 0 14px 13px;
 }
-
 
 /* ---------- 8. Catalog page: heading, filters, results ---------- */
 
@@ -1017,7 +977,6 @@ input[type="checkbox"] {
   background: var(--pink);
   border-color: var(--pink-deep);
 }
-
 
 /* ---------- 9. Package page: photo, map, price box ---------- */
 
@@ -1196,7 +1155,6 @@ input[type="checkbox"] {
   background: var(--pink);
 }
 
-
 /* ---------- 10. Package page: itinerary and numbered stops ---------- */
 
 .trip-body {
@@ -1334,69 +1292,6 @@ input[type="checkbox"] {
   margin: 8px 0 16px;
 }
 
-
-/* ---------- 11. Reviews and blog comments ---------- */
-
-.discussion-grid {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 30px;
-  align-items: start;
-  margin-top: 28px;
-  padding: 28px;
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  background: var(--white);
-}
-
-.discussion-grid .form-box {
-  background: var(--ice);
-}
-
-.blog-discussion {
-  max-width: 1040px;
-  margin: 0 auto;
-}
-
-.discussion {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.discussion li {
-  display: flex;
-  gap: 13px;
-  padding: 13px 0;
-  border-bottom: 1px solid var(--line);
-  word-wrap: break-word;
-}
-
-.avatar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: var(--pink);
-  font-weight: 600;
-}
-
-.discussion strong {
-  margin-right: 5px;
-}
-
-.discussion p {
-  margin-top: 5px;
-}
-
-.discussion-archive {
-  margin-top: 12px;
-}
-
-
 /* ---------- 12. Blog articles ---------- */
 
 .blog-article figure img {
@@ -1428,7 +1323,6 @@ input[type="checkbox"] {
   margin: 20px 0;
   border-radius: 15px;
 }
-
 
 /* ---------- 13. Forms (search, blog writing, consultancy) ---------- */
 
@@ -1535,7 +1429,6 @@ input[type="checkbox"] {
   background: var(--ice);
 }
 
-
 /* ---------- 14. Messages ---------- */
 
 .notice {
@@ -1543,14 +1436,6 @@ input[type="checkbox"] {
   padding: 11px 13px;
   border-radius: 11px;
   background: var(--mist);
-}
-
-.notice.error {
-  color: var(--berry);
-}
-
-.notice.success {
-  background: var(--matcha);
 }
 
 /* The small dark message that appears at the bottom-right of the screen. */
@@ -1566,7 +1451,6 @@ input[type="checkbox"] {
   color: var(--white);
   word-wrap: break-word;
 }
-
 
 /* ---------- 15. Smaller screens ----------
    "@media (max-width: 1100px)" means: only use these rules when the
@@ -1744,7 +1628,10 @@ input[type="checkbox"] {
     margin-left: 0;
   }
 
-  .about-journal, .section.faq, .detail-grid, .discussion-grid, .consult-layout {
+.about-journal,
+.section.faq,
+.detail-grid,
+.consult-layout {
     grid-template-columns: 1fr;
   }
 
@@ -1833,7 +1720,9 @@ input[type="checkbox"] {
     font-size: 35px;
   }
 
-  .map-shell, .summary, .discussion-grid, .consult-form {
+.map-shell,
+.summary,
+.consult-form {
     padding: 16px;
   }
 
@@ -1866,7 +1755,6 @@ input[type="checkbox"] {
   }
 }
 
-
 /* ---------- 16. Printing a trip ----------
    Hides menus, buttons and forms when someone prints the package page. */
 @media print {
@@ -1881,8 +1769,15 @@ input[type="checkbox"] {
     overflow: visible;
   }
 
-  .topbar, .nav-mobile, .site-footer, .detail > .back, .detail-rail, .summary .actions,
-  .summary > .button, .review-grid, .detail-credit, .feedback {
+.topbar,
+.nav-mobile,
+.site-footer,
+.detail > .back,
+.detail-rail,
+.summary .actions,
+.summary > .button,
+.detail-credit,
+.feedback {
     display: none;
   }
 
@@ -1912,5 +1807,175 @@ input[type="checkbox"] {
 
   .detail-grid, .stops li {
     break-inside: avoid;
+  }
+}
+
+/* ---------- 17. Trip helper chatbot ----------
+   Moved out of JS/site.js so all chatbot styles live here in one place. */
+
+/* Lift the toast message above the floating chat button. */
+.feedback {
+  bottom: 90px;
+}
+
+/* Floating logo button in the bottom-right corner. */
+.chat-launcher {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 6000;
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  box-shadow: 0 8px 24px rgba(20, 37, 68, .35);
+}
+
+.chat-launcher img {
+  width: 100%;
+  height: 100%;
+}
+
+.chat-launcher:focus-visible {
+  outline: 3px solid var(--aqua);
+}
+
+/* Pop-up chat window above the launcher button. */
+.chat-panel {
+  position: fixed;
+  right: 20px;
+  bottom: 92px;
+  z-index: 6000;
+  display: flex;
+  flex-direction: column;
+  width: 380px;
+  max-width: calc(100vw - 40px);
+  height: min(560px, calc(100vh - 120px));
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--white);
+  box-shadow: 0 20px 50px rgba(20, 37, 68, .28);
+}
+
+/* Dark header bar with the title on the left and the X close button on the right. */
+.chat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  background: var(--night);
+  color: var(--white);
+}
+
+.chat-head h2 {
+  font-family: Fraunces, Georgia, serif;
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.chat-head p {
+  margin-top: 2px;
+  font-size: 14px;
+  color: var(--matcha);
+}
+
+/* Scrollable area holding the conversation messages. */
+.chat-log {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  overflow-y: auto;
+  background: var(--stone);
+}
+
+.chat-msg {
+  max-width: 88%;
+  padding: 10px 14px;
+  border-radius: 16px;
+  font-size: 15px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.chat-msg p + p {
+  margin-top: 6px;
+}
+
+.chat-bot {
+  align-self: flex-start;
+  border: 1px solid var(--line);
+  border-bottom-left-radius: 4px;
+  background: var(--white);
+}
+
+.chat-user {
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+  background: var(--botanist);
+}
+
+.chat-msg a {
+  color: var(--grape-deep);
+  font-weight: 600;
+}
+
+/* Message input row at the bottom of the panel. */
+.chat-form {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid var(--line);
+  background: var(--white);
+}
+
+.chat-form input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  background: var(--white);
+}
+
+/* Keep the chat button and toast clear of the mobile bottom menu bar. */
+@media (max-width: 849px) {
+  .chat-launcher {
+    right: 14px;
+    bottom: 76px;
+    z-index: 1900;
+  }
+
+  .chat-panel {
+    right: 14px;
+    bottom: 146px;
+    height: min(560px, calc(100vh - 170px));
+  }
+
+  .feedback {
+    bottom: 146px;
+  }
+}
+
+/* On narrow phones, let the chat panel span almost the full width. */
+@media (max-width: 480px) {
+  .chat-panel {
+    left: 10px;
+    right: 10px;
+    width: auto;
+    max-width: none;
+  }
+}
+
+/* Hide the floating chat button and panel when printing. */
+@media print {
+  .chat-launcher, .chat-panel {
+    display: none;
   }
 }

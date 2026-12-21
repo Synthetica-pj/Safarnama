@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+      content="Compare travel packages, plan an itinerary and discover new destinations with Safarnama.">
+    <meta name="destination" content="Japan">
+    <title>Tokyo Highlights &amp; Street Food · Safarnama</title>
+    <link rel="icon" href="/assets/images/mark.svg" type="image/svg+xml">
+    <!-- STYLES: style.css = layout and colors, photo-framing.css = which part of a photo shows.
+         The ?v= number at the end makes browsers download a new copy. Raise the number after you edit a CSS or JS file. -->
+    <link rel="stylesheet" href="/assets/style.css?v=10">
+    <link rel="stylesheet" href="/assets/photo-framing.css?v=10">
+    <!-- SCRIPTS: these make the buttons, filters and prices work -->
+    <script defer src="/assets/currency.js?v=8"></script>
+    <script defer src="/assets/catalog-filters.js?v=8"></script>
+    <script defer src="/assets/site.js?v=8"></script>
+  </head>
+  <body>
+    <!-- Link that lets keyboard users jump straight to the page content -->
+    <a class="skip" href="#main">Skip to content</a>
+    <!-- FRAME: the rounded box that holds the whole page -->
+    <div class="frame">
+      <!-- TOP BAR: logo, menu and the USD / PKR buttons -->
+      <header class="topbar">
+        <a class="wordmark" href="/"><img src="/assets/images/mark.svg" alt="" width="33" height="33">Safarnama</a>
+        <!-- Menu for big screens (hidden on phones) -->
+        <nav class="nav-desktop">
+          <a href="/">Home</a>
+          <a href="/packages" aria-current="page">Packages</a>
+          <a href="/blogs">Blogs</a>
+          <a href="/consultancy">Consultancy</a>
+          <a href="/#about">About us</a>
+          <a href="/#faq">FAQ</a>
+        </nav>
+        <!-- USD / PKR buttons. JS/currency.js makes them work -->
+        <div class="currency" data-currency-switch>
+          <button type="button" data-currency="USD" aria-pressed="true">USD</button>
+          <button type="button" data-currency="PKR" aria-pressed="false">PKR</button>
+        </div>
+      </header>
+      <!-- MAIN CONTENT: the part that is different on every page -->
+      <main id="main" tabindex="-1">
+        <div class="section detail">
+          <a class="back" href="/packages?country=Japan">‹ Packages in Japan</a>
+          <!-- Big photo with the trip title -->
+          <div class="detail-hero">
+            <img src="/assets/images/photos/jp1.jpg"
+              alt="Pedestrians crossing at Shibuya after dark">
+            <div>
+              <div class="page-heading">
+                <p class="place">Japan</p>
+                <h1>Tokyo Highlights &amp; Street Food</h1>
+              </div>
+              <p class="hero-facts">6 days · Self-guided</p>
+            </div>
+          </div>
+          <p class="caption detail-credit">Destination photo by <a href="https://commons.wikimedia.org/wiki/File:Shibuya_crossing_at_night%2C_Tokyo%2C_Japan.jpg" title="CC BY-SA 4.0. Resized and compressed web copy. Display crop varies by screen.">Joli Rumi</a> · Shibuya Crossing, Tokyo</p>
+          <!-- Links that jump down the page, and the print button -->
+          <div class="detail-rail">
+            <nav>
+              <a href="#route">Route &amp; price</a><a href="#checkpoints">Route checkpoints</a>
+            </nav>
+            <button type="button" class="button outline" data-print-trip hidden>Print itinerary</button>
+          </div>
+
+          <!-- Route map (left) and price box (right) -->
+          <div class="detail-grid" id="route">
+            <!-- Route map -->
+            <figure class="map-shell">
+              <h2>Route map</h2>
+              <img src="/assets/images/route-maps/jp1.png"
+                alt="Haneda Airport (HND) → Asakusa → Shibuya → Tsukiji Outer Market → Akihabara → Haneda Airport (HND)"
+                width="1200"
+                height="690"
+                aria-describedby="map-description">
+              <figcaption>
+                <div class="map-details">
+                  <p id="map-description">Solid lines follow mapped roads. Dashed lines show other or unverified connections. Numbers match the <a href="#checkpoints">route checkpoints</a>.</p>
+
+                  <a href="/assets/images/route-maps/jp1.png"
+                    class="text-link"
+                    target="_blank"
+                    rel="noopener">Open full-size map ↗</a>
+                </div>
+                <p class="caption map-attribution">
+                  <a href="https://www.naturalearthdata.com/">Natural Earth</a> ·
+                  <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> ·
+                  <a href="https://routing.openstreetmap.de/about.html">OSRM routing</a> ·
+                  <a href="https://www.openstreetmap.org/fixthemap">Fix the map</a>
+                </p>
+
+              </figcaption>
+            </figure>
+            <!-- PRICE BOX -->
+            <aside class="summary">
+              <h2>Trip summary</h2>
+              <p class="price"><span data-price-amount="798.00" data-price-subtract="0">&#36;798</span></p>
+              <p class="caption">Estimated land cost per person. Flights are excluded.</p>
+              <p><strong>6 days</strong> · Low budget</p>
+              <p>Self-guided · Moderate</p>
+              <p>Solo · Friends (2–5)</p>
+              <div class="actions">
+                <button type="button" class="like" data-like="JP1" aria-pressed="false">
+                  <span>♡</span> <span>Like</span>
+                </button>
+                <button type="button" data-share="/packages/JP1">Share</button>
+              </div>
+              <a href="/consultancy?package=Tokyo+Highlights+%26+Street+Food&amp;destination=Japan" class="button primary">Plan this trip</a>
+            </aside>
+          </div>
+
+          <!-- TRIP DETAILS -->
+          <div class="trip-body">
+            <!-- Day-by-day plan -->
+            <section class="itinerary" id="checkpoints">
+              <h2 id="itinerary">Route checkpoints</h2>
+              <p>Six self-guided days based in Tokyo. Set aside one main neighborhood per day and keep the airport transfer separate from the final city outing.</p>
+              <!-- Numbered stops. Each <li> is one stop -->
+              <ol class="stops">
+                <!-- 1. Haneda Airport (HND) -->
+                <li id="stop-JP1-1">
+                  <span class="stop-number">1</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Day 1</strong></p>
+                    <h3>Haneda Airport (HND)</h3>
+                    <div class="stop-copy">
+                      <p>Arrive at Haneda and confirm the terminal and the route to your hotel. Use a late-arrival fallback if the last train timing is tight.</p>
+                      <p><strong>Day 1</strong>. Arrive at Haneda and settle in Tokyo. Find the hotel’s nearest station exit and keep the first meal within easy walking distance.</p>
+                    </div>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-JP1-2">Asakusa</a></h4>
+                      <p>Haneda Airport lists about 40 minutes by rail to Asakusa station. Allow extra time for the terminal and hotel walk. Keep room for the hotel bag drop and leave the shopping-street walk until shops you want to visit are open.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Confirm the terminal, airport rail fare and any late-night transfer. Confirm visitor opening hours, optional rickshaw or activity prices and the route from the hotel.</p>
+                    </div>
+                    <p class="caption">Sources · <a href="https://www.tokyo-haneda.com/en/access/train/index.html?tab=terminal3">Haneda Airport, rail and monorail access</a> · <a href="https://www.openstreetmap.org/?mlat=35.549&amp;mlon=139.78#map=12/35.549/139.78">Approximate map point</a></p>
+                  </div>
+                </li>
+                <!-- 2. Asakusa -->
+                <li id="stop-JP1-2">
+                  <span class="stop-number">2</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Days 1–2</strong></p>
+                    <h3>Asakusa</h3>
+                    <div class="stop-copy">
+                      <p>Settle in on <strong>day 1</strong>. Start <strong>day 2</strong> around Sensō-ji and the neighboring shopping street, then choose a nearby meal or riverside walk.</p>
+                      <p><strong>Day 2</strong>. Begin around Sensō-ji and walk the neighboring shopping street once the shops are open. Pause for lunch or a Sumida riverside break.</p>
+                    </div>
+                    <p class="stop-facts">
+                      <span>Visit time <strong>Planning allowance of 2–4 hours in Asakusa</strong></span>
+                    </p>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-JP1-3">Shibuya</a></h4>
+                      <p>Take city rail toward Shibuya on <strong>day 3</strong>. Select a station exit close to the crossing and plan a meeting point where your group can regroup after exploring.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Reserving a paid observation deck is optional. Quote that ticket separately if chosen.</p>
+                    </div>
+                    <p class="caption">Sources · <a href="https://www.japan.travel/en/spot/ma_36/">Japan National Tourism Organization, Asakusa</a> · <a href="https://www.openstreetmap.org/?mlat=35.715&amp;mlon=139.796#map=12/35.715/139.796">Approximate map point</a></p>
+                  </div>
+                </li>
+                <!-- 3. Shibuya -->
+                <li id="stop-JP1-3">
+                  <span class="stop-number">3</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Day 3</strong></p>
+                    <h3>Shibuya</h3>
+                    <div class="stop-copy">
+                      <p>Walk to the crossing and explore the public streets. Leave extra time to find the right station exit, and reserve a deck slot only if you want a paid view.</p>
+                      <p><strong>Day 3</strong>. Find the right Shibuya station exit before exploring the crossing and nearby streets. Book a paid viewing deck only if it fits the schedule.</p>
+                    </div>
+                    <p class="stop-facts">
+                      <span>Visit time <strong>Planning allowance of 2–3 hours around the station area</strong></span>
+                    </p>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-JP1-4">Tsukiji Outer Market</a></h4>
+                      <p>Use the local subway to the Tsukiji area. End the journey on the side of the market that suits your first vendor stop and save a walkable route back to the station.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Check the current market calendar and individual shop hours and menus. Quote any paid tour separately.</p>
+                    </div>
+                    <p class="caption">Sources · <a href="https://www.japan.travel/en/spot/2109/">Japan National Tourism Organization, Shibuya</a> · <a href="https://www.openstreetmap.org/?mlat=35.659&amp;mlon=139.7#map=12/35.659/139.7">Approximate map point</a></p>
+                  </div>
+                </li>
+                <!-- 4. Tsukiji Outer Market -->
+                <li id="stop-JP1-4">
+                  <span class="stop-number">4</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Day 4</strong></p>
+                    <h3>Tsukiji Outer Market</h3>
+                    <div class="stop-copy">
+                      <p>Visit during the individual vendors&#x27; published hours and order by the menu. Keep walking lanes clear, plan a quieter place to eat and use the afternoon as a weather buffer.</p>
+                      <p><strong>Day 4</strong>. Visit Tsukiji Outer Market around the hours of the vendors you want to try. Choose a place to sit and keep the afternoon flexible.</p>
+                    </div>
+                    <p class="stop-facts">
+                      <span>Visit time <strong>Planning allowance of 1–2 hours for a market meal</strong></span>
+                    </p>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-JP1-5">Akihabara</a></h4>
+                      <p>Use local rail to Akihabara on <strong>day 5</strong>. Pick a station exit near the group of shops you plan to visit, with a clear place to meet when the outing finishes.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Check store hours, transit and the optional café or arcade spending allowance.</p>
+                    </div>
+                    <p class="caption">Sources · <a href="https://www.tsukiji.or.jp/english/guide/">Tsukiji Outer Market, official visitor guide</a> · <a href="https://www.openstreetmap.org/?mlat=35.665&amp;mlon=139.77#map=12/35.665/139.77">Approximate map point</a></p>
+                  </div>
+                </li>
+                <!-- 5. Akihabara -->
+                <li id="stop-JP1-5">
+                  <span class="stop-number">5</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Day 5</strong></p>
+                    <h3>Akihabara</h3>
+                    <div class="stop-copy">
+                      <p>Choose a few electronics, games or hobby stops near the station. Set a separate budget for cafés, arcade time and purchases.</p>
+                      <p><strong>Day 5</strong>. Explore a small cluster of shops and arcades around Akihabara. Set aside separate time and spending for a café or hobby purchase.</p>
+                    </div>
+                    <p class="stop-facts">
+                      <span>Visit time <strong>Planning allowance of 2–3 hours for browsing</strong></span>
+                    </p>
+                    <div class="onward-travel">
+                      <h4>Onward travel to <a href="#stop-JP1-6">Haneda Airport (HND)</a></h4>
+                      <p>Return to the hotel and take the booked or confirmed airport rail connection on <strong>day 6</strong>. Leave room for hotel bag collection, station walking and the final airline check-in.</p>
+                      <p class="stop-confirmation"><strong>What to confirm</strong> Check that the last ride reaches the departure terminal on your ticket. Allow time for check-in after any station, road or pier connection.</p>
+                    </div>
+                    <p class="caption">Sources · <a href="https://www.japan.travel/en/spot/2178/">Japan National Tourism Organization, Akihabara</a> · <a href="https://www.openstreetmap.org/?mlat=35.699&amp;mlon=139.772#map=12/35.699/139.772">Approximate map point</a></p>
+                  </div>
+                </li>
+                <!-- 6. Haneda Airport (HND) -->
+                <li id="stop-JP1-6">
+                  <span class="stop-number">6</span>
+                  <div class="stop-content">
+                    <p class="stop-day"><strong>Day 6</strong></p>
+                    <h3>Haneda Airport (HND)</h3>
+                    <div class="stop-copy">
+                      <p>Use the last day for the airport transfer and keep enough time for the correct terminal.</p>
+                      <p><strong>Day 6</strong>. Keep breakfast close to the hotel and allow for the Haneda connection and station walking time. Collect bags before starting the final journey.</p>
+                    </div>
+                    <p class="stop-confirmation"><strong>What to confirm</strong> Recheck your departure terminal and carrier’s check-in time. Keep the pickup address and transport booking handy if the return is delayed.</p>
+                    <p class="caption">Sources · <a href="https://www.tokyo-haneda.com/en/access/train/index.html?tab=terminal3">Haneda Airport, rail and monorail access</a> · <a href="https://www.openstreetmap.org/?mlat=35.549&amp;mlon=139.78#map=12/35.549/139.78">Approximate map point</a></p>
+                  </div>
+                </li>
+              </ol>
+              <!-- Note about the travel budget -->
+              <aside class="notice travel-budget">
+                <h3>Budget for your trip</h3>
+                <p>Your estimated land cost is <strong><span data-price-amount="798.00" data-price-subtract="0">&#36;798</span> per person</strong>. Prices vary by date, group size and the options you choose.</p>
+                <p>Allow for five nights in Tokyo, airport rail or monorail, local fares and meals. Observation decks, a guide and themed cafés are optional extras.</p>
+              </aside>
+            </section>
+
+          </div>
+        </div>
+      </main>
+      <!-- FOOTER -->
+      <footer class="site-footer">
+        <a class="wordmark" href="/">Safarnama</a>
+        <p>Travel planning and stories from the road.</p>
+        <div><a href="/#about">About us</a> <a href="/#faq">FAQ</a></div>
+      </footer>
+    </div>
+    <!-- Menu for phones (stuck to the bottom of the screen) -->
+    <nav class="nav-mobile">
+      <a href="/">Home</a>
+      <a href="/packages" aria-current="page">Packages</a>
+      <a href="/blogs">Blogs</a>
+      <a href="/consultancy">Consult</a>
+      <details><summary>More</summary><div><a href="/#about">About us</a><a href="/#faq">FAQ</a></div></details>
+    </nav>
+    <!-- Small pop-up message box used by the scripts -->
+    <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>

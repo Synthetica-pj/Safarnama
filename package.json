@@ -1,5 +1,0 @@
-{
-  "name": "safarnama",
-  "private": true,
-  "scripts": { "vercel-build": "python3 -m PYTHON.build_static" }
-}

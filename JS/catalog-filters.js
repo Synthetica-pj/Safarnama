@@ -7,14 +7,12 @@ const filterNames = ["country", "tour", "group", "days", "theme", "pace", "budge
 const selectedFilters = new Map();
 
 for (const name of filterNames) {
-  selectedFilters.set(name, new Set(catalogQuery.getAll(name)));
+  selectedFilters.set(name, new Set(catalogQuery.getAll(name).filter(Boolean)));
 }
 for (const checkbox of filterCheckboxes) {
   checkbox.checked = selectedFilters.get(checkbox.name).has(checkbox.value);
 }
-const knownCountries = new Set(filterCheckboxes.filter(checkbox => checkbox.name === "country").map(checkbox => checkbox.value));
-const matchingCountries = [...selectedFilters.get("country")].filter(country => knownCountries.has(country));
-selectedFilters.set("country", new Set(matchingCountries));
+const matchingCountries = [...selectedFilters.get("country")];
 
 function matchesCatalogFilters(card) {
   const days = Number(card.dataset.days);
