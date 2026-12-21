@@ -1883,6 +1883,32 @@ input[type="checkbox"] {
   color: var(--matcha);
 }
 
+/* The X button in the header that closes the chat. */
+.chat-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .35);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--white);
+  font-size: 24px;
+  line-height: 1;
+}
+
+.chat-close:hover {
+  background: rgba(255, 255, 255, .15);
+}
+
+.chat-close:focus-visible {
+  outline: 3px solid var(--aqua);
+  outline-offset: 2px;
+}
+
 /* Scrollable area holding the conversation messages. */
 .chat-log {
   flex: 1;
@@ -1905,6 +1931,25 @@ input[type="checkbox"] {
 
 .chat-msg p + p {
   margin-top: 6px;
+}
+
+/* Quick-start question buttons shown before the first message. */
+.chat-starters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chat-starters button {
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  background: var(--white);
+}
+
+.chat-starters button:hover {
+  background: var(--ice);
 }
 
 .chat-bot {
