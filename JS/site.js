@@ -106,96 +106,196 @@ for (const button of document.querySelectorAll("[data-share]")) {
   });
 }
 
-// Trip helper chatbot. Its styles are in Section 17 of style.css.
+// Trip helper chatbot: adds the floating button and pop-up chat window.
+// Its visual styles live in Section 17 of CSS/style.css.
 function setupChatbot() {
-  const storageKey = "safarnama-chat";
+  const chatStorageKey = "safarnama-chat";
+  const starters = [
+    "Best trips for food lovers",
+    "Cheap trips under 7 days",
+    "A relaxed trip for a group of friends",
+  ];
   const greeting = "Hi! Tell me where you'd like to go, for how long and your budget. I'll point you to the right trips.";
 
-  document.body.insertAdjacentHTML("beforeend", `
-    <section id="chat-panel" class="chat-panel" aria-label="Safarnama trip helper" hidden>
-      <div class="chat-head"><div><h2>Trip helper</h2><p>Ask about any of our 60 trips</p></div></div>
-      <div class="chat-log" role="log" aria-live="polite"></div>
-      <form class="chat-form">
-        <input name="message" maxlength="500" placeholder="Where do you want to go?" autocomplete="off" aria-label="Your message" required>
-        <button type="submit" class="button primary">Send</button>
-      </form>
-    </section>
-    <button type="button" class="chat-launcher" aria-label="Chat with the Safarnama trip helper" aria-controls="chat-panel" aria-expanded="false">
-      <img src="/assets/images/mark.svg" alt="">
-    </button>`);
+  // Create the floating logo button in the bottom-right corner.
+  const launcher = document.createElement("button");
+  launcher.type = "button";
+  launcher.className = "chat-launcher";
+  launcher.setAttribute("aria-label", "Chat with the Safarnama trip helper");
+  launcher.setAttribute("aria-expanded", "false");
+  launcher.setAttribute("aria-controls", "chat-panel");
+  launcher.innerHTML = '<img src="/assets/images/mark.svg" alt="">';
 
-  const panel = document.querySelector("#chat-panel");
-  const launcher = document.querySelector(".chat-launcher");
+  // Create the pop-up chat window (starts hidden until clicked).
+  const panel = document.createElement("section");
+  panel.id = "chat-panel";
+  panel.className = "chat-panel";
+  panel.hidden = true;
+  panel.setAttribute("aria-label", "Safarnama trip helper");
+  panel.innerHTML = `
+    <div class="chat-head">
+      <div>
+        <h2>Trip helper</h2>
+        <p>Ask about any of our 60 trips</p>
+      </div>
+      <button type="button" class="chat-close" aria-label="Close chat">&times;</button>
+    </div>
+    <div class="chat-log" role="log" aria-live="polite"></div>
+    <form class="chat-form">
+      <input name="message" type="text" maxlength="500" placeholder="Where do you want to go?" autocomplete="off" aria-label="Your message" required>
+      <button type="submit" class="button primary">Send</button>
+    </form>`;
+
+  document.body.append(panel, launcher);
+
+  const closeButton = panel.querySelector(".chat-close");
   const log = panel.querySelector(".chat-log");
-  const form = panel.querySelector("form");
+  const form = panel.querySelector(".chat-form");
   const input = form.elements.message;
-  const sendButton = form.querySelector("button");
+  const sendButton = form.querySelector('button[type="submit"]');
   let history = [];
 
-  // Keep the chat while the visitor moves between pages in this tab.
+  // Save whether the chat is open and its messages in this browser tab.
   function save() {
     try {
-      sessionStorage.setItem(storageKey, JSON.stringify({open: !panel.hidden, history}));
+      const state = {open: !panel.hidden, history: history};
+      sessionStorage.setItem(chatStorageKey, JSON.stringify(state));
     } catch {
-      // The chat still works without browser storage.
+      // The chat still works when browser storage is unavailable.
     }
   }
 
-  // Escape the text first, then turn **bold** and [label](/page) into HTML.
-  function toHtml(text) {
-    return text
-      .replace(/[&<>"]/g, character => `&#${character.charCodeAt(0)};`)
-      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
-      .replace(/\[([^\]]+)\]\((\/(?!\/)[^)\s\\]*)\)/g, '<a href="$2">$1</a>')
-      .replace(/^[*-]\s+/gm, "• ")
-      .replace(/\n+/g, "<br>");
+  // Turn simple markdown into safe HTML elements (never using innerHTML on replies).
+  // The pattern below looks for two things in each line:
+  //   1. [Label](/site-path) -> clickable link on this site only (blocks "//" external links)
+  //      match[1] = link label, match[2] = relative URL starting with a single "/"
+  //   2. **text**            -> bold text
+  //      match[3] = words inside the stars
+  function showText(element, text) {
+    const pattern = /\[([^\]]+)\]\((\/(?!\/)[^)\s]*)\)|\*\*([^*]+)\*\*/g;
+    const lines = text.split("\n");
+
+    for (const rawLine of lines) {
+      let line = rawLine.trim();
+      line = line.replace(/^[*-]\s+/, "• ");
+      if (!line) continue;
+
+      const paragraph = document.createElement("p");
+      let lastIndex = 0;
+
+      for (const match of line.matchAll(pattern)) {
+        // Add any plain text before the link or bold words.
+        paragraph.append(line.slice(lastIndex, match.index));
+
+        if (match[1]) {
+          const link = document.createElement("a");
+          link.href = match[2];
+          link.textContent = match[1];
+          paragraph.append(link);
+        } else {
+          const bold = document.createElement("strong");
+          bold.textContent = match[3];
+          paragraph.append(bold);
+        }
+
+        lastIndex = match.index + match[0].length;
+      }
+
+      // Add any remaining plain text after the last match.
+      paragraph.append(line.slice(lastIndex));
+      element.append(paragraph);
+    }
   }
 
+  // Create one chat bubble and scroll to the bottom.
   function addMessage(role, text) {
-    log.insertAdjacentHTML("beforeend", `<div class="chat-msg chat-${role}">${toHtml(text)}</div>`);
+    const message = document.createElement("div");
+    message.className = `chat-msg chat-${role}`;
+    showText(message, text);
+    log.append(message);
     log.scrollTop = log.scrollHeight;
-    return log.lastElementChild;
+    return message;
   }
 
-  async function send(text) {
-    addMessage("user", text);
-    history.push({role: "user", text});
-    sendButton.disabled = true;
-    const waiting = addMessage("bot", "Looking through the trips…");
+  // Show clickable example questions before the visitor sends anything.
+  function showStarters() {
+    const box = document.createElement("div");
+    box.className = "chat-starters";
 
-    const response = await fetch("/api/chat", {
-      method: "POST",
-      headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({messages: history.slice(-8)}),
-    }).catch(() => null);
-    const data = await response?.json().catch(() => null);
+    for (const text of starters) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = text;
+      button.addEventListener("click", () => {
+        send(text);
+      });
+      box.append(button);
+    }
+
+    log.append(box);
+  }
+
+  // Send the visitor's question to /api/chat and display the reply.
+  async function send(text) {
+    const starterBox = log.querySelector(".chat-starters");
+    if (starterBox) {
+      starterBox.remove();
+    }
+
+    addMessage("user", text);
+    history.push({role: "user", text: text});
+    sendButton.disabled = true;
+
+    const waiting = addMessage("bot", "Looking through the trips…");
+    let reply = "";
+
+    try {
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({messages: history.slice(-8)}),
+      });
+
+      let data = {};
+      try {
+        data = await response.json();
+      } catch {
+        data = {};
+      }
+
+      if (!response.ok) {
+        throw new Error(data.error || "");
+      }
+
+      reply = data.reply;
+      history.push({role: "bot", text: reply});
+    } catch (error) {
+      history.pop();
+      let errorMessage = "The trip helper is not available right now.";
+      if (error.name === "Error" && error.message) {
+        errorMessage = error.message;
+      }
+      reply = `${errorMessage} You can still [browse all trips](/packages) or [plan with a consultant](/consultancy).`;
+    }
 
     waiting.remove();
-    if (data?.reply) {
-      history.push({role: "bot", text: data.reply});
-      addMessage("bot", data.reply);
-    } else {
-      history.pop();
-      const problem = data?.error || "The trip helper is not available right now.";
-      addMessage("bot", `${problem} You can still [browse all trips](/packages) or [plan with a consultant](/consultancy).`);
-    }
+    addMessage("bot", reply);
     sendButton.disabled = false;
     input.focus();
     save();
   }
 
+  // Open or close the chat panel and remember that choice.
   function setOpen(open) {
     panel.hidden = !open;
     launcher.setAttribute("aria-expanded", String(open));
-    log.scrollTop = log.scrollHeight;
+    if (open) {
+      input.focus();
+    }
+    save();
   }
 
-  launcher.addEventListener("click", () => {
-    setOpen(panel.hidden);
-    if (!panel.hidden) input.focus();
-    save();
-  });
-
+  // Button, form, and keyboard controls.
   form.addEventListener("submit", event => {
     event.preventDefault();
     const text = input.value.trim();
@@ -204,16 +304,56 @@ function setupChatbot() {
     send(text);
   });
 
-  let saved = {};
+  launcher.addEventListener("click", () => {
+    setOpen(panel.hidden);
+  });
+
+  closeButton.addEventListener("click", () => {
+    setOpen(false);
+    launcher.focus();
+  });
+
+  panel.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      setOpen(false);
+      launcher.focus();
+    }
+  });
+
+  // Restore the conversation when the visitor follows a link to another page.
+  let wasOpen = false;
   try {
-    saved = JSON.parse(sessionStorage.getItem(storageKey)) || {};
+    const rawSaved = sessionStorage.getItem(chatStorageKey) || "{}";
+    const saved = JSON.parse(rawSaved);
+    if (Array.isArray(saved.history)) {
+      history = saved.history.filter(item => typeof item.text === "string");
+    }
+    if (saved.open === true) {
+      wasOpen = true;
+    }
   } catch {
-    // Start with an empty chat.
+    // Start with an empty chat when storage is unavailable.
   }
-  history = saved.history || [];
+
   addMessage("bot", greeting);
-  for (const message of history) addMessage(message.role, message.text);
-  setOpen(saved.open === true);
+
+  for (const item of history) {
+    let role = "bot";
+    if (item.role === "user") {
+      role = "user";
+    }
+    addMessage(role, item.text);
+  }
+
+  if (history.length === 0) {
+    showStarters();
+  }
+
+  if (wasOpen) {
+    panel.hidden = false;
+    launcher.setAttribute("aria-expanded", "true");
+    log.scrollTop = log.scrollHeight;
+  }
 }
 
 setupChatbot();
